@@ -103,20 +103,21 @@ export const RoundTimer: React.FC<RoundTimerProps> = ({
 
   const timerContent = (
     <div className={`
-      bg-white rounded-lg border border-gray-200 p-4 transition-all duration-300
+      bg-white rounded-lg border border-gray-200 mobile-card transition-all duration-300
       ${colors.glow}
     `}>
-      <h3 className="text-sm font-semibold text-gray-800 mb-4 text-center flex items-center justify-center">
-        <span className="mr-2">⏰</span>
-        Round Timer
+      <h3 className="text-xs sm:text-sm font-semibold text-gray-800 mb-3 sm:mb-4 text-center flex items-center justify-center">
+        <span className="mr-1 sm:mr-2">⏰</span>
+        <span className="sm:hidden">Timer</span>
+        <span className="hidden sm:inline">Round Timer</span>
       </h3>
       
       <div className="flex flex-col items-center">
-        {/* Circular progress timer */}
+        {/* Circular progress timer - mobile-optimized */}
         <div className={`
-          relative w-24 h-24 rounded-full flex items-center justify-center transition-all duration-300
+          relative w-20 h-20 sm:w-24 sm:h-24 rounded-full flex items-center justify-center transition-all duration-300
           ${colors.bg}
-          ${isWarning ? 'animate-pulse' : ''}
+          ${isWarning ? 'animate-mobile-pulse' : ''}
         `}>
           {/* SVG Circle Progress */}
           <svg className="absolute inset-0 w-full h-full transform -rotate-90" viewBox="0 0 100 100">
@@ -145,44 +146,49 @@ export const RoundTimer: React.FC<RoundTimerProps> = ({
             />
           </svg>
           
-          {/* Time display */}
+          {/* Time display - mobile-optimized */}
           <div className={`
             text-center z-10 transition-all duration-300
-            ${isWarning ? 'animate-bounce' : ''}
+            ${isWarning ? 'animate-mobile-bounce' : ''}
           `}>
-            <div className={`text-lg font-bold ${colors.text}`}>
+            <div className={`text-base sm:text-lg font-bold ${colors.text}`}>
               {formatTime(localTimeRemaining)}
             </div>
           </div>
         </div>
 
-        {/* Status text */}
-        <div className="mt-3 text-center">
+        {/* Status text - mobile-optimized */}
+        <div className="mt-2 sm:mt-3 text-center">
           {phase === 'results' ? (
-            <div className="text-sm text-blue-600 font-medium">
-              📊 Viewing Results
+            <div className="text-xs sm:text-sm text-blue-600 font-medium">
+              <span className="sm:hidden">📊 Results</span>
+              <span className="hidden sm:inline">📊 Viewing Results</span>
             </div>
           ) : phase === 'transition' ? (
-            <div className="text-sm text-purple-600 font-medium animate-pulse">
-              🔄 Loading Next Round
+            <div className="text-xs sm:text-sm text-purple-600 font-medium animate-mobile-pulse">
+              <span className="sm:hidden">🔄 Loading</span>
+              <span className="hidden sm:inline">🔄 Loading Next Round</span>
             </div>
           ) : localTimeRemaining <= 0 ? (
-            <div className="text-sm text-gray-600 font-medium">
-              🏁 Round Complete
+            <div className="text-xs sm:text-sm text-gray-600 font-medium">
+              <span className="sm:hidden">🏁 Complete</span>
+              <span className="hidden sm:inline">🏁 Round Complete</span>
             </div>
           ) : isWarning ? (
-            <div className="text-sm text-red-600 font-bold animate-pulse">
-              ⚠️ Final Seconds!
+            <div className="text-xs sm:text-sm text-red-600 font-bold animate-mobile-pulse">
+              <span className="sm:hidden">⚠️ Final Seconds!</span>
+              <span className="hidden sm:inline">⚠️ Final Seconds!</span>
             </div>
           ) : (
-            <div className="text-sm text-gray-600">
-              🗳️ Voting Active
+            <div className="text-xs sm:text-sm text-gray-600">
+              <span className="sm:hidden">🗳️ Voting</span>
+              <span className="hidden sm:inline">🗳️ Voting Active</span>
             </div>
           )}
         </div>
 
-        {/* Progress bar (alternative view for mobile) */}
-        <div className="w-full mt-4 md:hidden">
+        {/* Progress bar (mobile-first alternative view) */}
+        <div className="w-full mt-3 sm:mt-4 lg:hidden">
           <div className="bg-gray-200 rounded-full h-2">
             <div 
               className={`h-2 rounded-full transition-all duration-1000 ease-linear ${

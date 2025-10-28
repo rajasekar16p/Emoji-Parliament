@@ -68,6 +68,7 @@ export interface StartRoundResponse {
 export interface LeaderboardResponse {
   participants: Participant[];
   totalVotes: number;
+  isEnabled: boolean;
 }
 
 // ===== ERROR RESPONSE TYPES =====

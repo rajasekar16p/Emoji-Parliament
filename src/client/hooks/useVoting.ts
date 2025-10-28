@@ -1,5 +1,6 @@
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback, useRef, useEffect } from 'react';
 import { VoteRequest, VoteResponse, ErrorResponse } from '../../shared/types/api';
+import { withRetry, getUserFriendlyErrorMessage, isNetworkError, isServerError } from '../utils/errorHandling';
 
 interface VotingState {
   isSubmitting: boolean;
@@ -48,22 +49,27 @@ export const useVoting = (): UseVotingReturn => {
     }));
 
     try {
-      const voteRequest: VoteRequest = { lawId };
-      
-      const response = await fetch('/api/vote', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(voteRequest),
+      const voteResponse = await withRetry(async () => {
+        const voteRequest: VoteRequest = { lawId };
+        
+        const response = await fetch('/api/vote', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(voteRequest),
+        });
+
+        if (!response.ok) {
+          const errorData: ErrorResponse = await response.json();
+          throw new Error(errorData.message || `HTTP ${response.status}: Vote submission failed`);
+        }
+
+        return await response.json();
+      }, {
+        maxAttempts: 2, // Only retry once for votes to prevent duplicate submissions
+        shouldRetry: (error) => isNetworkError(error) && !error.message.includes('already voted')
       });
-
-      if (!response.ok) {
-        const errorData: ErrorResponse = await response.json();
-        throw new Error(errorData.message || `HTTP ${response.status}: Vote submission failed`);
-      }
-
-      const voteResponse: VoteResponse = await response.json();
 
       if (!voteResponse.success) {
         throw new Error('Vote submission was not successful');
@@ -81,25 +87,16 @@ export const useVoting = (): UseVotingReturn => {
 
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
+      const friendlyMessage = getUserFriendlyErrorMessage(error instanceof Error ? error : new Error(errorMessage));
       
       setVotingState(prev => ({
         ...prev,
         isSubmitting: false,
-        error: errorMessage,
+        error: friendlyMessage,
         lastVoteTime: now,
       }));
 
-      // Auto-retry logic for network errors
-      if (errorMessage.includes('fetch') || errorMessage.includes('network')) {
-        retryTimeoutRef.current = setTimeout(() => {
-          console.log('Retrying vote submission...');
-          submitVote(lawId).catch(() => {
-            // Silent fail on retry - user can manually retry
-          });
-        }, 2000);
-      }
-
-      throw error;
+      throw new Error(friendlyMessage);
     }
   }, [votingState.isSubmitting, votingState.lastVoteTime, userVotes]);
 
@@ -112,13 +109,13 @@ export const useVoting = (): UseVotingReturn => {
   }, []);
 
   // Cleanup retry timeout on unmount
-  useState(() => {
+  useEffect(() => {
     return () => {
       if (retryTimeoutRef.current) {
         clearTimeout(retryTimeoutRef.current);
       }
     };
-  });
+  }, []);
 
   return {
     submitVote,

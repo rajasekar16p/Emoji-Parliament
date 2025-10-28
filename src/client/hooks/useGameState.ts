@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { GameState, GameStateResponse, ErrorResponse } from '../../shared/types/api';
+import { withRetry, getUserFriendlyErrorMessage, CircuitBreaker, isNetworkError, isServerError } from '../utils/errorHandling';
 
 interface UseGameStateReturn {
   gameState: GameState | null;
@@ -14,25 +15,32 @@ export const useGameState = (): UseGameStateReturn => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [isTransitioning, setIsTransitioning] = useState(false);
-  const retryTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const retryCountRef = useRef(0);
-  const maxRetries = 3;
+  const circuitBreakerRef = useRef(new CircuitBreaker(3, 30000)); // 3 failures, 30s recovery
 
   const fetchGameState = useCallback(async (): Promise<void> => {
     try {
-      const response = await fetch('/api/game-state', {
-        method: 'GET',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+      const result = await circuitBreakerRef.current.execute(async () => {
+        return await withRetry(async () => {
+          const response = await fetch('/api/game-state', {
+            method: 'GET',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+          });
+
+          if (!response.ok) {
+            const errorData: ErrorResponse = await response.json();
+            throw new Error(errorData.message || `HTTP ${response.status}: Failed to fetch game state`);
+          }
+
+          return await response.json();
+        }, {
+          maxAttempts: 3,
+          shouldRetry: (error) => isNetworkError(error) || isServerError(error)
+        });
       });
 
-      if (!response.ok) {
-        const errorData: ErrorResponse = await response.json();
-        throw new Error(errorData.message || `HTTP ${response.status}: Failed to fetch game state`);
-      }
-
-      const gameStateResponse: GameStateResponse = await response.json();
+      const gameStateResponse: GameStateResponse = result;
 
       // Transform API response to internal GameState format
       const newGameState: GameState = {
@@ -57,27 +65,13 @@ export const useGameState = (): UseGameStateReturn => {
 
       setGameState(newGameState);
       setError(null);
-      retryCountRef.current = 0; // Reset retry count on success
       
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
       console.error('Error fetching game state:', errorMessage);
       
-      setError(errorMessage);
-      
-      // Implement exponential backoff retry for network errors
-      if (retryCountRef.current < maxRetries && 
-          (errorMessage.includes('fetch') || errorMessage.includes('network') || errorMessage.includes('HTTP 5'))) {
-        
-        const retryDelay = Math.pow(2, retryCountRef.current) * 1000; // 1s, 2s, 4s
-        retryCountRef.current++;
-        
-        console.log(`Retrying game state fetch in ${retryDelay}ms (attempt ${retryCountRef.current}/${maxRetries})`);
-        
-        retryTimeoutRef.current = setTimeout(() => {
-          fetchGameState();
-        }, retryDelay);
-      }
+      const friendlyMessage = getUserFriendlyErrorMessage(error instanceof Error ? error : new Error(errorMessage));
+      setError(friendlyMessage);
     } finally {
       setLoading(false);
     }
@@ -86,20 +80,13 @@ export const useGameState = (): UseGameStateReturn => {
   const refreshGameState = useCallback(async (): Promise<void> => {
     setLoading(true);
     setError(null);
-    retryCountRef.current = 0; // Reset retry count on manual refresh
+    circuitBreakerRef.current.reset(); // Reset circuit breaker on manual refresh
     await fetchGameState();
   }, [fetchGameState]);
 
   // Initial load
   useEffect(() => {
     fetchGameState();
-    
-    // Cleanup retry timeout on unmount
-    return () => {
-      if (retryTimeoutRef.current) {
-        clearTimeout(retryTimeoutRef.current);
-      }
-    };
   }, [fetchGameState]);
 
   // Periodic refresh every 30 seconds as fallback

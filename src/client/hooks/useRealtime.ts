@@ -1,5 +1,6 @@
 import { useEffect, useRef, useCallback } from 'react';
 import { context } from '@devvit/web/client';
+import { getUserFriendlyErrorMessage } from '../utils/errorHandling';
 import type { 
   RealtimeEvent, 
   VoteUpdateEvent, 
@@ -95,7 +96,9 @@ export const useRealtime = (callbacks: RealtimeCallbacks) => {
       console.error('Error connecting to realtime:', error);
       isConnectedRef.current = false;
       callbacks.onConnectionChange?.(false);
-      callbacks.onError?.('Failed to connect to real-time updates');
+      
+      const friendlyMessage = getUserFriendlyErrorMessage(error instanceof Error ? error : new Error(String(error)));
+      callbacks.onError?.(friendlyMessage);
       
       // Attempt to reconnect with exponential backoff
       if (reconnectAttemptsRef.current < maxReconnectAttempts) {
@@ -109,7 +112,7 @@ export const useRealtime = (callbacks: RealtimeCallbacks) => {
         }, retryDelay);
       } else {
         console.error('Max reconnection attempts reached');
-        callbacks.onError?.('Unable to establish real-time connection');
+        callbacks.onError?.('Unable to establish real-time connection after multiple attempts');
       }
     }
   }, [handleRealtimeEvent, callbacks]);

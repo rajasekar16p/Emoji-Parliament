@@ -45,111 +45,112 @@ export const LawCard: React.FC<LawCardProps> = ({
 
   return (
     <div className={`
-      relative bg-white rounded-lg border-2 transition-all duration-300 overflow-hidden
+      relative bg-white rounded-lg border-2 transition-all duration-300 overflow-hidden mobile-card
       ${isWinning ? 'border-yellow-400 bg-yellow-50 shadow-lg ring-2 ring-yellow-200' : 'border-gray-200 hover:border-gray-300'}
       ${hasVoted ? 'ring-2 ring-blue-200 border-blue-300' : ''}
-      ${disabled ? 'opacity-60' : 'hover:shadow-md'}
+      ${disabled ? 'opacity-60' : 'hover:shadow-md active:shadow-lg'}
     `}>
-      {/* Winning indicator */}
+      {/* Winning indicator - mobile-optimized */}
       {isWinning && (
-        <div className="absolute top-0 right-0 bg-yellow-400 text-yellow-900 px-2 py-1 text-xs font-bold rounded-bl-lg">
-          👑 WINNING
+        <div className="absolute top-0 right-0 bg-yellow-400 text-yellow-900 px-2 py-1 text-xs font-bold rounded-bl-lg z-10">
+          <span className="sm:hidden">👑</span>
+          <span className="hidden sm:inline">👑 WINNING</span>
         </div>
       )}
 
-      {/* User vote indicator */}
+      {/* User vote indicator - mobile-optimized */}
       {hasVoted && (
-        <div className="absolute top-0 left-0 bg-blue-500 text-white px-2 py-1 text-xs font-bold rounded-br-lg">
-          ✓ VOTED
+        <div className="absolute top-0 left-0 bg-blue-500 text-white px-2 py-1 text-xs font-bold rounded-br-lg z-10">
+          <span className="sm:hidden">✓</span>
+          <span className="hidden sm:inline">✓ VOTED</span>
         </div>
       )}
 
-      <div className="p-4">
-        {/* Law header */}
-        <div className="flex items-start justify-between mb-3">
-          <div className="flex-1">
-            <h3 className="font-semibold text-gray-800 text-sm leading-tight mb-1">
-              {law.title}
-            </h3>
-            <p className="text-xs text-gray-600 line-clamp-2">
-              {law.description}
-            </p>
-          </div>
-        </div>
-
-        {/* Vote section */}
-        <div className="flex items-center justify-between">
-          {/* Emoji vote button */}
-          <button
-            onClick={handleVote}
-            disabled={disabled || hasVoted || isVoting}
-            className={`
-              flex items-center justify-center w-12 h-12 rounded-full text-2xl transition-all duration-200 relative
-              ${disabled || hasVoted || isVoting
-                ? 'cursor-not-allowed opacity-60' 
-                : 'hover:scale-110 hover:shadow-md active:scale-95 cursor-pointer'
-              }
-              ${hasVoted ? 'bg-blue-100 ring-2 ring-blue-300' : 
-                isVoting ? 'bg-yellow-100 ring-2 ring-yellow-300' :
-                'bg-gray-100 hover:bg-gray-200'}
-            `}
-            title={
-              disabled ? 'Voting disabled' : 
-              hasVoted ? 'Already voted' : 
-              isVoting ? 'Submitting vote...' :
-              `Vote for: ${law.title}`
-            }
-          >
-            {isVoting ? (
-              <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-yellow-600"></div>
-            ) : (
-              law.emoji
-            )}
-          </button>
-
-          {/* Vote count with enhanced animation */}
-          <div className="flex flex-col items-end">
-            <div className={`
-              text-lg font-bold transition-all duration-500 ease-out relative
-              ${isAnimating ? 'scale-125 text-blue-600 animate-pulse' : 'scale-100'}
-              ${isWinning ? 'text-yellow-600' : 'text-gray-700'}
-            `}>
-              {voteCount}
-              {/* Vote count increase indicator */}
-              {isAnimating && voteCount > previousVoteCount && (
-                <div className="absolute -top-2 -right-2 text-xs text-green-500 font-bold animate-bounce">
-                  +{voteCount - previousVoteCount}
-                </div>
-              )}
-            </div>
-            <div className={`
-              text-xs transition-colors duration-300
-              ${isAnimating ? 'text-blue-500' : 'text-gray-500'}
-            `}>
-              {voteCount === 1 ? 'vote' : 'votes'}
-            </div>
-          </div>
-        </div>
-
-        {/* Effect preview */}
-        <div className="mt-3 pt-3 border-t border-gray-100">
-          <div className="flex items-center justify-between">
-            <span className="text-xs text-gray-500">Effect:</span>
-            <span className="text-xs font-medium text-purple-600 capitalize">
-              {law.effect.type.replace('-', ' ')}
-            </span>
-          </div>
-          {law.effect.duration && (
-            <div className="text-xs text-gray-400 mt-1">
-              Duration: {Math.round(law.effect.duration / 1000)}s
-            </div>
-          )}
+      {/* Law header - mobile-optimized spacing */}
+      <div className="flex items-start justify-between mb-3 sm:mb-4">
+        <div className="flex-1 pr-2">
+          <h3 className="font-semibold text-gray-800 text-sm sm:text-base leading-tight mb-1 sm:mb-2">
+            {law.title}
+          </h3>
+          <p className="text-xs sm:text-sm text-gray-600 line-clamp-2 leading-relaxed">
+            {law.description}
+          </p>
         </div>
       </div>
 
-      {/* Hover effect overlay */}
+      {/* Vote section - mobile-optimized layout */}
+      <div className="flex items-center justify-between">
+        {/* Emoji vote button - touch-friendly */}
+        <button
+          onClick={handleVote}
+          disabled={disabled || hasVoted || isVoting}
+          className={`
+            touch-button w-12 h-12 sm:w-14 sm:h-14 rounded-full text-2xl sm:text-3xl transition-all duration-200 relative
+            ${disabled || hasVoted || isVoting
+              ? 'cursor-not-allowed opacity-60' 
+              : 'hover:scale-105 active:scale-95 cursor-pointer'
+            }
+            ${hasVoted ? 'bg-blue-100 ring-2 ring-blue-300' : 
+              isVoting ? 'bg-yellow-100 ring-2 ring-yellow-300' :
+              'bg-gray-100 hover:bg-gray-200 active:bg-gray-300'}
+          `}
+          title={
+            disabled ? 'Voting disabled' : 
+            hasVoted ? 'Already voted' : 
+            isVoting ? 'Submitting vote...' :
+            `Vote for: ${law.title}`
+          }
+        >
+          {isVoting ? (
+            <div className="animate-spin rounded-full h-5 w-5 sm:h-6 sm:w-6 border-b-2 border-yellow-600"></div>
+          ) : (
+            law.emoji
+          )}
+        </button>
+
+        {/* Vote count with enhanced animation - mobile-optimized */}
+        <div className="flex flex-col items-end">
+          <div className={`
+            text-lg sm:text-xl font-bold transition-all duration-500 ease-out relative
+            ${isAnimating ? 'scale-125 text-blue-600 animate-mobile-pulse' : 'scale-100'}
+            ${isWinning ? 'text-yellow-600' : 'text-gray-700'}
+          `}>
+            {voteCount}
+            {/* Vote count increase indicator */}
+            {isAnimating && voteCount > previousVoteCount && (
+              <div className="absolute -top-2 -right-2 text-xs text-green-500 font-bold animate-mobile-bounce">
+                +{voteCount - previousVoteCount}
+              </div>
+            )}
+          </div>
+          <div className={`
+            text-xs sm:text-sm transition-colors duration-300
+            ${isAnimating ? 'text-blue-500' : 'text-gray-500'}
+          `}>
+            {voteCount === 1 ? 'vote' : 'votes'}
+          </div>
+        </div>
+      </div>
+
+      {/* Effect preview - mobile-optimized */}
+      <div className="mt-3 pt-3 border-t border-gray-100">
+        <div className="flex items-center justify-between">
+          <span className="text-xs text-gray-500">Effect:</span>
+          <span className="text-xs sm:text-sm font-medium text-purple-600 capitalize">
+            {law.effect.type.replace('-', ' ')}
+          </span>
+        </div>
+        {law.effect.duration && (
+          <div className="text-xs text-gray-400 mt-1">
+            <span className="sm:hidden">{Math.round(law.effect.duration / 1000)}s</span>
+            <span className="hidden sm:inline">Duration: {Math.round(law.effect.duration / 1000)}s</span>
+          </div>
+        )}
+      </div>
+
+      {/* Touch feedback overlay - mobile-optimized */}
       {!disabled && !hasVoted && (
-        <div className="absolute inset-0 bg-blue-500 opacity-0 hover:opacity-5 transition-opacity duration-200 pointer-events-none" />
+        <div className="absolute inset-0 bg-blue-500 opacity-0 hover:opacity-5 active:opacity-10 transition-opacity duration-200 pointer-events-none" />
       )}
     </div>
   );

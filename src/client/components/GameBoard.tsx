@@ -15,76 +15,87 @@ export const GameBoard: React.FC<GameBoardProps> = ({
 }) => {
   return (
     <EffectEngine effect={currentEffect || null}>
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
-        {/* Header */}
-        <header className="bg-white shadow-sm border-b border-gray-200">
-          <div className="max-w-4xl mx-auto px-4 py-4">
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 safe-area-top safe-area-bottom">
+        {/* Header - mobile-optimized */}
+        <header className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-10">
+          <div className="max-w-4xl mx-auto padding-mobile">
             <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-3">
-                <span className="text-2xl">🏛️</span>
-                <h1 className="text-xl font-bold text-gray-800">
-                  Emoji Parliament
+              <div className="flex items-center space-x-2 sm:space-x-3">
+                <span className="text-xl sm:text-2xl">🏛️</span>
+                <h1 className="text-lg sm:text-xl font-bold text-gray-800">
+                  <span className="sm:hidden">Parliament</span>
+                  <span className="hidden sm:inline">Emoji Parliament</span>
                 </h1>
               </div>
-              <div className="text-sm text-gray-600">
+              <div className="text-xs sm:text-sm text-gray-600 font-medium">
                 Round {gameState.roundNumber}
               </div>
             </div>
           </div>
         </header>
 
-        {/* Main game area */}
-        <main className="max-w-4xl mx-auto px-4 py-6">
-          <div className="space-y-6">
-            {/* Game status indicator */}
+        {/* Main game area - mobile-first layout */}
+        <main className="max-w-4xl mx-auto padding-mobile pb-8 sm:pb-12">
+          <div className="spacing-mobile">
+            {/* Game status indicator - mobile-optimized */}
             <div className="text-center">
-              <div className="inline-flex items-center px-4 py-2 rounded-full bg-white shadow-sm border">
+              <div className="inline-flex items-center px-3 sm:px-4 py-2 rounded-full bg-white shadow-sm border">
                 <div className={`w-2 h-2 rounded-full mr-2 ${
-                  gameState.phase === 'voting' ? 'bg-green-500 animate-pulse' :
+                  gameState.phase === 'voting' ? 'bg-green-500 animate-mobile-pulse' :
                   gameState.phase === 'results' ? 'bg-blue-500' :
                   'bg-yellow-500'
                 }`} />
-                <span className="text-sm font-medium text-gray-700 capitalize">
-                  {gameState.phase === 'voting' ? 'Voting in Progress' :
-                   gameState.phase === 'results' ? 'Round Results' :
-                   'Preparing Next Round'}
+                <span className="text-xs sm:text-sm font-medium text-gray-700 capitalize">
+                  <span className="sm:hidden">
+                    {gameState.phase === 'voting' ? 'Voting' :
+                     gameState.phase === 'results' ? 'Results' :
+                     'Loading'}
+                  </span>
+                  <span className="hidden sm:inline">
+                    {gameState.phase === 'voting' ? 'Voting in Progress' :
+                     gameState.phase === 'results' ? 'Round Results' :
+                     'Preparing Next Round'}
+                  </span>
                 </span>
               </div>
             </div>
 
-            {/* Main content area - mobile-first responsive grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-              {/* Laws section - takes up most space */}
+            {/* Mobile-first responsive layout */}
+            <div className="space-y-4 lg:space-y-0 lg:grid lg:grid-cols-4 lg:gap-6">
+              {/* Laws section - mobile-first, full width on small screens */}
               <div className="lg:col-span-3">
-                <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-                  <h2 className="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                <div className="bg-white rounded-lg shadow-sm border border-gray-200 mobile-card">
+                  <h2 className="text-base sm:text-lg font-semibold text-gray-800 mb-3 sm:mb-4 flex items-center">
                     <span className="mr-2">⚖️</span>
-                    Proposed Laws
+                    <span className="sm:hidden">Laws</span>
+                    <span className="hidden sm:inline">Proposed Laws</span>
                   </h2>
                   
-                  {/* Mobile-first grid for law cards */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                  {/* Mobile-optimized grid for law cards */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
                     {children}
                   </div>
                 </div>
               </div>
 
-              {/* Sidebar - timer and info */}
+              {/* Sidebar - mobile-first, stacked on small screens */}
               <div className="lg:col-span-1">
-                <div className="space-y-4">
-                  {/* Timer will be rendered here by parent */}
+                <div className="spacing-mobile lg:space-y-4">
+                  {/* Timer container - mobile-optimized */}
                   <div id="timer-container" />
                   
-                  {/* Active effect indicator */}
+                  {/* Active effect indicator - mobile-optimized */}
                   {currentEffect && (
-                    <div className="bg-purple-50 border border-purple-200 rounded-lg p-4">
-                      <h3 className="text-sm font-semibold text-purple-800 mb-2">
-                        🎭 Active Effect
+                    <div className="bg-purple-50 border border-purple-200 rounded-lg mobile-card">
+                      <h3 className="text-xs sm:text-sm font-semibold text-purple-800 mb-2 flex items-center">
+                        <span className="mr-1">🎭</span>
+                        <span className="sm:hidden">Effect</span>
+                        <span className="hidden sm:inline">Active Effect</span>
                       </h3>
-                      <p className="text-sm text-purple-700 capitalize">
+                      <p className="text-xs sm:text-sm text-purple-700 capitalize mb-2">
                         {currentEffect.type.replace('-', ' ')}
                       </p>
-                      <div className="mt-2 bg-purple-200 rounded-full h-2">
+                      <div className="bg-purple-200 rounded-full h-2">
                         <div 
                           className="bg-purple-500 h-2 rounded-full transition-all duration-1000"
                           style={{
@@ -97,19 +108,21 @@ export const GameBoard: React.FC<GameBoardProps> = ({
                     </div>
                   )}
 
-                  {/* Game info */}
-                  <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">
-                    <h3 className="text-sm font-semibold text-gray-800 mb-2">
-                      📊 Game Info
+                  {/* Game info - mobile-optimized */}
+                  <div className="bg-gray-50 border border-gray-200 rounded-lg mobile-card">
+                    <h3 className="text-xs sm:text-sm font-semibold text-gray-800 mb-2 flex items-center">
+                      <span className="mr-1">📊</span>
+                      <span className="sm:hidden">Stats</span>
+                      <span className="hidden sm:inline">Game Info</span>
                     </h3>
-                    <div className="space-y-2 text-sm text-gray-600">
+                    <div className="space-y-1 sm:space-y-2 text-xs sm:text-sm text-gray-600">
                       <div className="flex justify-between">
-                        <span>Total Laws:</span>
-                        <span>{gameState.laws.length}</span>
+                        <span>Laws:</span>
+                        <span className="font-medium">{gameState.laws.length}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span>Total Votes:</span>
-                        <span>
+                        <span>Votes:</span>
+                        <span className="font-medium">
                           {Object.values(gameState.voteCounts).reduce((sum, count) => sum + count, 0)}
                         </span>
                       </div>
@@ -121,12 +134,13 @@ export const GameBoard: React.FC<GameBoardProps> = ({
           </div>
         </main>
 
-        {/* Footer */}
-        <footer className="mt-12 border-t border-gray-200 bg-white">
-          <div className="max-w-4xl mx-auto px-4 py-4">
-            <div className="text-center text-sm text-gray-500">
-              <span className="mr-2">🏛️</span>
-              Democracy in action • Vote wisely, chaos awaits
+        {/* Footer - mobile-optimized */}
+        <footer className="border-t border-gray-200 bg-white">
+          <div className="max-w-4xl mx-auto padding-mobile">
+            <div className="text-center text-xs sm:text-sm text-gray-500">
+              <span className="mr-1 sm:mr-2">🏛️</span>
+              <span className="sm:hidden">Democracy in action</span>
+              <span className="hidden sm:inline">Democracy in action • Vote wisely, chaos awaits</span>
             </div>
           </div>
         </footer>

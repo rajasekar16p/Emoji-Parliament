@@ -4,54 +4,85 @@ import { REDIS_KEYS, EXPIRATION_TIMES } from '../../shared/constants/redis';
 import { GAME_CONFIG, LAW_SELECTION } from '../../shared/config/game';
 import { GameUtils, EffectUtils } from '../../shared/utils/game';
 import { RealtimeManager } from './realtime';
+import { SafeRedisOperations } from '../utils/redisOperations';
+import { AppError, ErrorType } from '../utils/errorHandling';
 
 // ===== GAME STATE MANAGEMENT =====
 
 export class GameStateManager {
   // Create and initialize a new game round
   static async initializeNewRound(): Promise<GameState> {
-    const roundId = `round_${Date.now()}`;
-    const laws = LAW_SELECTION.getRandomLaws(GAME_CONFIG.LAWS_PER_ROUND);
-    const gameState = GameUtils.createInitialGameState(roundId, laws);
+    try {
+      const roundId = `round_${Date.now()}`;
+      const laws = LAW_SELECTION.getRandomLaws(GAME_CONFIG.LAWS_PER_ROUND);
+      const gameState = GameUtils.createInitialGameState(roundId, laws);
 
-    // Store game state in Redis
-    await redis.set(REDIS_KEYS.GAME_STATE, JSON.stringify(gameState));
-    
-    // Store current round ID
-    await redis.set(REDIS_KEYS.CURRENT_ROUND, roundId);
-    
-    // Store laws for this round
-    await redis.set(REDIS_KEYS.ROUND_LAWS(roundId), JSON.stringify(laws));
-    
-    // Initialize vote counts hash
-    const voteCountsKey = REDIS_KEYS.VOTE_COUNTS(roundId);
-    const initialVoteCounts: Record<string, string> = {};
-    for (const law of laws) {
-      initialVoteCounts[law.id] = '0';
+      // Store game state in Redis with error handling
+      await SafeRedisOperations.set(REDIS_KEYS.GAME_STATE, JSON.stringify(gameState));
+      
+      // Store current round ID
+      await SafeRedisOperations.set(REDIS_KEYS.CURRENT_ROUND, roundId);
+      
+      // Store laws for this round
+      await SafeRedisOperations.set(REDIS_KEYS.ROUND_LAWS(roundId), JSON.stringify(laws));
+      
+      // Initialize vote counts hash
+      const voteCountsKey = REDIS_KEYS.VOTE_COUNTS(roundId);
+      const initialVoteCounts: Record<string, string> = {};
+      for (const law of laws) {
+        initialVoteCounts[law.id] = '0';
+      }
+      await SafeRedisOperations.hSet(voteCountsKey, initialVoteCounts);
+      
+      // Set round timer with expiration
+      await SafeRedisOperations.set(REDIS_KEYS.ROUND_TIMER(roundId), Date.now().toString(), { ex: EXPIRATION_TIMES.ROUND_DURATION });
+
+      console.log(`Initialized new round: ${roundId} with ${laws.length} laws`);
+      return gameState;
+    } catch (error) {
+      console.error('Failed to initialize new round:', error);
+      throw new AppError(
+        'Failed to initialize new game round',
+        ErrorType.GAME_STATE,
+        500,
+        true,
+        { error: error instanceof Error ? error.message : String(error) }
+      );
     }
-    await redis.hSet(voteCountsKey, initialVoteCounts);
-    
-    // Set round timer with expiration
-    await redis.set(REDIS_KEYS.ROUND_TIMER(roundId), Date.now().toString());
-    await redis.expire(REDIS_KEYS.ROUND_TIMER(roundId), EXPIRATION_TIMES.ROUND_DURATION);
-
-    return gameState;
   }
 
   // Get current game state
   static async getCurrentGameState(): Promise<GameState | null> {
     try {
-      const gameStateJson = await redis.get(REDIS_KEYS.GAME_STATE);
+      const gameStateJson = await SafeRedisOperations.get(REDIS_KEYS.GAME_STATE);
       if (!gameStateJson) {
         return null;
       }
 
-      const gameState = JSON.parse(gameStateJson) as GameState;
+      let gameState: GameState;
+      try {
+        gameState = JSON.parse(gameStateJson) as GameState;
+      } catch (parseError) {
+        console.error('Failed to parse game state JSON:', parseError);
+        throw new AppError(
+          'Corrupted game state data',
+          ErrorType.GAME_STATE,
+          500,
+          true,
+          { parseError: parseError instanceof Error ? parseError.message : String(parseError) }
+        );
+      }
       
       // Validate game state structure
       if (!GameUtils.isValidGameState(gameState)) {
         console.error('Invalid game state structure found in Redis');
-        return null;
+        throw new AppError(
+          'Invalid game state structure',
+          ErrorType.GAME_STATE,
+          500,
+          true,
+          { gameState }
+        );
       }
 
       // Update time remaining based on round timer
@@ -59,18 +90,49 @@ export class GameStateManager {
       
       return updatedGameState;
     } catch (error) {
+      if (error instanceof AppError) {
+        throw error;
+      }
+      
       console.error('Error retrieving game state:', error);
-      return null;
+      throw new AppError(
+        'Failed to retrieve game state',
+        ErrorType.GAME_STATE,
+        500,
+        true,
+        { error: error instanceof Error ? error.message : String(error) }
+      );
     }
   }
 
   // Update game state in Redis
   static async updateGameState(gameState: GameState): Promise<void> {
     try {
-      await redis.set(REDIS_KEYS.GAME_STATE, JSON.stringify(gameState));
+      // Validate game state before storing
+      if (!GameUtils.isValidGameState(gameState)) {
+        throw new AppError(
+          'Invalid game state structure',
+          ErrorType.GAME_STATE,
+          500,
+          true,
+          { gameState }
+        );
+      }
+
+      await SafeRedisOperations.set(REDIS_KEYS.GAME_STATE, JSON.stringify(gameState));
     } catch (error) {
+      if (error instanceof AppError) {
+        throw error;
+      }
+      
       console.error('Error updating game state:', error);
-      throw error;
+      throw new AppError(
+        'Failed to update game state',
+        ErrorType.GAME_STATE,
+        500,
+        true,
+        { error: error instanceof Error ? error.message : String(error) }
+      );
     }
   }
 
@@ -78,14 +140,26 @@ export class GameStateManager {
   static async updateTimeRemaining(gameState: GameState): Promise<GameState> {
     try {
       const timerKey = REDIS_KEYS.ROUND_TIMER(gameState.roundId);
-      const roundStartTime = await redis.get(timerKey);
+      const roundStartTime = await SafeRedisOperations.get(timerKey);
       
       if (!roundStartTime) {
         // Timer expired, round should end
+        console.log(`Timer expired for round ${gameState.roundId}`);
         return { ...gameState, timeRemaining: 0, phase: 'results' };
       }
 
-      const startTime = parseInt(roundStartTime);
+      let startTime: number;
+      try {
+        startTime = parseInt(roundStartTime);
+        if (isNaN(startTime)) {
+          throw new Error('Invalid timer value');
+        }
+      } catch (parseError) {
+        console.error('Failed to parse round start time:', parseError);
+        // Assume timer expired if we can't parse it
+        return { ...gameState, timeRemaining: 0, phase: 'results' };
+      }
+
       const elapsed = (Date.now() - startTime) / 1000;
       const timeRemaining = Math.max(0, GAME_CONFIG.ROUND_DURATION_SECONDS - elapsed);
 
@@ -103,6 +177,7 @@ export class GameStateManager {
       return updatedGameState;
     } catch (error) {
       console.error('Error updating time remaining:', error);
+      // Return original game state if update fails
       return gameState;
     }
   }
@@ -111,18 +186,30 @@ export class GameStateManager {
   static async getVoteCounts(roundId: string): Promise<Record<string, number>> {
     try {
       const voteCountsKey = REDIS_KEYS.VOTE_COUNTS(roundId);
-      const voteCounts = await redis.hGetAll(voteCountsKey);
+      const voteCounts = await SafeRedisOperations.hGetAll(voteCountsKey);
       
       // Convert string values to numbers
       const numericVoteCounts: Record<string, number> = {};
       for (const [lawId, count] of Object.entries(voteCounts)) {
-        numericVoteCounts[lawId] = parseInt(count) || 0;
+        const numericCount = parseInt(count);
+        if (isNaN(numericCount)) {
+          console.warn(`Invalid vote count for law ${lawId}: ${count}, defaulting to 0`);
+          numericVoteCounts[lawId] = 0;
+        } else {
+          numericVoteCounts[lawId] = numericCount;
+        }
       }
       
       return numericVoteCounts;
     } catch (error) {
       console.error('Error retrieving vote counts:', error);
-      return {};
+      throw new AppError(
+        'Failed to retrieve vote counts',
+        ErrorType.GAME_STATE,
+        500,
+        true,
+        { roundId, error: error instanceof Error ? error.message : String(error) }
+      );
     }
   }
 
@@ -130,11 +217,33 @@ export class GameStateManager {
   static async incrementVote(roundId: string, lawId: string): Promise<number> {
     try {
       const voteCountsKey = REDIS_KEYS.VOTE_COUNTS(roundId);
-      const newCount = await redis.hIncrBy(voteCountsKey, lawId, 1);
+      const newCount = await SafeRedisOperations.hIncrBy(voteCountsKey, lawId, 1);
+      
+      if (newCount < 1) {
+        console.error(`Vote increment resulted in invalid count: ${newCount}`);
+        throw new AppError(
+          'Vote increment failed',
+          ErrorType.GAME_STATE,
+          500,
+          true,
+          { roundId, lawId, newCount }
+        );
+      }
+      
       return newCount;
     } catch (error) {
+      if (error instanceof AppError) {
+        throw error;
+      }
+      
       console.error('Error incrementing vote:', error);
-      throw error;
+      throw new AppError(
+        'Failed to increment vote count',
+        ErrorType.GAME_STATE,
+        500,
+        true,
+        { roundId, lawId, error: error instanceof Error ? error.message : String(error) }
+      );
     }
   }
 
@@ -142,10 +251,11 @@ export class GameStateManager {
   static async hasUserVoted(roundId: string, userId: string): Promise<boolean> {
     try {
       const userVotesKey = REDIS_KEYS.USER_VOTES(roundId);
-      const userVote = await redis.hGet(userVotesKey, userId);
+      const userVote = await SafeRedisOperations.hGet(userVotesKey, userId);
       return userVote !== null;
     } catch (error) {
       console.error('Error checking user vote:', error);
+      // Fail safe - assume user hasn't voted to prevent blocking legitimate votes
       return false;
     }
   }
@@ -154,13 +264,19 @@ export class GameStateManager {
   static async recordUserVote(roundId: string, userId: string, lawId: string): Promise<void> {
     try {
       const userVotesKey = REDIS_KEYS.USER_VOTES(roundId);
-      await redis.hSet(userVotesKey, { [userId]: lawId });
+      await SafeRedisOperations.hSet(userVotesKey, { [userId]: lawId });
       
       // Set expiration on user votes hash
-      await redis.expire(userVotesKey, EXPIRATION_TIMES.USER_VOTE_EXPIRY);
+      await SafeRedisOperations.expire(userVotesKey, EXPIRATION_TIMES.USER_VOTE_EXPIRY);
     } catch (error) {
       console.error('Error recording user vote:', error);
-      throw error;
+      throw new AppError(
+        'Failed to record user vote',
+        ErrorType.GAME_STATE,
+        500,
+        true,
+        { roundId, userId, lawId, error: error instanceof Error ? error.message : String(error) }
+      );
     }
   }
 
@@ -168,7 +284,7 @@ export class GameStateManager {
   static async getUserVote(roundId: string, userId: string): Promise<string | null> {
     try {
       const userVotesKey = REDIS_KEYS.USER_VOTES(roundId);
-      const result = await redis.hGet(userVotesKey, userId);
+      const result = await SafeRedisOperations.hGet(userVotesKey, userId);
       return result || null;
     } catch (error) {
       console.error('Error getting user vote:', error);
