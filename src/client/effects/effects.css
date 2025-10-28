@@ -1,0 +1,321 @@
+/* ===== EFFECT ENGINE STYLES ===== */
+
+.effect-container {
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.effect-active {
+  /* Base styles for when any effect is active */
+}
+
+/* ===== UI FLIP EFFECT ===== */
+
+.effect-container[data-effect-type="ui-flip"] {
+  transform-origin: center;
+}
+
+/* ===== DARK MODE EFFECT ===== */
+
+.effect-container[data-effect-type="dark-mode"] {
+  background-color: #1a1a1a;
+  color: #ffffff;
+}
+
+.dark-mode-effect {
+  background-color: #1a1a1a !important;
+  color: #ffffff !important;
+}
+
+.dark-mode-effect * {
+  color: #ffffff !important;
+  border-color: #444444 !important;
+}
+
+.dark-mode-effect button {
+  background-color: #333333 !important;
+  color: #ffffff !important;
+  border: 1px solid #555555 !important;
+}
+
+.dark-mode-effect button:hover {
+  background-color: #444444 !important;
+}
+
+.dark-mode-effect .law-card {
+  background-color: #2a2a2a !important;
+  border-color: #555555 !important;
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.1) !important;
+}
+
+.dark-mode-effect .timer {
+  background-color: #333333 !important;
+  border-color: #555555 !important;
+}
+
+.dark-mode-effect .vote-count {
+  background-color: #444444 !important;
+  color: #ffffff !important;
+}
+
+/* ===== CONFETTI EFFECT ===== */
+
+.confetti-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  pointer-events: none;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes confetti-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===== MIRROR MODE EFFECT ===== */
+
+.effect-container[data-effect-type="mirror-mode"] {
+  transform-origin: center;
+}
+
+/* ===== COLOR CHAOS EFFECT ===== */
+
+.effect-container[data-effect-type="color-chaos"] {
+  animation: color-pulse 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes color-pulse {
+  0% {
+    filter: hue-rotate(0deg) saturate(1);
+  }
+  100% {
+    filter: hue-rotate(180deg) saturate(1.5);
+  }
+}
+
+/* ===== EFFECT TRANSITIONS ===== */
+
+.effect-transition-enter {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.effect-transition-enter-active {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.effect-transition-exit {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.effect-transition-exit-active {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* ===== MOBILE OPTIMIZATIONS ===== */
+
+@media (max-width: 768px) {
+  .confetti-piece {
+    font-size: 16px !important;
+    width: 8px !important;
+    height: 8px !important;
+  }
+  
+  .effect-container[data-effect-type="ui-flip"] {
+    /* Reduce transform intensity on mobile for better performance */
+    transform: scale(0.95) !important;
+  }
+  
+  .effect-container[data-effect-type="color-chaos"] {
+    /* Reduce animation intensity on mobile */
+    animation-duration: 1s !important;
+  }
+}
+
+/* ===== ACCESSIBILITY ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  .effect-container,
+  .confetti-piece,
+  .effect-transition-enter-active,
+  .effect-transition-exit-active {
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  .effect-container[data-effect-type="color-chaos"] {
+    animation: none !important;
+    filter: none !important;
+  }
+}
+
+/* ===== EFFECT INDICATORS ===== */
+
+.effect-indicator {
+  background: rgba(255, 255, 255, 0.95);
+  color: #374151;
+  border-radius: 12px;
+  font-size: 14px;
+  z-index: 1001;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(229, 231, 235, 0.8);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.effect-indicator.transitioning {
+  background: rgba(147, 51, 234, 0.1);
+  border-color: rgba(147, 51, 234, 0.3);
+  animation: pulse-purple 2s ease-in-out infinite;
+}
+
+.effect-indicator.results-phase {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.effect-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.effect-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+}
+
+.effect-status {
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.effect-timer {
+  font-weight: bold;
+  color: #374151;
+}
+
+.effect-name {
+  font-weight: 600;
+  color: #111827;
+}
+
+.effect-emoji {
+  font-size: 18px;
+}
+
+.transition-icon {
+  color: #8b5cf6;
+  font-size: 14px;
+}
+
+.transition-message {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(229, 231, 235, 0.5);
+}
+
+.transition-message small {
+  color: #6b7280;
+  font-style: italic;
+}
+
+/* Dark mode effect indicator styles */
+.effect-indicator.dark-mode {
+  background: rgba(31, 41, 55, 0.95);
+  color: #f9fafb;
+  border-color: rgba(75, 85, 99, 0.8);
+}
+
+.effect-indicator.dark-mode .effect-name {
+  color: #f9fafb;
+}
+
+.effect-indicator.dark-mode .effect-timer {
+  color: #e5e7eb;
+}
+
+.effect-indicator.dark-mode .effect-status {
+  color: #9ca3af;
+}
+
+.effect-indicator.dark-mode .transition-message small {
+  color: #9ca3af;
+}
+
+/* Animations */
+@keyframes pulse-purple {
+  0%, 100% {
+    box-shadow: 0 4px 12px rgba(147, 51, 234, 0.1);
+  }
+  50% {
+    box-shadow: 0 4px 20px rgba(147, 51, 234, 0.2);
+  }
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .effect-indicator {
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+  
+  .effect-emoji {
+    font-size: 16px;
+  }
+  
+  .effect-details {
+    font-size: 11px;
+  }
+}
+
+/* ===== PERFORMANCE OPTIMIZATIONS ===== */
+
+.effect-container {
+  /* Enable hardware acceleration */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+.confetti-container {
+  /* Optimize for animations */
+  will-change: transform;
+}
+
+.confetti-piece {
+  /* Optimize individual pieces */
+  will-change: transform, opacity;
+}

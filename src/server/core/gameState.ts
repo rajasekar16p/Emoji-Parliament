@@ -1,0 +1,502 @@
+import { redis } from '@devvit/web/server';
+import type { GameState, Law, ActiveEffect } from '../../shared/types/api';
+import { REDIS_KEYS, EXPIRATION_TIMES } from '../../shared/constants/redis';
+import { GAME_CONFIG, LAW_SELECTION } from '../../shared/config/game';
+import { GameUtils, EffectUtils } from '../../shared/utils/game';
+import { RealtimeManager } from './realtime';
+
+// ===== GAME STATE MANAGEMENT =====
+
+export class GameStateManager {
+  // Create and initialize a new game round
+  static async initializeNewRound(): Promise<GameState> {
+    const roundId = `round_${Date.now()}`;
+    const laws = LAW_SELECTION.getRandomLaws(GAME_CONFIG.LAWS_PER_ROUND);
+    const gameState = GameUtils.createInitialGameState(roundId, laws);
+
+    // Store game state in Redis
+    await redis.set(REDIS_KEYS.GAME_STATE, JSON.stringify(gameState));
+    
+    // Store current round ID
+    await redis.set(REDIS_KEYS.CURRENT_ROUND, roundId);
+    
+    // Store laws for this round
+    await redis.set(REDIS_KEYS.ROUND_LAWS(roundId), JSON.stringify(laws));
+    
+    // Initialize vote counts hash
+    const voteCountsKey = REDIS_KEYS.VOTE_COUNTS(roundId);
+    const initialVoteCounts: Record<string, string> = {};
+    for (const law of laws) {
+      initialVoteCounts[law.id] = '0';
+    }
+    await redis.hSet(voteCountsKey, initialVoteCounts);
+    
+    // Set round timer with expiration
+    await redis.set(REDIS_KEYS.ROUND_TIMER(roundId), Date.now().toString());
+    await redis.expire(REDIS_KEYS.ROUND_TIMER(roundId), EXPIRATION_TIMES.ROUND_DURATION);
+
+    return gameState;
+  }
+
+  // Get current game state
+  static async getCurrentGameState(): Promise<GameState | null> {
+    try {
+      const gameStateJson = await redis.get(REDIS_KEYS.GAME_STATE);
+      if (!gameStateJson) {
+        return null;
+      }
+
+      const gameState = JSON.parse(gameStateJson) as GameState;
+      
+      // Validate game state structure
+      if (!GameUtils.isValidGameState(gameState)) {
+        console.error('Invalid game state structure found in Redis');
+        return null;
+      }
+
+      // Update time remaining based on round timer
+      const updatedGameState = await this.updateTimeRemaining(gameState);
+      
+      return updatedGameState;
+    } catch (error) {
+      console.error('Error retrieving game state:', error);
+      return null;
+    }
+  }
+
+  // Update game state in Redis
+  static async updateGameState(gameState: GameState): Promise<void> {
+    try {
+      await redis.set(REDIS_KEYS.GAME_STATE, JSON.stringify(gameState));
+    } catch (error) {
+      console.error('Error updating game state:', error);
+      throw error;
+    }
+  }
+
+  // Update time remaining based on round timer
+  static async updateTimeRemaining(gameState: GameState): Promise<GameState> {
+    try {
+      const timerKey = REDIS_KEYS.ROUND_TIMER(gameState.roundId);
+      const roundStartTime = await redis.get(timerKey);
+      
+      if (!roundStartTime) {
+        // Timer expired, round should end
+        return { ...gameState, timeRemaining: 0, phase: 'results' };
+      }
+
+      const startTime = parseInt(roundStartTime);
+      const elapsed = (Date.now() - startTime) / 1000;
+      const timeRemaining = Math.max(0, GAME_CONFIG.ROUND_DURATION_SECONDS - elapsed);
+
+      const updatedGameState = {
+        ...gameState,
+        timeRemaining: Math.floor(timeRemaining),
+        phase: timeRemaining <= 0 ? 'results' as const : gameState.phase
+      };
+
+      // Update stored game state if time changed significantly
+      if (Math.abs(updatedGameState.timeRemaining - gameState.timeRemaining) >= 1) {
+        await this.updateGameState(updatedGameState);
+      }
+
+      return updatedGameState;
+    } catch (error) {
+      console.error('Error updating time remaining:', error);
+      return gameState;
+    }
+  }
+
+  // Get vote counts for current round
+  static async getVoteCounts(roundId: string): Promise<Record<string, number>> {
+    try {
+      const voteCountsKey = REDIS_KEYS.VOTE_COUNTS(roundId);
+      const voteCounts = await redis.hGetAll(voteCountsKey);
+      
+      // Convert string values to numbers
+      const numericVoteCounts: Record<string, number> = {};
+      for (const [lawId, count] of Object.entries(voteCounts)) {
+        numericVoteCounts[lawId] = parseInt(count) || 0;
+      }
+      
+      return numericVoteCounts;
+    } catch (error) {
+      console.error('Error retrieving vote counts:', error);
+      return {};
+    }
+  }
+
+  // Atomic vote increment using Redis HINCRBY
+  static async incrementVote(roundId: string, lawId: string): Promise<number> {
+    try {
+      const voteCountsKey = REDIS_KEYS.VOTE_COUNTS(roundId);
+      const newCount = await redis.hIncrBy(voteCountsKey, lawId, 1);
+      return newCount;
+    } catch (error) {
+      console.error('Error incrementing vote:', error);
+      throw error;
+    }
+  }
+
+  // Check if user has already voted in this round
+  static async hasUserVoted(roundId: string, userId: string): Promise<boolean> {
+    try {
+      const userVotesKey = REDIS_KEYS.USER_VOTES(roundId);
+      const userVote = await redis.hGet(userVotesKey, userId);
+      return userVote !== null;
+    } catch (error) {
+      console.error('Error checking user vote:', error);
+      return false;
+    }
+  }
+
+  // Record user vote to prevent duplicates
+  static async recordUserVote(roundId: string, userId: string, lawId: string): Promise<void> {
+    try {
+      const userVotesKey = REDIS_KEYS.USER_VOTES(roundId);
+      await redis.hSet(userVotesKey, { [userId]: lawId });
+      
+      // Set expiration on user votes hash
+      await redis.expire(userVotesKey, EXPIRATION_TIMES.USER_VOTE_EXPIRY);
+    } catch (error) {
+      console.error('Error recording user vote:', error);
+      throw error;
+    }
+  }
+
+  // Get user's vote for current round
+  static async getUserVote(roundId: string, userId: string): Promise<string | null> {
+    try {
+      const userVotesKey = REDIS_KEYS.USER_VOTES(roundId);
+      const result = await redis.hGet(userVotesKey, userId);
+      return result || null;
+    } catch (error) {
+      console.error('Error getting user vote:', error);
+      return null;
+    }
+  }
+}
+
+// ===== ACTIVE EFFECT MANAGEMENT =====
+
+export class EffectManager {
+  // Set active effect
+  static async setActiveEffect(effect: ActiveEffect): Promise<void> {
+    try {
+      await redis.set(REDIS_KEYS.ACTIVE_EFFECT, JSON.stringify(effect));
+      
+      // Set expiration based on effect duration
+      const expirationSeconds = Math.ceil(effect.duration / 1000);
+      await redis.expire(REDIS_KEYS.ACTIVE_EFFECT, expirationSeconds);
+      
+      console.log(`Applied effect: ${effect.type} for ${expirationSeconds}s`);
+    } catch (error) {
+      console.error('Error setting active effect:', error);
+      throw error;
+    }
+  }
+
+  // Get current active effect
+  static async getActiveEffect(): Promise<ActiveEffect | null> {
+    try {
+      const effectJson = await redis.get(REDIS_KEYS.ACTIVE_EFFECT);
+      if (!effectJson) {
+        return null;
+      }
+
+      const effect = JSON.parse(effectJson) as ActiveEffect;
+      
+      // Check if effect is still active
+      if (!EffectUtils.isEffectActive(effect)) {
+        console.log(`Effect ${effect.type} expired, cleaning up`);
+        await this.clearActiveEffect();
+        return null;
+      }
+
+      return effect;
+    } catch (error) {
+      console.error('Error retrieving active effect:', error);
+      return null;
+    }
+  }
+
+  // Clear active effect
+  static async clearActiveEffect(): Promise<void> {
+    try {
+      await redis.del(REDIS_KEYS.ACTIVE_EFFECT);
+      console.log('Cleared active effect');
+    } catch (error) {
+      console.error('Error clearing active effect:', error);
+    }
+  }
+
+  // Apply winning law effect
+  static async applyWinningEffect(law: Law): Promise<ActiveEffect> {
+    const effect = EffectUtils.createActiveEffect(law);
+    await this.setActiveEffect(effect);
+    
+    // Broadcast effect update to all clients
+    await RealtimeManager.broadcastEffectUpdate(effect);
+    
+    return effect;
+  }
+
+  // Check and clean up expired effects
+  static async cleanupExpiredEffects(): Promise<void> {
+    try {
+      const activeEffect = await this.getActiveEffect();
+      if (activeEffect && !EffectUtils.isEffectActive(activeEffect)) {
+        await this.clearActiveEffect();
+        // Broadcast effect removal to all clients
+        await RealtimeManager.broadcastEffectUpdate(null);
+      }
+    } catch (error) {
+      console.error('Error cleaning up expired effects:', error);
+    }
+  }
+
+  // Extend effect duration (for round transitions)
+  static async extendEffectDuration(additionalSeconds: number): Promise<ActiveEffect | null> {
+    try {
+      const activeEffect = await this.getActiveEffect();
+      if (!activeEffect) {
+        return null;
+      }
+
+      // Create extended effect
+      const extendedEffect: ActiveEffect = {
+        ...activeEffect,
+        duration: activeEffect.duration + (additionalSeconds * 1000)
+      };
+
+      await this.setActiveEffect(extendedEffect);
+      
+      // Broadcast updated effect to all clients
+      await RealtimeManager.broadcastEffectUpdate(extendedEffect);
+      
+      console.log(`Extended effect ${activeEffect.type} by ${additionalSeconds}s`);
+      return extendedEffect;
+    } catch (error) {
+      console.error('Error extending effect duration:', error);
+      return null;
+    }
+  }
+
+  // Preserve effect during round transition
+  static async preserveEffectDuringTransition(transitionDurationSeconds: number): Promise<ActiveEffect | null> {
+    try {
+      const activeEffect = await this.getActiveEffect();
+      if (!activeEffect) {
+        return null;
+      }
+
+      const remainingTime = EffectUtils.getEffectTimeRemaining(activeEffect);
+      
+      // If effect would expire during transition, extend it
+      if (remainingTime < transitionDurationSeconds) {
+        const extensionNeeded = transitionDurationSeconds - remainingTime + 5; // Add 5s buffer
+        return await this.extendEffectDuration(extensionNeeded);
+      }
+
+      return activeEffect;
+    } catch (error) {
+      console.error('Error preserving effect during transition:', error);
+      return null;
+    }
+  }
+}
+
+// ===== ROUND MANAGEMENT =====
+
+export class RoundManager {
+  private static readonly RESULTS_PHASE_DURATION = 10; // 10 seconds to show results
+  private static readonly TRANSITION_PHASE_DURATION = 3; // 3 seconds transition
+  
+  // End current round and determine winner
+  static async endRound(gameState: GameState): Promise<{ winner: Law | null; effect: ActiveEffect | null }> {
+    try {
+      // Get final vote counts
+      const voteCounts = await GameStateManager.getVoteCounts(gameState.roundId);
+      
+      // Determine winning law
+      const winningLaw = GameUtils.getWinningLaw(gameState.laws, voteCounts);
+      
+      // Apply winning effect if there's a winner
+      let effect: ActiveEffect | null = null;
+      if (winningLaw) {
+        effect = await EffectManager.applyWinningEffect(winningLaw);
+      }
+
+      // Update game state to results phase with timer for results display
+      const updatedGameState: GameState = {
+        ...gameState,
+        phase: 'results',
+        timeRemaining: this.RESULTS_PHASE_DURATION,
+        voteCounts,
+        ...(effect && { activeEffect: effect })
+      };
+
+      await GameStateManager.updateGameState(updatedGameState);
+
+      // Set timer for results phase
+      await redis.set(REDIS_KEYS.ROUND_TIMER(gameState.roundId), Date.now().toString());
+      await redis.expire(REDIS_KEYS.ROUND_TIMER(gameState.roundId), this.RESULTS_PHASE_DURATION);
+
+      return { winner: winningLaw, effect };
+    } catch (error) {
+      console.error('Error ending round:', error);
+      throw error;
+    }
+  }
+
+  // Start new round after transition
+  static async startNewRound(previousRound: GameState): Promise<GameState> {
+    try {
+      // Initialize new round
+      const newGameState = await GameStateManager.initializeNewRound();
+      
+      // Increment round number
+      newGameState.roundNumber = previousRound.roundNumber + 1;
+      
+      // Preserve active effect if still valid
+      const activeEffect = await EffectManager.getActiveEffect();
+      if (activeEffect && EffectUtils.isEffectActive(activeEffect)) {
+        newGameState.activeEffect = activeEffect;
+        console.log(`Preserved effect ${activeEffect.type} into new round ${newGameState.roundId}`);
+      } else if (activeEffect) {
+        // Effect expired, clean it up
+        await EffectManager.clearActiveEffect();
+        console.log(`Effect ${activeEffect.type} expired, not preserving into new round`);
+      }
+
+      await GameStateManager.updateGameState(newGameState);
+      
+      return newGameState;
+    } catch (error) {
+      console.error('Error starting new round:', error);
+      throw error;
+    }
+  }
+
+  // Transition from results to new round
+  static async transitionToNewRound(gameState: GameState): Promise<GameState> {
+    try {
+      // Preserve active effect during transition
+      const preservedEffect = await EffectManager.preserveEffectDuringTransition(
+        this.TRANSITION_PHASE_DURATION + this.RESULTS_PHASE_DURATION
+      );
+
+      // Set transition phase
+      const transitionState: GameState = {
+        ...gameState,
+        phase: 'transition',
+        timeRemaining: this.TRANSITION_PHASE_DURATION,
+        ...(preservedEffect && { activeEffect: preservedEffect })
+      };
+
+      await GameStateManager.updateGameState(transitionState);
+
+      // Set timer for transition phase
+      await redis.set(REDIS_KEYS.ROUND_TIMER(gameState.roundId), Date.now().toString());
+      await redis.expire(REDIS_KEYS.ROUND_TIMER(gameState.roundId), this.TRANSITION_PHASE_DURATION);
+
+      console.log(`Transitioning to new round, effect preserved: ${preservedEffect ? preservedEffect.type : 'none'}`);
+      return transitionState;
+    } catch (error) {
+      console.error('Error transitioning to new round:', error);
+      throw error;
+    }
+  }
+
+  // Check if round should transition to next phase
+  static async checkRoundTransition(gameState: GameState): Promise<GameState> {
+    
+    switch (gameState.phase) {
+      case 'voting':
+        // Check if voting time has expired
+        if (GameUtils.shouldEndRound(gameState.timeRemaining)) {
+          console.log(`Round ${gameState.roundId} voting phase ended, transitioning to results`);
+          const { effect } = await this.endRound(gameState);
+          
+          return {
+            ...gameState,
+            phase: 'results',
+            timeRemaining: this.RESULTS_PHASE_DURATION,
+            ...(effect && { activeEffect: effect })
+          };
+        }
+        break;
+
+      case 'results':
+        // Check if results display time has expired
+        if (GameUtils.shouldEndRound(gameState.timeRemaining)) {
+          console.log(`Round ${gameState.roundId} results phase ended, transitioning to new round`);
+          return await this.transitionToNewRound(gameState);
+        }
+        break;
+
+      case 'transition':
+        // Check if transition time has expired
+        if (GameUtils.shouldEndRound(gameState.timeRemaining)) {
+          console.log(`Round ${gameState.roundId} transition phase ended, starting new round`);
+          return await this.startNewRound(gameState);
+        }
+        break;
+    }
+
+    return gameState;
+  }
+
+  // Force start new round (for manual triggers)
+  static async forceStartNewRound(currentState?: GameState): Promise<GameState> {
+    try {
+      let newGameState;
+      
+      if (currentState) {
+        // Clean up current round data
+        await this.cleanupRoundData(currentState.roundId);
+        newGameState = await this.startNewRound(currentState);
+      } else {
+        // Initialize completely new game
+        newGameState = await GameStateManager.initializeNewRound();
+      }
+
+      console.log(`Force started new round: ${newGameState.roundId}`);
+      return newGameState;
+    } catch (error) {
+      console.error('Error force starting new round:', error);
+      throw error;
+    }
+  }
+
+  // Clean up round-specific data
+  static async cleanupRoundData(roundId: string): Promise<void> {
+    try {
+      const keysToDelete = [
+        REDIS_KEYS.VOTE_COUNTS(roundId),
+        REDIS_KEYS.USER_VOTES(roundId),
+        REDIS_KEYS.ROUND_TIMER(roundId),
+        REDIS_KEYS.ROUND_LAWS(roundId)
+      ];
+
+      await Promise.all(keysToDelete.map(key => redis.del(key)));
+      console.log(`Cleaned up data for round: ${roundId}`);
+    } catch (error) {
+      console.error(`Error cleaning up round data for ${roundId}:`, error);
+    }
+  }
+
+  // Get round phase timing information
+  static getRoundPhaseInfo(phase: GameState['phase']): { duration: number; description: string } {
+    switch (phase) {
+      case 'voting':
+        return { duration: GAME_CONFIG.ROUND_DURATION_SECONDS, description: 'Vote on laws' };
+      case 'results':
+        return { duration: this.RESULTS_PHASE_DURATION, description: 'Viewing results' };
+      case 'transition':
+        return { duration: this.TRANSITION_PHASE_DURATION, description: 'Loading next round' };
+      default:
+        return { duration: 0, description: 'Unknown phase' };
+    }
+  }
+}
