@@ -9,7 +9,7 @@ export interface Law {
 }
 
 export interface EffectConfig {
-  type: 'ui-flip' | 'dark-mode' | 'confetti' | 'mirror-mode' | 'color-chaos';
+  type: 'ui-flip' | 'dark-mode' | 'confetti' | 'mirror-mode' | 'color-chaos' | 'shake' | 'zoom' | 'blur' | 'rotate' | 'pulse' | 'slide' | 'matrix' | 'pixelate';
   duration: number;
   intensity?: number;
   parameters?: Record<string, any>;

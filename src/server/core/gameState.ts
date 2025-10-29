@@ -447,10 +447,29 @@ export class RoundManager {
       // Determine winning law
       const winningLaw = GameUtils.getWinningLaw(gameState.laws, voteCounts);
       
-      // Apply winning effect if there's a winner
+      // Apply winning effect if there's a winner, or apply a random effect if no clear winner
       let effect: ActiveEffect | null = null;
       if (winningLaw) {
+        console.log(`Clear winner found: ${winningLaw.title}, applying effect: ${winningLaw.effect.type}`);
         effect = await EffectManager.applyWinningEffect(winningLaw);
+      } else {
+        // No clear winner - apply effect from the law with the most votes, or random if tied/no votes
+        const lawsWithVotes = GameUtils.getWinningLaws(gameState.laws, voteCounts);
+        let selectedLaw: Law;
+        
+        if (lawsWithVotes.length > 0) {
+          // There are tied winners, pick one randomly
+          const randomIndex = Math.floor(Math.random() * lawsWithVotes.length);
+          selectedLaw = lawsWithVotes[randomIndex]!;
+          console.log(`Tie detected, randomly selected: ${selectedLaw.title}, applying effect: ${selectedLaw.effect.type}`);
+        } else {
+          // No votes at all, pick a random law from the round
+          const randomIndex = Math.floor(Math.random() * gameState.laws.length);
+          selectedLaw = gameState.laws[randomIndex]!;
+          console.log(`No votes detected, randomly selected: ${selectedLaw.title}, applying effect: ${selectedLaw.effect.type}`);
+        }
+        
+        effect = await EffectManager.applyWinningEffect(selectedLaw);
       }
 
       // Update game state to results phase with timer for results display

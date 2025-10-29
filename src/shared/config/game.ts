@@ -55,6 +55,46 @@ export const EFFECT_CONFIGS = {
     duration: 60,
     intensity: 0.7,
     parameters: { changeInterval: 2000 }
+  },
+  'shake': {
+    type: 'shake' as const,
+    duration: 30,
+    parameters: { intensity: 10, direction: 'both' }
+  },
+  'zoom': {
+    type: 'zoom' as const,
+    duration: 45,
+    parameters: { scale: 1.5, type: 'in' }
+  },
+  'blur': {
+    type: 'blur' as const,
+    duration: 40,
+    parameters: { intensity: 5, type: 'gaussian' }
+  },
+  'rotate': {
+    type: 'rotate' as const,
+    duration: 60,
+    parameters: { angle: 360, direction: 'clockwise' }
+  },
+  'pulse': {
+    type: 'pulse' as const,
+    duration: 50,
+    parameters: { scale: 1.1, speed: 'normal' }
+  },
+  'slide': {
+    type: 'slide' as const,
+    duration: 35,
+    parameters: { direction: 'left', distance: 100 }
+  },
+  'matrix': {
+    type: 'matrix' as const,
+    duration: 60,
+    parameters: { speed: 'normal', color: '#00ff00' }
+  },
+  'pixelate': {
+    type: 'pixelate' as const,
+    duration: 45,
+    parameters: { pixelSize: 8, intensity: 1 }
   }
 } as const;
 
@@ -91,24 +131,288 @@ export const PREDEFINED_LAWS: Law[] = [
     effect: EFFECT_CONFIGS['color-chaos']
   },
   
-  // Celebration Laws
+  // New Shake & Movement Laws
+  {
+    id: 'earthquake-protocol',
+    emoji: '🌍',
+    title: 'Earthquake Protocol',
+    description: 'The parliament shall shake with the power of the earth!',
+    effect: EFFECT_CONFIGS['shake']
+  },
+  {
+    id: 'tremor-law',
+    emoji: '📳',
+    title: 'Tremor Law',
+    description: 'Gentle vibrations shall remind us of our mortality!',
+    effect: {
+      type: 'shake',
+      duration: 45,
+      parameters: { intensity: 5, direction: 'horizontal', speed: 'slow' }
+    }
+  },
+  {
+    id: 'vertical-shake',
+    emoji: '⬆️⬇️',
+    title: 'Vertical Shake Decree',
+    description: 'The parliament shall bounce up and down!',
+    effect: {
+      type: 'shake',
+      duration: 30,
+      parameters: { intensity: 15, direction: 'vertical', speed: 'fast' }
+    }
+  },
+  
+  // Zoom & Scale Laws
+  {
+    id: 'magnification-act',
+    emoji: '🔍',
+    title: 'Magnification Act',
+    description: 'Everything shall be enlarged for better visibility!',
+    effect: EFFECT_CONFIGS['zoom']
+  },
+  {
+    id: 'shrinking-reality',
+    emoji: '🔬',
+    title: 'Shrinking Reality Law',
+    description: 'The parliament shall become microscopic!',
+    effect: {
+      type: 'zoom',
+      duration: 50,
+      parameters: { scale: 0.5, type: 'out', speed: 'slow' }
+    }
+  },
+  {
+    id: 'giant-parliament',
+    emoji: '🏗️',
+    title: 'Giant Parliament Act',
+    description: 'We shall grow to enormous proportions!',
+    effect: {
+      type: 'zoom',
+      duration: 40,
+      parameters: { scale: 2.5, type: 'in', speed: 'fast' }
+    }
+  },
+  
+  // Blur & Focus Laws
+  {
+    id: 'fog-of-confusion',
+    emoji: '🌫️',
+    title: 'Fog of Confusion',
+    description: 'Reality shall become blurry and uncertain!',
+    effect: EFFECT_CONFIGS['blur']
+  },
+  {
+    id: 'motion-blur-law',
+    emoji: '💨',
+    title: 'Motion Blur Law',
+    description: 'Everything shall appear to be moving at high speed!',
+    effect: {
+      type: 'blur',
+      duration: 35,
+      parameters: { intensity: 8, type: 'motion' }
+    }
+  },
+  {
+    id: 'dream-state',
+    emoji: '😴',
+    title: 'Dream State Decree',
+    description: 'The parliament shall exist in a dreamy haze!',
+    effect: {
+      type: 'blur',
+      duration: 60,
+      parameters: { intensity: 3, type: 'gaussian' }
+    }
+  },
+  
+  // Rotation Laws
+  {
+    id: 'spinning-parliament',
+    emoji: '🌪️',
+    title: 'Spinning Parliament Act',
+    description: 'The entire parliament shall rotate continuously!',
+    effect: EFFECT_CONFIGS['rotate']
+  },
+  {
+    id: 'counter-clockwise',
+    emoji: '↪️',
+    title: 'Counter-Clockwise Decree',
+    description: 'Time shall flow backwards as we spin!',
+    effect: {
+      type: 'rotate',
+      duration: 50,
+      parameters: { angle: 360, direction: 'counterclockwise', speed: 'slow' }
+    }
+  },
+  {
+    id: 'dizzy-law',
+    emoji: '😵‍💫',
+    title: 'Dizzy Law',
+    description: 'Rapid spinning shall make everyone dizzy!',
+    effect: {
+      type: 'rotate',
+      duration: 25,
+      parameters: { angle: 720, direction: 'clockwise', speed: 'fast' }
+    }
+  },
+  
+  // Pulse & Heartbeat Laws
+  {
+    id: 'heartbeat-parliament',
+    emoji: '💓',
+    title: 'Heartbeat Parliament',
+    description: 'The parliament shall pulse with the rhythm of life!',
+    effect: EFFECT_CONFIGS['pulse']
+  },
+  {
+    id: 'emergency-pulse',
+    emoji: '🚨',
+    title: 'Emergency Pulse Alert',
+    description: 'Red pulsing shall indicate urgent parliamentary business!',
+    effect: {
+      type: 'pulse',
+      duration: 40,
+      parameters: { scale: 1.3, speed: 'fast', color: '#ff0000' }
+    }
+  },
+  {
+    id: 'gentle-breathing',
+    emoji: '🫁',
+    title: 'Gentle Breathing Law',
+    description: 'The parliament shall breathe slowly and peacefully!',
+    effect: {
+      type: 'pulse',
+      duration: 60,
+      parameters: { scale: 1.05, speed: 'slow', color: '#87ceeb' }
+    }
+  },
+  
+  // Slide & Movement Laws
+  {
+    id: 'leftward-drift',
+    emoji: '⬅️',
+    title: 'Leftward Drift Act',
+    description: 'All content shall slide to the left!',
+    effect: EFFECT_CONFIGS['slide']
+  },
+  {
+    id: 'rightward-march',
+    emoji: '➡️',
+    title: 'Rightward March',
+    description: 'The parliament shall march to the right!',
+    effect: {
+      type: 'slide',
+      duration: 40,
+      parameters: { direction: 'right', distance: 150, speed: 'fast' }
+    }
+  },
+  {
+    id: 'upward-ascension',
+    emoji: '⬆️',
+    title: 'Upward Ascension Law',
+    description: 'We shall rise to higher planes of existence!',
+    effect: {
+      type: 'slide',
+      duration: 45,
+      parameters: { direction: 'up', distance: 80, speed: 'slow' }
+    }
+  },
+  {
+    id: 'downward-descent',
+    emoji: '⬇️',
+    title: 'Downward Descent Decree',
+    description: 'The parliament shall sink into the depths!',
+    effect: {
+      type: 'slide',
+      duration: 35,
+      parameters: { direction: 'down', distance: 120, speed: 'normal' }
+    }
+  },
+  
+  // Matrix & Digital Laws
+  {
+    id: 'matrix-reality',
+    emoji: '💊',
+    title: 'Matrix Reality Law',
+    description: 'We shall see the code behind reality!',
+    effect: EFFECT_CONFIGS['matrix']
+  },
+  {
+    id: 'digital-rain',
+    emoji: '🌧️',
+    title: 'Digital Rain Act',
+    description: 'Binary code shall rain from the digital sky!',
+    effect: {
+      type: 'matrix',
+      duration: 45,
+      parameters: { characters: '01', speed: 'fast', color: '#00ffff' }
+    }
+  },
+  {
+    id: 'japanese-matrix',
+    emoji: '🇯🇵',
+    title: 'Japanese Matrix Decree',
+    description: 'Ancient Japanese characters shall flow like water!',
+    effect: {
+      type: 'matrix',
+      duration: 55,
+      parameters: { characters: 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン', speed: 'slow', color: '#ff6b6b' }
+    }
+  },
+  
+  // Pixelate & Retro Laws
+  {
+    id: 'pixel-parliament',
+    emoji: '🎮',
+    title: 'Pixel Parliament Act',
+    description: 'The parliament shall become 8-bit retro!',
+    effect: EFFECT_CONFIGS['pixelate']
+  },
+  {
+    id: 'retro-gaming',
+    emoji: '👾',
+    title: 'Retro Gaming Law',
+    description: 'We shall return to the golden age of pixels!',
+    effect: {
+      type: 'pixelate',
+      duration: 50,
+      parameters: { pixelSize: 12, intensity: 1.5 }
+    }
+  },
+  {
+    id: 'minecraft-mode',
+    emoji: '🧱',
+    title: 'Minecraft Mode Decree',
+    description: 'Everything shall be blocky and pixelated!',
+    effect: {
+      type: 'pixelate',
+      duration: 40,
+      parameters: { pixelSize: 16, intensity: 2 }
+    }
+  },
+  
+  // Celebration Laws (Unique Confetti Effects)
   {
     id: 'celebration-protocol',
     emoji: '🎉',
     title: 'Celebration Protocol',
-    description: 'Confetti shall rain upon the people!',
-    effect: EFFECT_CONFIGS['confetti']
+    description: 'Colorful confetti shall rain upon the people!',
+    effect: {
+      type: 'confetti',
+      duration: 15,
+      intensity: 1,
+      parameters: { type: 'shapes', colors: ['#ff0000', '#00ff00', '#0000ff', '#ffff00'], speed: 'normal' }
+    }
   },
   {
     id: 'emoji-rain',
     emoji: '☔',
     title: 'Emoji Rain Act',
-    description: 'Emojis shall fall from the digital sky!',
+    description: 'Parliamentary emojis shall fall from the digital sky!',
     effect: {
       type: 'confetti',
-      duration: 30,
+      duration: 25,
       intensity: 0.8,
-      parameters: { type: 'emoji', emojis: ['🏛️', '⚖️', '🗳️', '👑'] }
+      parameters: { type: 'emoji', emojis: ['🏛️', '⚖️', '🗳️', '👑', '📜', '🎭'], speed: 'slow' }
     }
   },
   {
@@ -130,83 +434,49 @@ export const PREDEFINED_LAWS: Law[] = [
     description: 'Digital fireworks shall light up the parliament!',
     effect: {
       type: 'confetti',
-      duration: 20,
+      duration: 18,
       intensity: 1.2,
-      parameters: { type: 'fireworks', colors: ['#ff6b6b', '#4ecdc4', '#45b7d1', '#f9ca24'] }
+      parameters: { type: 'shapes', colors: ['#ff6b6b', '#4ecdc4', '#45b7d1', '#f9ca24'], speed: 'fast' }
+    }
+  },
+  {
+    id: 'party-time',
+    emoji: '🥳',
+    title: 'Party Time Law',
+    description: 'Party emojis shall celebrate our democracy!',
+    effect: {
+      type: 'confetti',
+      duration: 20,
+      intensity: 1.5,
+      parameters: { type: 'emoji', emojis: ['🥳', '🎊', '🎈', '🍾', '🎂', '🎁'], speed: 'normal' }
+    }
+  },
+  {
+    id: 'golden-shower',
+    emoji: '🌟',
+    title: 'Golden Shower of Stars',
+    description: 'Golden stars shall shower the parliament!',
+    effect: {
+      type: 'confetti',
+      duration: 30,
+      intensity: 0.9,
+      parameters: { type: 'emoji', emojis: ['⭐', '🌟', '✨', '💫'], speed: 'slow' }
+    }
+  },
+  {
+    id: 'money-rain',
+    emoji: '💰',
+    title: 'Money Rain Act',
+    description: 'Currency shall fall from the economic heavens!',
+    effect: {
+      type: 'confetti',
+      duration: 22,
+      intensity: 1.1,
+      parameters: { type: 'emoji', emojis: ['💰', '💵', '💴', '💶', '💷', '🪙'], speed: 'normal' }
     }
   },
   
-  // Gravity & Movement Laws
-  {
-    id: 'gravity-reversal',
-    emoji: '⬆️',
-    title: 'Anti-Gravity Law',
-    description: 'All elements shall float upward!',
-    effect: {
-      type: 'ui-flip',
-      duration: 60,
-      parameters: { direction: 'up', intensity: 0.5 }
-    }
-  },
-  {
-    id: 'sideways-world',
-    emoji: '↩️',
-    title: 'Sideways Reality Act',
-    description: 'The world shall tilt 90 degrees!',
-    effect: {
-      type: 'ui-flip',
-      duration: 60,
-      parameters: { rotation: 90, axis: 'z' }
-    }
-  },
-  {
-    id: 'bouncy-parliament',
-    emoji: '🏀',
-    title: 'Bouncy Parliament Law',
-    description: 'Everything shall bounce with joy!',
-    effect: {
-      type: 'ui-flip',
-      duration: 45,
-      parameters: { animation: 'bounce', intensity: 0.8 }
-    }
-  },
-  
-  // Size & Scale Laws
-  {
-    id: 'tiny-text',
-    emoji: '🔍',
-    title: 'Microscopic Text Law',
-    description: 'All text must be barely readable!',
-    effect: {
-      type: 'ui-flip',
-      duration: 60,
-      parameters: { scale: 0.5, target: 'text' }
-    }
-  },
-  {
-    id: 'giant-emojis',
-    emoji: '🔍',
-    title: 'Giant Emoji Act',
-    description: 'All emojis shall be ENORMOUS!',
-    effect: {
-      type: 'ui-flip',
-      duration: 60,
-      parameters: { scale: 3, target: 'emojis' }
-    }
-  },
-  {
-    id: 'shrinking-buttons',
-    emoji: '🔽',
-    title: 'Shrinking Button Decree',
-    description: 'All buttons shall become impossibly small!',
-    effect: {
-      type: 'ui-flip',
-      duration: 50,
-      parameters: { scale: 0.3, target: 'buttons' }
-    }
-  },
-  
-  // Color & Theme Laws
+  // Unique Color & Theme Laws
   {
     id: 'neon-parliament',
     emoji: '💡',
@@ -214,9 +484,9 @@ export const PREDEFINED_LAWS: Law[] = [
     description: 'Everything shall glow with neon colors!',
     effect: {
       type: 'color-chaos',
-      duration: 60,
+      duration: 50,
       intensity: 0.9,
-      parameters: { theme: 'neon', glow: true }
+      parameters: { pattern: 'neon', changeInterval: 1500 }
     }
   },
   {
@@ -226,9 +496,9 @@ export const PREDEFINED_LAWS: Law[] = [
     description: 'The parliament shall look like an old photograph!',
     effect: {
       type: 'color-chaos',
-      duration: 60,
+      duration: 55,
       intensity: 0.6,
-      parameters: { filter: 'sepia', vintage: true }
+      parameters: { pattern: 'sepia', changeInterval: 3000 }
     }
   },
   {
@@ -238,118 +508,35 @@ export const PREDEFINED_LAWS: Law[] = [
     description: 'All text shall cycle through rainbow colors!',
     effect: {
       type: 'color-chaos',
-      duration: 45,
-      intensity: 0.8,
-      parameters: { target: 'text', pattern: 'rainbow' }
-    }
-  },
-  
-  // Chaos & Fun Laws
-  {
-    id: 'spinning-madness',
-    emoji: '🌪️',
-    title: 'Spinning Madness Decree',
-    description: 'Everything shall spin uncontrollably!',
-    effect: {
-      type: 'ui-flip',
       duration: 40,
-      parameters: { animation: 'spin', speed: 'fast' }
+      intensity: 0.8,
+      parameters: { pattern: 'rainbow', changeInterval: 1000 }
     }
   },
   {
-    id: 'jelly-parliament',
-    emoji: '🍮',
-    title: 'Jelly Parliament Law',
-    description: 'All elements shall wobble like jelly!',
-    effect: {
-      type: 'ui-flip',
-      duration: 50,
-      parameters: { animation: 'wobble', elasticity: 0.8 }
-    }
-  },
-  {
-    id: 'glitch-reality',
-    emoji: '📺',
-    title: 'Glitch Reality Act',
-    description: 'The parliament shall experience digital glitches!',
+    id: 'pastel-dreams',
+    emoji: '🌸',
+    title: 'Pastel Dreams Law',
+    description: 'Soft pastel colors shall soothe the parliament!',
     effect: {
       type: 'color-chaos',
-      duration: 35,
-      intensity: 1,
-      parameters: { effect: 'glitch', frequency: 'high' }
+      duration: 60,
+      intensity: 0.5,
+      parameters: { pattern: 'pastel', changeInterval: 2500 }
     }
   },
   
-  // Practical Joke Laws
-  {
-    id: 'invisible-buttons',
-    emoji: '👻',
-    title: 'Invisible Button Prank',
-    description: 'All buttons shall become transparent!',
-    effect: {
-      type: 'ui-flip',
-      duration: 45,
-      parameters: { opacity: 0.1, target: 'buttons' }
-    }
-  },
-  {
-    id: 'backwards-text',
-    emoji: '↩️',
-    title: 'Backwards Text Law',
-    description: 'All text shall be written backwards!',
-    effect: {
-      type: 'ui-flip',
-      duration: 60,
-      parameters: { textTransform: 'reverse' }
-    }
-  },
-  {
-    id: 'comic-sans-mandate',
-    emoji: '📝',
-    title: 'Comic Sans Mandate',
-    description: 'All text shall use Comic Sans font!',
-    effect: {
-      type: 'ui-flip',
-      duration: 60,
-      parameters: { fontFamily: 'Comic Sans MS', target: 'text' }
-    }
-  },
-  
-  // Speed & Time Laws
-  {
-    id: 'slow-motion',
-    emoji: '🐌',
-    title: 'Slow Motion Parliament',
-    description: 'Everything shall move in slow motion!',
-    effect: {
-      type: 'ui-flip',
-      duration: 60,
-      parameters: { speed: 0.3, animation: 'slow' }
-    }
-  },
-  {
-    id: 'hyperspace-mode',
-    emoji: '⚡',
-    title: 'Hyperspace Mode Act',
-    description: 'Everything shall move at lightning speed!',
-    effect: {
-      type: 'ui-flip',
-      duration: 30,
-      parameters: { speed: 3, animation: 'fast' }
-    }
-  },
-  
-  // Seasonal & Themed Laws
+  // Seasonal & Weather Laws (Unique Confetti)
   {
     id: 'winter-wonderland',
     emoji: '❄️',
     title: 'Winter Wonderland Law',
-    description: 'Snow shall fall in the digital parliament!',
+    description: 'Snowflakes shall fall in the digital parliament!',
     effect: {
       type: 'confetti',
-      duration: 60,
+      duration: 45,
       intensity: 0.6,
-      parameters: { type: 'snow', color: 'white' }
+      parameters: { type: 'emoji', emojis: ['❄️', '⛄', '🌨️', '🔷'], speed: 'slow' }
     }
   },
   {
@@ -359,46 +546,213 @@ export const PREDEFINED_LAWS: Law[] = [
     description: 'Colorful leaves shall drift across the screen!',
     effect: {
       type: 'confetti',
-      duration: 50,
+      duration: 40,
       intensity: 0.7,
-      parameters: { type: 'leaves', colors: ['#ff6b35', '#f7931e', '#ffd23f'] }
+      parameters: { type: 'emoji', emojis: ['🍂', '🍁', '🌰', '🎃'], speed: 'slow' }
     }
   },
   {
-    id: 'space-theme',
-    emoji: '🚀',
-    title: 'Space Parliament Act',
-    description: 'The parliament shall float in space!',
+    id: 'spring-blossoms',
+    emoji: '🌺',
+    title: 'Spring Blossoms Act',
+    description: 'Cherry blossoms shall bloom across the parliament!',
     effect: {
-      type: 'color-chaos',
-      duration: 60,
+      type: 'confetti',
+      duration: 35,
       intensity: 0.8,
-      parameters: { theme: 'space', stars: true }
+      parameters: { type: 'emoji', emojis: ['🌸', '🌺', '🌼', '🌻'], speed: 'normal' }
+    }
+  },
+  {
+    id: 'summer-vibes',
+    emoji: '☀️',
+    title: 'Summer Vibes Law',
+    description: 'Sunny summer elements shall brighten our day!',
+    effect: {
+      type: 'confetti',
+      duration: 30,
+      intensity: 1.0,
+      parameters: { type: 'emoji', emojis: ['☀️', '🌞', '🏖️', '🍉'], speed: 'normal' }
     }
   },
   
-  // Interactive Laws
+  // Food & Fun Laws (Unique Confetti)
   {
-    id: 'hover-chaos',
-    emoji: '👆',
-    title: 'Hover Chaos Law',
-    description: 'Elements shall react wildly to mouse hover!',
+    id: 'pizza-party',
+    emoji: '🍕',
+    title: 'Pizza Party Parliament',
+    description: 'Delicious food shall rain from above!',
     effect: {
-      type: 'ui-flip',
-      duration: 60,
-      parameters: { interaction: 'hover', intensity: 1.2 }
+      type: 'confetti',
+      duration: 25,
+      intensity: 1.2,
+      parameters: { type: 'emoji', emojis: ['🍕', '🍔', '🌭', '🍟'], speed: 'normal' }
     }
   },
   {
-    id: 'click-explosion',
-    emoji: '💥',
-    title: 'Click Explosion Decree',
-    description: 'Every click shall cause a small explosion!',
+    id: 'fruit-salad',
+    emoji: '🍎',
+    title: 'Fruit Salad Law',
+    description: 'Healthy fruits shall promote parliamentary wellness!',
     effect: {
       type: 'confetti',
-      duration: 60,
-      intensity: 0.5,
-      parameters: { trigger: 'click', type: 'explosion' }
+      duration: 35,
+      intensity: 0.9,
+      parameters: { type: 'emoji', emojis: ['🍎', '🍌', '🍇', '🍓', '🥝', '🍊'], speed: 'slow' }
+    }
+  },
+  {
+    id: 'dessert-storm',
+    emoji: '🍰',
+    title: 'Dessert Storm Decree',
+    description: 'Sweet treats shall satisfy our legislative hunger!',
+    effect: {
+      type: 'confetti',
+      duration: 28,
+      intensity: 1.1,
+      parameters: { type: 'emoji', emojis: ['🍰', '🧁', '🍪', '🍩', '🍫'], speed: 'normal' }
+    }
+  },
+  
+  // Animal Laws (Unique Confetti)
+  {
+    id: 'cat-parliament',
+    emoji: '🐱',
+    title: 'Cat Parliament Act',
+    description: 'Feline representatives shall oversee our democracy!',
+    effect: {
+      type: 'confetti',
+      duration: 40,
+      intensity: 0.8,
+      parameters: { type: 'emoji', emojis: ['🐱', '🐈', '😸', '😺', '🙀'], speed: 'slow' }
+    }
+  },
+  {
+    id: 'dog-democracy',
+    emoji: '🐶',
+    title: 'Dog Democracy Law',
+    description: 'Loyal canines shall guide our legislative process!',
+    effect: {
+      type: 'confetti',
+      duration: 38,
+      intensity: 0.9,
+      parameters: { type: 'emoji', emojis: ['🐶', '🐕', '🦮', '🐕‍🦺', '🐾'], speed: 'normal' }
+    }
+  },
+  {
+    id: 'ocean-life',
+    emoji: '🐠',
+    title: 'Ocean Life Parliament',
+    description: 'Sea creatures shall bring wisdom from the depths!',
+    effect: {
+      type: 'confetti',
+      duration: 42,
+      intensity: 0.7,
+      parameters: { type: 'emoji', emojis: ['🐠', '🐟', '🦈', '🐙', '🦀', '🐚'], speed: 'slow' }
+    }
+  },
+  
+  // Space & Science Laws (Unique Effects)
+  {
+    id: 'space-exploration',
+    emoji: '🚀',
+    title: 'Space Exploration Act',
+    description: 'Cosmic elements shall inspire our reach for the stars!',
+    effect: {
+      type: 'confetti',
+      duration: 50,
+      intensity: 0.6,
+      parameters: { type: 'emoji', emojis: ['🚀', '🛸', '👽', '🌌', '🪐', '🌙'], speed: 'slow' }
+    }
+  },
+  {
+    id: 'science-lab',
+    emoji: '🧪',
+    title: 'Science Lab Parliament',
+    description: 'Scientific instruments shall guide our evidence-based decisions!',
+    effect: {
+      type: 'confetti',
+      duration: 45,
+      intensity: 0.8,
+      parameters: { type: 'emoji', emojis: ['🧪', '🔬', '⚗️', '🧬', '🔭'], speed: 'normal' }
+    }
+  },
+  
+  // Transportation Laws (Unique Confetti)
+  {
+    id: 'vehicle-parade',
+    emoji: '🚗',
+    title: 'Vehicle Parade Law',
+    description: 'Transportation shall celebrate our mobile democracy!',
+    effect: {
+      type: 'confetti',
+      duration: 35,
+      intensity: 1.0,
+      parameters: { type: 'emoji', emojis: ['🚗', '🚕', '🚙', '🚌', '🚎', '🏎️'], speed: 'fast' }
+    }
+  },
+  {
+    id: 'aviation-act',
+    emoji: '✈️',
+    title: 'Aviation Act',
+    description: 'Flying vehicles shall soar through our parliament!',
+    effect: {
+      type: 'confetti',
+      duration: 40,
+      intensity: 0.7,
+      parameters: { type: 'emoji', emojis: ['✈️', '🛩️', '🚁', '🎈', '🪂'], speed: 'normal' }
+    }
+  },
+  
+  // Sports & Games Laws (Unique Confetti)
+  {
+    id: 'sports-championship',
+    emoji: '⚽',
+    title: 'Sports Championship Law',
+    description: 'Athletic competition shall energize our democracy!',
+    effect: {
+      type: 'confetti',
+      duration: 30,
+      intensity: 1.3,
+      parameters: { type: 'emoji', emojis: ['⚽', '🏀', '🏈', '⚾', '🎾', '🏆'], speed: 'fast' }
+    }
+  },
+  {
+    id: 'gaming-parliament',
+    emoji: '🎮',
+    title: 'Gaming Parliament Act',
+    description: 'Video game elements shall level up our legislation!',
+    effect: {
+      type: 'confetti',
+      duration: 35,
+      intensity: 1.1,
+      parameters: { type: 'emoji', emojis: ['🎮', '🕹️', '👾', '🎯', '🎲'], speed: 'normal' }
+    }
+  },
+  
+  // Music & Arts Laws (Unique Confetti)
+  {
+    id: 'musical-parliament',
+    emoji: '🎵',
+    title: 'Musical Parliament Law',
+    description: 'Musical notes shall harmonize our legislative process!',
+    effect: {
+      type: 'confetti',
+      duration: 45,
+      intensity: 0.9,
+      parameters: { type: 'emoji', emojis: ['🎵', '🎶', '🎼', '🎤', '🎸', '🥁'], speed: 'slow' }
+    }
+  },
+  {
+    id: 'artistic-expression',
+    emoji: '🎨',
+    title: 'Artistic Expression Act',
+    description: 'Creative tools shall paint our democratic canvas!',
+    effect: {
+      type: 'confetti',
+      duration: 40,
+      intensity: 0.8,
+      parameters: { type: 'emoji', emojis: ['🎨', '🖌️', '✏️', '🖍️', '📐'], speed: 'normal' }
     }
   }
 ];
@@ -452,7 +806,9 @@ export const LAW_SELECTION = {
     const shuffled = [...array];
     for (let i = shuffled.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      const temp = shuffled[i];
+      shuffled[i] = shuffled[j]!;
+      shuffled[j] = temp!;
     }
     return shuffled;
   },

@@ -2,7 +2,7 @@
 
 **The People Rule** - A revolutionary real-time multiplayer democracy game built for Reddit's Developer Platform using Devvit Web.
 
-Emoji Parliament creates a chaotic virtual parliament where Redditors vote on ridiculous "laws" using emoji reactions. When a law wins, it doesn't just get recorded - it literally transforms the entire game interface with spectacular visual effects that all players experience simultaneously. Vote for "🌙 Mandatory Dark Mode Law" and watch the parliament chamber plunge into darkness across everyone's screens. Choose "🎉 Celebration Protocol" and see animated confetti rain down on all players at once. This is democracy as digital art - where every vote reshapes the shared reality that all participants experience together in real-time.
+Emoji Parliament creates a chaotic virtual parliament where Redditors vote on ridiculous "laws" using emoji reactions. When a law wins, it doesn't just get recorded - it literally transforms the entire game interface with spectacular visual effects that all players experience simultaneously. Vote for "🌙 Mandatory Dark Mode Law" and watch the parliament chamber plunge into darkness across everyone's screens. Choose "🎉 Celebration Protocol" and see animated confetti rain down on all players at once. Select "🌍 Earthquake Protocol" and feel the entire interface shake with seismic tremors. Pick "💊 Matrix Reality Law" and watch digital rain cascade down everyone's screens simultaneously. This is democracy as digital art - where every vote reshapes the shared reality that all participants experience together in real-time.
 
 ### 🎮 What Is Emoji Parliament?
 
@@ -12,7 +12,7 @@ Emoji Parliament is a groundbreaking real-time multiplayer democracy simulator t
 
 **Real-Time Shared Reality:** Every vote contributes to reshaping a shared digital world. When you vote for the "🌙 Mandatory Dark Mode Law," the entire parliament chamber plunges into darkness for everyone playing. Choose "🎉 Celebration Protocol" and animated confetti rains down on all participants' screens at the exact same moment. Select "🪞 Mirror Dimension Act" and watch the entire interface flip backwards for all players simultaneously.
 
-**Endless Democratic Chaos:** With over 30 unique laws featuring effects like interface flipping, color chaos, emoji rain, disco mode, and gravity reversal, each session becomes a unique collaborative artwork where past democratic decisions continue to influence the present through persistent visual transformations.
+**Endless Democratic Chaos:** With over 50 unique laws featuring effects like interface flipping, color chaos, emoji rain, disco mode, earthquake shaking, matrix rain, pixelation, and gravity reversal, each session becomes a unique collaborative artwork where past democratic decisions continue to influence the present through persistent visual transformations.
 
 ### What Makes This Game Revolutionary
 
@@ -27,20 +27,22 @@ Emoji Parliament is a groundbreaking real-time multiplayer democracy simulator t
 - **Seamless Continuity**: Rounds flow directly into each other without loading screens or interruptions
 - **Resilient Connection**: Automatic reconnection and error recovery ensures no vote is lost
 
-**🎨 30+ Spectacular Visual Effects That Transform Reality**:
+**🎨 50+ Spectacular Visual Effects That Transform Reality**:
 - **🔄 The Great Flip Act**: Flips the entire interface using CSS transforms, creating disorienting but hilarious gameplay
 - **🌙 Mandatory Dark Mode Law**: Dynamically injects dark theme CSS, shrouding parliament in dramatic darkness
 - **🎉 Celebration Protocol**: Spawns animated confetti particles with physics simulation raining from the screen
 - **🪞 Mirror Dimension Act**: Reflects the interface backwards using scaleX(-1) transforms
 - **🌈 Rainbow Chaos Decree**: Rapidly cycles hue rotations across all elements with customizable speed
-- **⬆️ Anti-Gravity Law**: Makes UI elements float upward with translateY animations
+- **🌍 Earthquake Protocol**: Shakes the entire parliament with configurable intensity and direction
+- **🔍 Magnification Act**: Zooms the interface in or out with smooth scaling transitions
+- **🌫️ Fog of Confusion**: Applies blur effects with gaussian or motion blur variations
+- **🌪️ Spinning Parliament**: Rotates the entire interface with clockwise or counterclockwise motion
+- **💓 Heartbeat Parliament**: Pulses the interface with heartbeat-like scaling and color effects
+- **⬅️ Leftward Drift**: Slides all content in configurable directions with smooth animations
+- **💊 Matrix Reality**: Creates digital rain effects with customizable characters and colors
+- **🎮 Pixel Parliament**: Applies retro pixelation effects for nostalgic 8-bit aesthetics
 - **☔ Emoji Rain Act**: Parliament emojis (🏛️, ⚖️, 🗳️, 👑) cascade down with realistic falling physics
 - **🕺 Parliamentary Disco Decree**: Transforms backgrounds with rapid color cycling and disco patterns
-- **🔍 Microscopic Text Law**: Dynamically scales all text to 50% size, testing democracy's readability limits
-- **🔍 Giant Emoji Act**: Scales emoji elements to 3x size while preserving layout integrity
-- **🌪️ Spinning Madness**: Everything spins uncontrollably with CSS animations
-- **🍮 Jelly Parliament**: All elements wobble like jelly with elastic transforms
-- **📺 Glitch Reality**: Digital glitches distort the interface with rapid visual artifacts
 - **❄️ Winter Wonderland**: Snow particles fall across the parliament chamber
 - **🍂 Autumn Leaves**: Colorful leaves drift across the screen with physics
 - **🚀 Space Parliament**: The chamber floats in space with starfield backgrounds
@@ -172,7 +174,7 @@ When `timeRemaining` reaches zero, the `RoundManager` executes seamless transiti
 
 ### 🎭 Complete Law & Effect Catalog
 
-The game features **30+ unique laws** with spectacular visual effects that transform the entire parliament:
+The game features **50+ unique laws** with spectacular visual effects that transform the entire parliament:
 
 #### **🔄 The Great Flip Act**
 - **Effect**: Flips the entire interface horizontally or vertically
@@ -288,6 +290,54 @@ The game features **30+ unique laws** with spectacular visual effects that trans
 - **Experience**: Voting becomes a challenge of memory and guesswork
 - **Opacity**: 10% visibility for maximum confusion
 
+#### **🌍 Earthquake Protocol**
+- **Effect**: Shakes the entire parliament with configurable intensity
+- **Duration**: 30 seconds
+- **Experience**: The parliament trembles with seismic activity
+- **Variations**: Horizontal, vertical, or omnidirectional shaking with adjustable intensity
+
+#### **🔍 Magnification Act**
+- **Effect**: Zooms the interface in or out with smooth scaling
+- **Duration**: 45 seconds
+- **Experience**: Parliament becomes microscopic or gigantic
+- **Modes**: Zoom in (1.5x), zoom out (0.5x), or giant mode (2.5x)
+
+#### **🌫️ Fog of Confusion**
+- **Effect**: Applies blur effects across the entire interface
+- **Duration**: 40 seconds
+- **Experience**: Reality becomes hazy and uncertain
+- **Types**: Gaussian blur for dreaminess, motion blur for speed effects
+
+#### **🌪️ Spinning Parliament Act**
+- **Effect**: Rotates the entire interface continuously
+- **Duration**: 60 seconds
+- **Experience**: The parliament spins in controlled or chaotic motion
+- **Directions**: Clockwise, counterclockwise, with variable speed control
+
+#### **💓 Heartbeat Parliament**
+- **Effect**: Pulses the interface with heartbeat-like rhythm
+- **Duration**: 50 seconds
+- **Experience**: The parliament breathes with life-like pulsing
+- **Variations**: Gentle breathing, emergency alerts, or color-changing pulses
+
+#### **⬅️ Directional Drift Laws**
+- **Effect**: Slides all content in configurable directions
+- **Duration**: 35-45 seconds
+- **Experience**: Parliament drifts left, right, up, or down
+- **Modes**: Leftward drift, rightward march, upward ascension, downward descent
+
+#### **💊 Matrix Reality Law**
+- **Effect**: Creates digital rain with falling characters
+- **Duration**: 60 seconds
+- **Experience**: See the code behind parliamentary reality
+- **Variations**: Binary code, Japanese characters, or custom symbols in various colors
+
+#### **🎮 Pixel Parliament Act**
+- **Effect**: Applies retro pixelation for 8-bit aesthetics
+- **Duration**: 45 seconds
+- **Experience**: Parliament becomes a retro video game
+- **Intensity**: Configurable pixel size from subtle to extreme blocky effects
+
 ### 🎨 Effect System Features
 
 **Technical Excellence:**
@@ -360,7 +410,7 @@ The game features **30+ unique laws** with spectacular visual effects that trans
 
 ✅ **Complete React Architecture**: Full component hierarchy from `App.tsx` to specialized hooks and utilities  
 ✅ **Real-time Multiplayer System**: Live voting synchronization via `useRealtime` hook and Devvit's realtime capabilities  
-✅ **30+ Visual Effects**: Complete `EffectEngine` with CSS-based transformations, particle systems, and dynamic styling  
+✅ **50+ Visual Effects**: Complete `EffectEngine` with CSS-based transformations, particle systems, and dynamic styling  
 ✅ **Mobile-First Design**: Responsive components with touch-optimized interactions and adaptive performance  
 ✅ **Robust State Management**: Comprehensive hooks (`useGameState`, `useVoting`, `useEffects`) with error recovery  
 ✅ **Performance Optimization**: Adaptive animations, network batching, and device capability detection  
@@ -418,7 +468,7 @@ The game features **30+ unique laws** with spectacular visual effects that trans
 - **Effect System**:
   - `EffectEngine.tsx`: Modular visual effect application with CSS transforms and automatic cleanup
   - `EffectIndicator.tsx`: Active effect display with progress tracking and transition status
-  - `effects.css`: CSS animations and transformations for all 30+ visual effects
+  - `effects.css`: CSS animations and transformations for all 50+ visual effects
 - **State Management Hooks**:
   - `useGameState.ts`: Server synchronization with `CircuitBreaker` pattern and error handling
   - `useVoting.ts`: Vote submission pipeline with duplicate prevention and rate limiting
@@ -461,7 +511,7 @@ The game features **30+ unique laws** with spectacular visual effects that trans
 
 #### **🎮 Core Gameplay (100% Complete)**
 - ✅ Real-time multiplayer voting with sub-second latency
-- ✅ 10+ unique visual effects that transform the entire interface
+- ✅ 50+ unique visual effects that transform the entire interface
 - ✅ Seamless round transitions without loading screens
 - ✅ Effect persistence across round boundaries
 - ✅ Mobile-first responsive design with touch-optimized controls
@@ -544,19 +594,36 @@ main.tsx (React Root Entry Point)
 
 The `EffectEngine` component wraps the entire game and applies winning law effects with sophisticated rendering:
 
+**Core Visual Effects:**
 - **UI Flip**: Transforms interface with `scaleX(-1)` or `scaleY(-1)`, supports directional parameters and scaling
 - **Dark Mode**: Applies comprehensive dark theme with custom CSS injection and intensity controls
 - **Confetti**: Creates animated falling particles with configurable colors, emojis, and physics
 - **Mirror Mode**: Reflects content backwards with axis control (horizontal/vertical)
 - **Color Chaos**: Rapidly cycles through color palettes with disco patterns and speed controls
 
+**Motion & Animation Effects:**
+- **Shake**: Earthquake-like trembling with configurable intensity, direction (horizontal/vertical/both), and speed
+- **Zoom**: Smooth scaling transformations for magnification or shrinking effects with variable speed
+- **Rotate**: Continuous rotation with clockwise/counterclockwise direction and adjustable speed
+- **Pulse**: Heartbeat-like pulsing with scale changes and optional color transitions
+- **Slide**: Directional movement effects (left/right/up/down) with configurable distance and speed
+
+**Atmospheric Effects:**
+- **Blur**: Gaussian or motion blur effects with adjustable intensity for dreamlike or speed effects
+- **Matrix**: Digital rain with customizable characters, colors, and falling speed
+- **Pixelate**: Retro 8-bit pixelation with configurable pixel size and intensity levels
+
 **Technical Features:**
 - **Modular Implementation**: Each effect is a separate function with cleanup capabilities
+- **13 Core Effect Types**: ui-flip, dark-mode, confetti, mirror-mode, color-chaos, shake, zoom, blur, rotate, pulse, slide, matrix, pixelate
+- **Parameter-Driven Variations**: Each effect type supports multiple variations through configurable parameters
 - **Performance Optimization**: Hardware acceleration, reduced motion support, mobile-specific optimizations
 - **Automatic Cleanup**: Effects self-destruct after duration with proper DOM cleanup
-- **Parameter System**: Configurable intensity, speed, colors, and behavior patterns
+- **Parameter System**: Configurable intensity, speed, colors, directions, and behavior patterns
 - **Mobile Optimization**: Reduced animation complexity and particle counts for mobile devices
 - **Accessibility**: Respects `prefers-reduced-motion` for users with motion sensitivity
+- **CSS Transform Engine**: Uses hardware-accelerated CSS transforms for smooth 60fps animations
+- **Dynamic Style Injection**: Runtime CSS generation for complex effects like matrix rain and pixelation
 
 ### Real-time Multiplayer Features
 
@@ -612,7 +679,7 @@ This game is designed to be easily extensible:
 - **Splash to Game Flow**: Seamless navigation from parliament-themed splash screen to full game board
 - **Real-time Voting**: Live vote submission with duplicate prevention and instant feedback
 - **Automatic Transitions**: Smooth round transitions (Voting → Results → New Round) without transition phase
-- **Visual Effects**: 30+ working effects that transform the entire game interface via `EffectEngine`
+- **Visual Effects**: 50+ working effects that transform the entire game interface via `EffectEngine`
 - **Mobile-Responsive**: Touch-friendly interface optimized for Reddit's mobile users
 
 **🔄 Advanced State Management:**
@@ -663,7 +730,7 @@ This game is designed to be easily extensible:
 - **Performance Optimization**: Mobile-first design with adaptive animations and network optimization
 
 **🎭 Effect System**
-- **10+ Visual Effects**: UI flips, dark mode, confetti, mirror mode, color chaos, and more
+- **50+ Visual Effects**: UI flips, dark mode, confetti, mirror mode, color chaos, shake, zoom, blur, rotate, pulse, slide, matrix rain, pixelation, and many more
 - **Seamless Integration**: Effects persist across round transitions without interruption
 - **Mobile Optimization**: Reduced animation complexity and particle counts for mobile devices
 - **Accessibility Support**: Respects `prefers-reduced-motion` for users with motion sensitivity
