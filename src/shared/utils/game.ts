@@ -37,7 +37,7 @@ export const GameUtils = {
     }
     
     // Return null if no votes or if there's a tie
-    if (maxVotes < GAME_CONFIG.MIN_VOTES_TO_WIN || tieCount > 1) {
+    if (maxVotes === 0 || tieCount > 1) {
       return null;
     }
     
@@ -52,12 +52,12 @@ export const GameUtils = {
     const voteCounts_array = laws.map(law => voteCounts[law.id] || 0);
     const maxVotes = Math.max(...voteCounts_array);
     
-    // If no votes or max votes is less than minimum, return empty array
-    if (maxVotes < GAME_CONFIG.MIN_VOTES_TO_WIN) {
+    // If no votes at all, return empty array
+    if (maxVotes === 0) {
       return [];
     }
     
-    // Only return laws that have the maximum vote count AND that count is > 0
+    // Return all laws that have the maximum vote count (even if it's just 1 vote)
     return laws.filter(law => {
       const votes = voteCounts[law.id] || 0;
       return votes === maxVotes && votes > 0;

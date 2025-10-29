@@ -56,9 +56,18 @@ export const useGameState = (): UseGameStateReturn => {
       // Transition phase removed - no longer needed
       setIsTransitioning(false);
 
-      // Log phase transitions for debugging
-      if (gameState && gameState.phase !== newGameState.phase) {
-        console.log(`Phase transition: ${gameState.phase} -> ${newGameState.phase}`);
+      // Log phase transitions and round changes for debugging
+      if (gameState) {
+        if (gameState.phase !== newGameState.phase) {
+          console.log(`Phase transition: ${gameState.phase} -> ${newGameState.phase}`);
+        }
+        if (gameState.roundNumber !== newGameState.roundNumber) {
+          console.log(`Round changed: ${gameState.roundNumber} -> ${newGameState.roundNumber}`);
+          console.log('New laws:', newGameState.laws.map(law => law.title));
+        }
+        if (gameState.activeEffect !== newGameState.activeEffect) {
+          console.log('Effect changed:', gameState.activeEffect?.type, '->', newGameState.activeEffect?.type);
+        }
       }
 
       setGameState(newGameState);

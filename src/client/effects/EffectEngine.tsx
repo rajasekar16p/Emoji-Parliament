@@ -27,32 +27,45 @@ export const EffectEngine: React.FC<EffectEngineProps> = ({ effect, children }) 
 
     // Check if effect is still active
     if (!EffectUtils.isEffectActive(effect)) {
+      console.log(`Effect ${effect.type} has expired, not applying`);
       setIsEffectActive(false);
       return;
     }
 
-    // Apply the effect
-    const cleanup = applyEffect(effect, containerRef.current);
-    cleanupRef.current = cleanup;
-    setIsEffectActive(true);
+    console.log(`Applying effect: ${effect.type} with parameters:`, effect.parameters);
 
-    // Set up automatic cleanup when effect expires
-    const remainingTime = EffectUtils.getEffectTimeRemaining(effect);
-    const timeoutId = setTimeout(() => {
-      if (cleanupRef.current) {
-        cleanupRef.current();
-        cleanupRef.current = null;
-      }
+    try {
+      // Apply the effect
+      const cleanup = applyEffect(effect, containerRef.current);
+      cleanupRef.current = cleanup;
+      setIsEffectActive(true);
+      
+      console.log(`Effect ${effect.type} applied successfully`);
+
+      // Set up automatic cleanup when effect expires
+      const remainingTime = EffectUtils.getEffectTimeRemaining(effect);
+      console.log(`Effect ${effect.type} will expire in ${remainingTime} seconds`);
+      
+      const timeoutId = setTimeout(() => {
+        console.log(`Effect ${effect.type} expired, cleaning up`);
+        if (cleanupRef.current) {
+          cleanupRef.current();
+          cleanupRef.current = null;
+        }
+        setIsEffectActive(false);
+      }, remainingTime * 1000);
+
+      return () => {
+        clearTimeout(timeoutId);
+        if (cleanupRef.current) {
+          cleanupRef.current();
+          cleanupRef.current = null;
+        }
+      };
+    } catch (error) {
+      console.error(`Failed to apply effect ${effect.type}:`, error);
       setIsEffectActive(false);
-    }, remainingTime * 1000);
-
-    return () => {
-      clearTimeout(timeoutId);
-      if (cleanupRef.current) {
-        cleanupRef.current();
-        cleanupRef.current = null;
-      }
-    };
+    }
   }, [effect]);
 
   return (
@@ -695,28 +708,61 @@ const applyMatrixEffect = (container: HTMLElement, parameters: Record<string, an
 // Pixelate Effect - Pixelates the content
 const applyPixelateEffect = (container: HTMLElement, parameters: Record<string, any>): (() => void) => {
   const intensity = parameters.intensity || 1;
+  const pixelSize = parameters.pixelSize || 8;
   
-  // Create pixelation using CSS filters and transforms
-  container.style.filter = `contrast(${intensity * 100}%) brightness(1.2)`;
-  container.style.imageRendering = 'pixelated';
-  container.style.imageRendering = '-moz-crisp-edges';
-  container.style.imageRendering = 'crisp-edges';
-  
-  // Add pixelated background pattern
+  // Create a more dramatic pixelation effect
   const pixelStyles = document.createElement('style');
   pixelStyles.id = 'pixelate-effect-styles';
+  
+  // Create CSS that simulates pixelation through scaling and filtering
   pixelStyles.textContent = `
+    .effect-container[data-effect-type="pixelate"] {
+      filter: contrast(${intensity * 150}%) brightness(1.1) saturate(1.3) !important;
+      image-rendering: pixelated !important;
+      image-rendering: -moz-crisp-edges !important;
+      image-rendering: crisp-edges !important;
+      transform: scale(${0.8 + (pixelSize / 50)}) !important;
+      transition: all 0.5s ease !important;
+    }
+    
     .effect-container[data-effect-type="pixelate"] * {
       image-rendering: pixelated !important;
       image-rendering: -moz-crisp-edges !important;
       image-rendering: crisp-edges !important;
+      font-family: 'Courier New', monospace !important;
+      text-shadow: 1px 1px 0px rgba(0,0,0,0.5) !important;
+    }
+    
+    .effect-container[data-effect-type="pixelate"]::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        linear-gradient(90deg, transparent 50%, rgba(0,0,0,0.1) 50%),
+        linear-gradient(transparent 50%, rgba(0,0,0,0.1) 50%);
+      background-size: ${pixelSize}px ${pixelSize}px;
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.3;
     }
   `;
+  
   document.head.appendChild(pixelStyles);
+  
+  // Apply additional pixelation styles
+  container.style.filter = `contrast(${intensity * 150}%) brightness(1.1) saturate(1.3)`;
+  container.style.imageRendering = 'pixelated';
+  container.style.transform = `scale(${0.8 + (pixelSize / 50)})`;
+  container.style.transition = 'all 0.5s ease';
   
   return () => {
     container.style.filter = '';
     container.style.imageRendering = '';
+    container.style.transform = '';
+    container.style.transition = '';
     const styleElement = document.getElementById('pixelate-effect-styles');
     if (styleElement) {
       styleElement.remove();
@@ -752,25 +798,33 @@ const applyGlowEffect = (container: HTMLElement, parameters: Record<string, any>
   const glowStyles = document.createElement('style');
   glowStyles.id = 'glow-effect-styles';
   
-  let animation = '';
   if (pulse) {
-    animation = `
+    const animation = `
       @keyframes glow-pulse {
-        0%, 100% { filter: drop-shadow(0 0 ${intensity}px ${color}); }
-        50% { filter: drop-shadow(0 0 ${intensity * 2}px ${color}); }
+        0%, 100% { 
+          filter: drop-shadow(0 0 ${intensity}px ${color}) brightness(1.2); 
+          box-shadow: 0 0 ${intensity * 2}px ${color};
+        }
+        50% { 
+          filter: drop-shadow(0 0 ${intensity * 2}px ${color}) brightness(1.5); 
+          box-shadow: 0 0 ${intensity * 4}px ${color};
+        }
       }
     `;
+    glowStyles.textContent = animation;
     container.style.animation = 'glow-pulse 2s ease-in-out infinite';
   } else {
-    container.style.filter = `drop-shadow(0 0 ${intensity}px ${color})`;
+    // Static glow effect
+    container.style.filter = `drop-shadow(0 0 ${intensity}px ${color}) brightness(1.3)`;
+    container.style.boxShadow = `0 0 ${intensity * 2}px ${color}`;
   }
   
-  glowStyles.textContent = animation;
   document.head.appendChild(glowStyles);
   
   return () => {
     container.style.filter = '';
     container.style.animation = '';
+    container.style.boxShadow = '';
     const styleElement = document.getElementById('glow-effect-styles');
     if (styleElement) {
       styleElement.remove();

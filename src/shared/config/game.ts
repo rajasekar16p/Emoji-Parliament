@@ -884,6 +884,445 @@ export const PREDEFINED_LAWS: Law[] = [
       duration: 50,
       parameters: { scale: 1.15, speed: 'slow', color: 'rgba(255,192,203,0.3)' }
     }
+  },
+  
+  // Additional Diverse Laws
+  {
+    id: 'crystal-palace',
+    emoji: '💎',
+    title: 'Crystal Palace Act',
+    description: 'The parliament shall sparkle like precious gems!',
+    effect: {
+      type: 'sparkle',
+      duration: 55,
+      parameters: { color: '#00ffff', density: 35, size: 6 }
+    }
+  },
+  {
+    id: 'tornado-twist',
+    emoji: '🌪️',
+    title: 'Tornado Twist Law',
+    description: 'A whirlwind shall sweep through our democracy!',
+    effect: {
+      type: 'rotate',
+      duration: 30,
+      parameters: { angle: 1080, direction: 'clockwise', speed: 'fast' }
+    }
+  },
+  {
+    id: 'lighthouse-beacon',
+    emoji: '🗼',
+    title: 'Lighthouse Beacon Act',
+    description: 'A bright beacon shall guide our legislative ship!',
+    effect: {
+      type: 'glow',
+      duration: 60,
+      parameters: { color: '#ffffff', intensity: 25, pulse: true }
+    }
+  },
+  {
+    id: 'earthquake-tremor',
+    emoji: '🏔️',
+    title: 'Mountain Tremor Law',
+    description: 'The mountains shall shake with democratic power!',
+    effect: {
+      type: 'shake',
+      duration: 40,
+      parameters: { intensity: 12, direction: 'both', speed: 'normal' }
+    }
+  },
+  {
+    id: 'aurora-borealis',
+    emoji: '🌌',
+    title: 'Aurora Borealis Decree',
+    description: 'Northern lights shall dance across our parliament!',
+    effect: {
+      type: 'color-chaos',
+      duration: 50,
+      intensity: 0.9,
+      parameters: { pattern: 'aurora', changeInterval: 1200 }
+    }
+  },
+  {
+    id: 'desert-mirage',
+    emoji: '🏜️',
+    title: 'Desert Mirage Law',
+    description: 'Reality shall shimmer like a desert mirage!',
+    effect: {
+      type: 'wave',
+      duration: 45,
+      parameters: { amplitude: 8, frequency: 4, speed: 'fast' }
+    }
+  },
+  {
+    id: 'frozen-time',
+    emoji: '🧊',
+    title: 'Frozen Time Act',
+    description: 'Time shall freeze like ice crystals!',
+    effect: {
+      type: 'blur',
+      duration: 40,
+      parameters: { intensity: 4, type: 'gaussian' }
+    }
+  },
+  {
+    id: 'rocket-launch',
+    emoji: '🚀',
+    title: 'Rocket Launch Protocol',
+    description: 'We shall blast off to new legislative heights!',
+    effect: {
+      type: 'slide',
+      duration: 25,
+      parameters: { direction: 'up', distance: 200, speed: 'fast' }
+    }
+  },
+  {
+    id: 'disco-ball',
+    emoji: '🪩',
+    title: 'Disco Ball Parliament',
+    description: 'Mirror balls shall reflect our democratic spirit!',
+    effect: {
+      type: 'sparkle',
+      duration: 40,
+      parameters: { color: '#silver', density: 40, size: 3 }
+    }
+  },
+  {
+    id: 'lava-lamp',
+    emoji: '🌋',
+    title: 'Lava Lamp Lounge',
+    description: 'Groovy lava shall flow through our session!',
+    effect: {
+      type: 'fire',
+      duration: 45,
+      parameters: { intensity: 1.2, colors: ['#ff4500', '#ff6347', '#ff8c00', '#ffa500'] }
+    }
+  },
+  {
+    id: 'soap-bubble-party',
+    emoji: '🫧',
+    title: 'Soap Bubble Party',
+    description: 'Playful bubbles shall float through our debates!',
+    effect: {
+      type: 'bubble',
+      duration: 50,
+      parameters: { density: 25, colors: ['rgba(255,255,255,0.4)', 'rgba(173,216,230,0.4)', 'rgba(255,182,193,0.4)'] }
+    }
+  },
+  {
+    id: 'time-machine',
+    emoji: '⏰',
+    title: 'Time Machine Law',
+    description: 'We shall travel back to vintage times!',
+    effect: {
+      type: 'vintage',
+      duration: 60,
+      parameters: { grain: true, vignette: true }
+    }
+  },
+  {
+    id: 'neon-city',
+    emoji: '🌃',
+    title: 'Neon City Nights',
+    description: 'The parliament shall glow like a neon cityscape!',
+    effect: {
+      type: 'neon-glow',
+      duration: 45,
+      parameters: { colors: ['#ff0080', '#00ff80', '#8000ff', '#ff8000'], intensity: 20 }
+    }
+  },
+  {
+    id: 'microscope-view',
+    emoji: '🔬',
+    title: 'Microscope View Act',
+    description: 'We shall examine democracy under a microscope!',
+    effect: {
+      type: 'zoom',
+      duration: 35,
+      parameters: { scale: 3, type: 'in', speed: 'slow' }
+    }
+  },
+  {
+    id: 'kaleidoscope',
+    emoji: '🔮',
+    title: 'Kaleidoscope Parliament',
+    description: 'Reality shall fragment into beautiful patterns!',
+    effect: {
+      type: 'mirror-mode',
+      duration: 50,
+      parameters: { axis: 'vertical' }
+    }
+  },
+  {
+    id: 'starfield',
+    emoji: '⭐',
+    title: 'Starfield Navigation',
+    description: 'Stars shall guide our parliamentary journey!',
+    effect: {
+      type: 'sparkle',
+      duration: 60,
+      parameters: { color: '#ffff00', density: 30, size: 2 }
+    }
+  },
+  {
+    id: 'prism-light',
+    emoji: '🌈',
+    title: 'Prism Light Spectrum',
+    description: 'Light shall split into all colors of democracy!',
+    effect: {
+      type: 'color-chaos',
+      duration: 35,
+      intensity: 1.0,
+      parameters: { pattern: 'spectrum', changeInterval: 600 }
+    }
+  },
+  {
+    id: 'zen-garden',
+    emoji: '🧘',
+    title: 'Zen Garden Meditation',
+    description: 'Peaceful waves shall calm our legislative minds!',
+    effect: {
+      type: 'wave',
+      duration: 60,
+      parameters: { amplitude: 3, frequency: 1, speed: 'slow' }
+    }
+  },
+  {
+    id: 'hologram-future',
+    emoji: '👻',
+    title: 'Hologram Future Law',
+    description: 'We shall appear as futuristic holograms!',
+    effect: {
+      type: 'glow',
+      duration: 45,
+      parameters: { color: '#00ffff', intensity: 15, pulse: false }
+    }
+  },
+  
+  // 20 Additional Diverse Laws with Perfect Effect Matching
+  {
+    id: 'butterfly-garden',
+    emoji: '🦋',
+    title: 'Butterfly Garden Act',
+    description: 'Colorful butterflies shall flutter through our democracy!',
+    effect: {
+      type: 'confetti',
+      duration: 40,
+      intensity: 0.8,
+      parameters: { type: 'emoji', emojis: ['🦋', '🌸', '🌺', '🌼', '🌻'], speed: 'slow' }
+    }
+  },
+  {
+    id: 'thunderbolt-power',
+    emoji: '⚡',
+    title: 'Thunderbolt Power Law',
+    description: 'Electric energy shall surge through our parliament!',
+    effect: {
+      type: 'shake',
+      duration: 20,
+      parameters: { intensity: 25, direction: 'both', speed: 'fast' }
+    }
+  },
+  {
+    id: 'crystal-cave',
+    emoji: '🔮',
+    title: 'Crystal Cave Parliament',
+    description: 'Mystical crystals shall illuminate our path!',
+    effect: {
+      type: 'sparkle',
+      duration: 50,
+      parameters: { color: '#9370db', density: 30, size: 8 }
+    }
+  },
+  {
+    id: 'tornado-alley',
+    emoji: '🌪️',
+    title: 'Tornado Alley Decree',
+    description: 'A powerful tornado shall spin through our session!',
+    effect: {
+      type: 'rotate',
+      duration: 35,
+      parameters: { angle: 1440, direction: 'clockwise', speed: 'fast' }
+    }
+  },
+  {
+    id: 'northern-lights',
+    emoji: '🌌',
+    title: 'Northern Lights Display',
+    description: 'Aurora borealis shall dance across our digital sky!',
+    effect: {
+      type: 'color-chaos',
+      duration: 55,
+      intensity: 0.9,
+      parameters: { pattern: 'aurora', changeInterval: 800 }
+    }
+  },
+  {
+    id: 'deep-ocean',
+    emoji: '🌊',
+    title: 'Deep Ocean Depths',
+    description: 'We shall dive into the depths of democratic wisdom!',
+    effect: {
+      type: 'wave',
+      duration: 60,
+      parameters: { amplitude: 12, frequency: 2, speed: 'slow' }
+    }
+  },
+  {
+    id: 'solar-flare',
+    emoji: '☀️',
+    title: 'Solar Flare Eruption',
+    description: 'Intense solar energy shall energize our democracy!',
+    effect: {
+      type: 'glow',
+      duration: 40,
+      parameters: { color: '#ffa500', intensity: 30, pulse: true }
+    }
+  },
+  {
+    id: 'ice-age',
+    emoji: '🧊',
+    title: 'Ice Age Parliament',
+    description: 'Frozen crystals shall preserve our legislative wisdom!',
+    effect: {
+      type: 'snow',
+      duration: 50,
+      parameters: { density: 60, size: 'mixed' }
+    }
+  },
+  {
+    id: 'jungle-expedition',
+    emoji: '🌿',
+    title: 'Jungle Expedition Law',
+    description: 'Tropical foliage shall grow through our parliament!',
+    effect: {
+      type: 'confetti',
+      duration: 45,
+      intensity: 0.9,
+      parameters: { type: 'emoji', emojis: ['🌿', '🍃', '🌱', '🌳', '🦜'], speed: 'normal' }
+    }
+  },
+  {
+    id: 'rocket-science',
+    emoji: '🚀',
+    title: 'Rocket Science Protocol',
+    description: 'We shall blast off to new heights of understanding!',
+    effect: {
+      type: 'slide',
+      duration: 30,
+      parameters: { direction: 'up', distance: 300, speed: 'fast' }
+    }
+  },
+  {
+    id: 'diamond-rain',
+    emoji: '💎',
+    title: 'Diamond Rain Phenomenon',
+    description: 'Precious gems shall shower our noble assembly!',
+    effect: {
+      type: 'sparkle',
+      duration: 45,
+      parameters: { color: '#b9f2ff', density: 40, size: 6 }
+    }
+  },
+  {
+    id: 'time-warp',
+    emoji: '⏰',
+    title: 'Time Warp Distortion',
+    description: 'Time itself shall bend around our democracy!',
+    effect: {
+      type: 'blur',
+      duration: 50,
+      parameters: { intensity: 6, type: 'motion' }
+    }
+  },
+  {
+    id: 'disco-fever',
+    emoji: '🕺',
+    title: 'Disco Fever Night',
+    description: 'Groovy disco lights shall illuminate our dance floor!',
+    effect: {
+      type: 'color-chaos',
+      duration: 40,
+      intensity: 1.2,
+      parameters: { pattern: 'disco', changeInterval: 400 }
+    }
+  },
+  {
+    id: 'mountain-peak',
+    emoji: '🏔️',
+    title: 'Mountain Peak Assembly',
+    description: 'We shall reach the summit of democratic achievement!',
+    effect: {
+      type: 'zoom',
+      duration: 45,
+      parameters: { scale: 2, type: 'in', speed: 'slow' }
+    }
+  },
+  {
+    id: 'cosmic-dust',
+    emoji: '✨',
+    title: 'Cosmic Dust Cloud',
+    description: 'Stardust shall swirl around our cosmic parliament!',
+    effect: {
+      type: 'sparkle',
+      duration: 60,
+      parameters: { color: '#ffd700', density: 50, size: 3 }
+    }
+  },
+  {
+    id: 'lava-flow',
+    emoji: '🌋',
+    title: 'Lava Flow Spectacle',
+    description: 'Molten lava shall flow with democratic passion!',
+    effect: {
+      type: 'fire',
+      duration: 50,
+      parameters: { intensity: 1.5, colors: ['#ff4500', '#ff0000', '#ff6347', '#dc143c'] }
+    }
+  },
+  {
+    id: 'bubble-universe',
+    emoji: '🫧',
+    title: 'Bubble Universe Theory',
+    description: 'Reality bubbles shall float through our multiverse parliament!',
+    effect: {
+      type: 'bubble',
+      duration: 55,
+      parameters: { density: 30, colors: ['rgba(255,255,255,0.4)', 'rgba(173,216,230,0.4)', 'rgba(255,182,193,0.4)', 'rgba(144,238,144,0.4)'] }
+    }
+  },
+  {
+    id: 'retro-arcade',
+    emoji: '👾',
+    title: 'Retro Arcade Parliament',
+    description: 'Pixelated nostalgia shall transport us to the 80s!',
+    effect: {
+      type: 'pixelate',
+      duration: 45,
+      parameters: { pixelSize: 16, intensity: 2 }
+    }
+  },
+  {
+    id: 'film-noir',
+    emoji: '🎬',
+    title: 'Film Noir Drama',
+    description: 'Black and white cinematography shall tell our story!',
+    effect: {
+      type: 'sepia',
+      duration: 60,
+      parameters: { intensity: 1.0, vintage: true }
+    }
+  },
+  {
+    id: 'neon-cyberpunk',
+    emoji: '🌃',
+    title: 'Neon Cyberpunk Future',
+    description: 'Cyberpunk aesthetics shall define our digital democracy!',
+    effect: {
+      type: 'neon-glow',
+      duration: 50,
+      parameters: { colors: ['#ff0080', '#00ff80', '#8000ff', '#ff8000'], intensity: 25 }
+    }
   }
 ];
 

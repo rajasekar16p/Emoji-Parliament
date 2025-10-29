@@ -357,15 +357,40 @@ export class EffectManager {
   // Apply winning law effect
   static async applyWinningEffect(law: Law): Promise<ActiveEffect> {
     console.log('Applying winning effect for law:', law.id, law.title, law.effect);
-    const effect = EffectUtils.createActiveEffect(law);
-    await this.setActiveEffect(effect);
     
-    console.log('Effect applied successfully:', effect);
-    
-    // Broadcast effect update to all clients
-    await RealtimeManager.broadcastEffectUpdate(effect);
-    
-    return effect;
+    try {
+      const effect = EffectUtils.createActiveEffect(law);
+      
+      // Clear any existing effect first
+      await this.clearActiveEffect();
+      
+      // Apply the new effect
+      await this.setActiveEffect(effect);
+      
+      console.log('Effect applied successfully:', effect);
+      
+      // Broadcast effect update to all clients with retry
+      try {
+        await RealtimeManager.broadcastEffectUpdate(effect);
+        console.log('Effect broadcast successful');
+      } catch (broadcastError) {
+        console.error('Effect broadcast failed, retrying:', broadcastError);
+        // Retry once
+        setTimeout(async () => {
+          try {
+            await RealtimeManager.broadcastEffectUpdate(effect);
+            console.log('Effect broadcast retry successful');
+          } catch (retryError) {
+            console.error('Effect broadcast retry failed:', retryError);
+          }
+        }, 1000);
+      }
+      
+      return effect;
+    } catch (error) {
+      console.error('Failed to apply winning effect:', error);
+      throw error;
+    }
   }
 
   // Check and clean up expired effects
@@ -447,29 +472,49 @@ export class RoundManager {
       // Determine winning law
       const winningLaw = GameUtils.getWinningLaw(gameState.laws, voteCounts);
       
-      // Apply winning effect if there's a winner, or apply a random effect if no clear winner
+      // ALWAYS apply an effect - either from winner or randomly selected
       let effect: ActiveEffect | null = null;
+      let selectedLaw: Law;
+      
       if (winningLaw) {
-        console.log(`Clear winner found: ${winningLaw.title}, applying effect: ${winningLaw.effect.type}`);
-        effect = await EffectManager.applyWinningEffect(winningLaw);
+        selectedLaw = winningLaw;
+        console.log(`Clear winner found: ${winningLaw.title} with ${voteCounts[winningLaw.id]} votes, applying effect: ${winningLaw.effect.type}`);
       } else {
         // No clear winner - apply effect from the law with the most votes, or random if tied/no votes
         const lawsWithVotes = GameUtils.getWinningLaws(gameState.laws, voteCounts);
-        let selectedLaw: Law;
         
         if (lawsWithVotes.length > 0) {
           // There are tied winners, pick one randomly
           const randomIndex = Math.floor(Math.random() * lawsWithVotes.length);
           selectedLaw = lawsWithVotes[randomIndex]!;
-          console.log(`Tie detected, randomly selected: ${selectedLaw.title}, applying effect: ${selectedLaw.effect.type}`);
+          console.log(`Tie detected between ${lawsWithVotes.length} laws, randomly selected: ${selectedLaw.title}, applying effect: ${selectedLaw.effect.type}`);
         } else {
           // No votes at all, pick a random law from the round
           const randomIndex = Math.floor(Math.random() * gameState.laws.length);
           selectedLaw = gameState.laws[randomIndex]!;
           console.log(`No votes detected, randomly selected: ${selectedLaw.title}, applying effect: ${selectedLaw.effect.type}`);
         }
-        
+      }
+      
+      // Apply the effect with enhanced error handling
+      try {
         effect = await EffectManager.applyWinningEffect(selectedLaw);
+        console.log(`Effect ${selectedLaw.effect.type} applied successfully for law: ${selectedLaw.title}`);
+      } catch (effectError) {
+        console.error(`Failed to apply effect for law ${selectedLaw.title}:`, effectError);
+        // Try to apply a simple fallback effect
+        try {
+          const fallbackEffect = EffectUtils.createActiveEffect({
+            ...selectedLaw,
+            effect: { type: 'glow', duration: 30, parameters: { color: '#ffff00', intensity: 10, pulse: true } }
+          } as Law);
+          await EffectManager.setActiveEffect(fallbackEffect);
+          effect = fallbackEffect;
+          console.log('Applied fallback glow effect');
+        } catch (fallbackError) {
+          console.error('Even fallback effect failed:', fallbackError);
+          effect = null;
+        }
       }
 
       // Update game state to results phase with timer for results display
@@ -516,6 +561,18 @@ export class RoundManager {
 
       await GameStateManager.updateGameState(newGameState);
       
+      // Immediately broadcast the new round to ensure synchronization
+      await RealtimeManager.broadcastRoundStart(
+        newGameState.roundId,
+        newGameState.laws.map(law => ({
+          id: law.id,
+          emoji: law.emoji,
+          title: law.title,
+          description: law.description,
+        })),
+        newGameState.timeRemaining
+      );
+      
       return newGameState;
     } catch (error) {
       console.error('Error starting new round:', error);
@@ -529,10 +586,13 @@ export class RoundManager {
       // Clean up the old round data first
       await this.cleanupRoundData(gameState.roundId);
       
-      // Create the new round immediately instead of having a separate transition phase
+      // Create the new round with proper synchronization
       const newGameState = await this.startNewRound(gameState);
       
-      console.log(`Transitioned directly to new round: ${newGameState.roundId}`);
+      // Ensure the timer is properly reset and synchronized
+      await SafeRedisOperations.set(REDIS_KEYS.ROUND_TIMER(newGameState.roundId), Date.now().toString(), { ex: EXPIRATION_TIMES.ROUND_DURATION });
+      
+      console.log(`Transitioned directly to new round: ${newGameState.roundId} with timer reset`);
       return newGameState;
     } catch (error) {
       console.error('Error transitioning to new round:', error);
