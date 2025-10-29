@@ -95,6 +95,51 @@ export const EFFECT_CONFIGS = {
     type: 'pixelate' as const,
     duration: 45,
     parameters: { pixelSize: 8, intensity: 1 }
+  },
+  'sepia': {
+    type: 'sepia' as const,
+    duration: 60,
+    parameters: { intensity: 0.8, vintage: true }
+  },
+  'glow': {
+    type: 'glow' as const,
+    duration: 50,
+    parameters: { color: '#ffff00', intensity: 15, pulse: true }
+  },
+  'wave': {
+    type: 'wave' as const,
+    duration: 45,
+    parameters: { amplitude: 10, frequency: 2, speed: 'normal' }
+  },
+  'sparkle': {
+    type: 'sparkle' as const,
+    duration: 40,
+    parameters: { color: '#ffffff', density: 20, size: 4 }
+  },
+  'vintage': {
+    type: 'vintage' as const,
+    duration: 60,
+    parameters: { grain: true, vignette: true }
+  },
+  'neon-glow': {
+    type: 'neon-glow' as const,
+    duration: 50,
+    parameters: { colors: ['#ff0080', '#00ff80', '#8000ff'], intensity: 15 }
+  },
+  'fire': {
+    type: 'fire' as const,
+    duration: 35,
+    parameters: { intensity: 1, colors: ['#ff4500', '#ff6347', '#ffa500'] }
+  },
+  'snow': {
+    type: 'snow' as const,
+    duration: 60,
+    parameters: { density: 50, size: 'mixed' }
+  },
+  'bubble': {
+    type: 'bubble' as const,
+    duration: 45,
+    parameters: { density: 15, colors: ['rgba(255,255,255,0.3)', 'rgba(173,216,230,0.3)'] }
   }
 } as const;
 
@@ -457,10 +502,9 @@ export const PREDEFINED_LAWS: Law[] = [
     title: 'Golden Shower of Stars',
     description: 'Golden stars shall shower the parliament!',
     effect: {
-      type: 'confetti',
-      duration: 30,
-      intensity: 0.9,
-      parameters: { type: 'emoji', emojis: ['⭐', '🌟', '✨', '💫'], speed: 'slow' }
+      type: 'sparkle',
+      duration: 45,
+      parameters: { color: '#ffd700', density: 30, size: 6 }
     }
   },
   {
@@ -482,24 +526,14 @@ export const PREDEFINED_LAWS: Law[] = [
     emoji: '💡',
     title: 'Neon Parliament Act',
     description: 'Everything shall glow with neon colors!',
-    effect: {
-      type: 'color-chaos',
-      duration: 50,
-      intensity: 0.9,
-      parameters: { pattern: 'neon', changeInterval: 1500 }
-    }
+    effect: EFFECT_CONFIGS['neon-glow']
   },
   {
     id: 'sepia-nostalgia',
     emoji: '📸',
     title: 'Sepia Nostalgia Law',
     description: 'The parliament shall look like an old photograph!',
-    effect: {
-      type: 'color-chaos',
-      duration: 55,
-      intensity: 0.6,
-      parameters: { pattern: 'sepia', changeInterval: 3000 }
-    }
+    effect: EFFECT_CONFIGS['sepia']
   },
   {
     id: 'rainbow-text',
@@ -526,18 +560,13 @@ export const PREDEFINED_LAWS: Law[] = [
     }
   },
   
-  // Seasonal & Weather Laws (Unique Confetti)
+  // Seasonal & Weather Laws (Unique Effects)
   {
     id: 'winter-wonderland',
     emoji: '❄️',
     title: 'Winter Wonderland Law',
     description: 'Snowflakes shall fall in the digital parliament!',
-    effect: {
-      type: 'confetti',
-      duration: 45,
-      intensity: 0.6,
-      parameters: { type: 'emoji', emojis: ['❄️', '⛄', '🌨️', '🔷'], speed: 'slow' }
-    }
+    effect: EFFECT_CONFIGS['snow']
   },
   {
     id: 'autumn-leaves',
@@ -560,7 +589,7 @@ export const PREDEFINED_LAWS: Law[] = [
       type: 'confetti',
       duration: 35,
       intensity: 0.8,
-      parameters: { type: 'emoji', emojis: ['🌸', '🌺', '🌼', '🌻'], speed: 'normal' }
+      parameters: { type: 'emoji', emojis: ['🌸', '🌺', '🌼', '🌻'], speed: 'slow' }
     }
   },
   {
@@ -569,10 +598,9 @@ export const PREDEFINED_LAWS: Law[] = [
     title: 'Summer Vibes Law',
     description: 'Sunny summer elements shall brighten our day!',
     effect: {
-      type: 'confetti',
-      duration: 30,
-      intensity: 1.0,
-      parameters: { type: 'emoji', emojis: ['☀️', '🌞', '🏖️', '🍉'], speed: 'normal' }
+      type: 'glow',
+      duration: 50,
+      parameters: { color: '#ffa500', intensity: 20, pulse: true }
     }
   },
   
@@ -614,17 +642,16 @@ export const PREDEFINED_LAWS: Law[] = [
     }
   },
   
-  // Animal Laws (Unique Confetti)
+  // Animal Laws (Unique Effects)
   {
     id: 'cat-parliament',
     emoji: '🐱',
     title: 'Cat Parliament Act',
     description: 'Feline representatives shall oversee our democracy!',
     effect: {
-      type: 'confetti',
-      duration: 40,
-      intensity: 0.8,
-      parameters: { type: 'emoji', emojis: ['🐱', '🐈', '😸', '😺', '🙀'], speed: 'slow' }
+      type: 'wave',
+      duration: 45,
+      parameters: { amplitude: 5, frequency: 1, speed: 'slow' }
     }
   },
   {
@@ -633,10 +660,9 @@ export const PREDEFINED_LAWS: Law[] = [
     title: 'Dog Democracy Law',
     description: 'Loyal canines shall guide our legislative process!',
     effect: {
-      type: 'confetti',
-      duration: 38,
-      intensity: 0.9,
-      parameters: { type: 'emoji', emojis: ['🐶', '🐕', '🦮', '🐕‍🦺', '🐾'], speed: 'normal' }
+      type: 'shake',
+      duration: 35,
+      parameters: { intensity: 8, direction: 'both', speed: 'fast' }
     }
   },
   {
@@ -644,12 +670,7 @@ export const PREDEFINED_LAWS: Law[] = [
     emoji: '🐠',
     title: 'Ocean Life Parliament',
     description: 'Sea creatures shall bring wisdom from the depths!',
-    effect: {
-      type: 'confetti',
-      duration: 42,
-      intensity: 0.7,
-      parameters: { type: 'emoji', emojis: ['🐠', '🐟', '🦈', '🐙', '🦀', '🐚'], speed: 'slow' }
-    }
+    effect: EFFECT_CONFIGS['bubble']
   },
   
   // Space & Science Laws (Unique Effects)
@@ -659,10 +680,9 @@ export const PREDEFINED_LAWS: Law[] = [
     title: 'Space Exploration Act',
     description: 'Cosmic elements shall inspire our reach for the stars!',
     effect: {
-      type: 'confetti',
-      duration: 50,
-      intensity: 0.6,
-      parameters: { type: 'emoji', emojis: ['🚀', '🛸', '👽', '🌌', '🪐', '🌙'], speed: 'slow' }
+      type: 'sparkle',
+      duration: 60,
+      parameters: { color: '#ffffff', density: 25, size: 3 }
     }
   },
   {
@@ -671,10 +691,9 @@ export const PREDEFINED_LAWS: Law[] = [
     title: 'Science Lab Parliament',
     description: 'Scientific instruments shall guide our evidence-based decisions!',
     effect: {
-      type: 'confetti',
-      duration: 45,
-      intensity: 0.8,
-      parameters: { type: 'emoji', emojis: ['🧪', '🔬', '⚗️', '🧬', '🔭'], speed: 'normal' }
+      type: 'bubble',
+      duration: 50,
+      parameters: { density: 20, colors: ['rgba(0,255,0,0.3)', 'rgba(0,255,255,0.3)', 'rgba(255,0,255,0.3)'] }
     }
   },
   
@@ -704,17 +723,16 @@ export const PREDEFINED_LAWS: Law[] = [
     }
   },
   
-  // Sports & Games Laws (Unique Confetti)
+  // Sports & Games Laws (Unique Effects)
   {
     id: 'sports-championship',
     emoji: '⚽',
     title: 'Sports Championship Law',
     description: 'Athletic competition shall energize our democracy!',
     effect: {
-      type: 'confetti',
-      duration: 30,
-      intensity: 1.3,
-      parameters: { type: 'emoji', emojis: ['⚽', '🏀', '🏈', '⚾', '🎾', '🏆'], speed: 'fast' }
+      type: 'pulse',
+      duration: 40,
+      parameters: { scale: 1.2, speed: 'fast', color: '#00ff00' }
     }
   },
   {
@@ -749,10 +767,122 @@ export const PREDEFINED_LAWS: Law[] = [
     title: 'Artistic Expression Act',
     description: 'Creative tools shall paint our democratic canvas!',
     effect: {
-      type: 'confetti',
+      type: 'color-chaos',
+      duration: 50,
+      intensity: 1.0,
+      parameters: { pattern: 'rainbow', changeInterval: 800 }
+    }
+  },
+  
+  // Fire & Heat Laws
+  {
+    id: 'volcanic-parliament',
+    emoji: '🌋',
+    title: 'Volcanic Parliament Act',
+    description: 'The parliament shall burn with fiery passion!',
+    effect: EFFECT_CONFIGS['fire']
+  },
+  {
+    id: 'campfire-gathering',
+    emoji: '🔥',
+    title: 'Campfire Gathering Law',
+    description: 'We shall gather around the digital campfire!',
+    effect: {
+      type: 'fire',
       duration: 40,
-      intensity: 0.8,
-      parameters: { type: 'emoji', emojis: ['🎨', '🖌️', '✏️', '🖍️', '📐'], speed: 'normal' }
+      parameters: { intensity: 0.8, colors: ['#ff4500', '#ff6347', '#ffa500', '#ff8c00'] }
+    }
+  },
+  
+  // Magic & Fantasy Laws
+  {
+    id: 'magic-sparkles',
+    emoji: '✨',
+    title: 'Magic Sparkles Decree',
+    description: 'Magical sparkles shall enchant our democracy!',
+    effect: {
+      type: 'sparkle',
+      duration: 50,
+      parameters: { color: '#ff69b4', density: 25, size: 5 }
+    }
+  },
+  {
+    id: 'wizard-parliament',
+    emoji: '🧙‍♂️',
+    title: 'Wizard Parliament Act',
+    description: 'Ancient magic shall guide our decisions!',
+    effect: {
+      type: 'glow',
+      duration: 60,
+      parameters: { color: '#9370db', intensity: 12, pulse: true }
+    }
+  },
+  
+  // Weather Laws
+  {
+    id: 'thunderstorm-law',
+    emoji: '⛈️',
+    title: 'Thunderstorm Law',
+    description: 'Lightning shall illuminate our path!',
+    effect: {
+      type: 'shake',
+      duration: 25,
+      parameters: { intensity: 20, direction: 'both', speed: 'fast' }
+    }
+  },
+  {
+    id: 'rainbow-bridge',
+    emoji: '🌈',
+    title: 'Rainbow Bridge Act',
+    description: 'A rainbow shall bridge our differences!',
+    effect: {
+      type: 'color-chaos',
+      duration: 45,
+      parameters: { pattern: 'rainbow', changeInterval: 500 }
+    }
+  },
+  
+  // Vintage & Retro Laws
+  {
+    id: 'old-film-reel',
+    emoji: '🎞️',
+    title: 'Old Film Reel Law',
+    description: 'The parliament shall look like vintage cinema!',
+    effect: EFFECT_CONFIGS['vintage']
+  },
+  {
+    id: 'gramophone-era',
+    emoji: '📻',
+    title: 'Gramophone Era Decree',
+    description: 'We shall return to the golden age of radio!',
+    effect: {
+      type: 'sepia',
+      duration: 55,
+      parameters: { intensity: 0.9, vintage: true }
+    }
+  },
+  
+  // Underwater Laws
+  {
+    id: 'underwater-parliament',
+    emoji: '🌊',
+    title: 'Underwater Parliament Act',
+    description: 'We shall deliberate beneath the digital waves!',
+    effect: {
+      type: 'wave',
+      duration: 60,
+      parameters: { amplitude: 15, frequency: 3, speed: 'slow' }
+    }
+  },
+  {
+    id: 'jellyfish-dance',
+    emoji: '🪼',
+    title: 'Jellyfish Dance Law',
+    description: 'Graceful jellyfish shall float through our session!',
+    effect: {
+      type: 'pulse',
+      duration: 50,
+      parameters: { scale: 1.15, speed: 'slow', color: 'rgba(255,192,203,0.3)' }
     }
   }
 ];

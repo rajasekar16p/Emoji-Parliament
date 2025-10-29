@@ -12,6 +12,16 @@ Emoji Parliament is a groundbreaking real-time multiplayer democracy simulator t
 
 **Real-Time Shared Reality:** Every vote contributes to reshaping a shared digital world. When you vote for the "🌙 Mandatory Dark Mode Law," the entire parliament chamber plunges into darkness for everyone playing. Choose "🎉 Celebration Protocol" and animated confetti rains down on all participants' screens at the exact same moment. Select "🪞 Mirror Dimension Act" and watch the entire interface flip backwards for all players simultaneously.
 
+**Endless Democratic Chaos:** With over 80 unique laws featuring effects like interface flipping, color chaos, emoji rain, disco mode, earthquake shaking, matrix rain, pixelation, fire effects, snow particles, bubble animations, and gravity reversal, each session becomes a unique collaborative artwork where past democratic decisions continue to influence the present through persistent visual transformations.
+
+### 🎮 What Is Emoji Parliament?
+
+Emoji Parliament is a groundbreaking real-time multiplayer democracy simulator that transforms voting into an interactive visual spectacle. Built as a React application running on Reddit's Devvit platform, players participate in fast-paced 60-second voting rounds where they choose from 4 randomly selected "laws" - each represented by an emoji and promising a unique visual effect.
+
+**The Revolutionary Concept:** This isn't just a voting game - it's a collaborative digital art experiment where democracy has immediate visual consequences. When a law wins, it doesn't just update a scoreboard - it literally transforms the entire game interface with spectacular effects that all players experience simultaneously across their screens.
+
+**Real-Time Shared Reality:** Every vote contributes to reshaping a shared digital world. When you vote for the "🌙 Mandatory Dark Mode Law," the entire parliament chamber plunges into darkness for everyone playing. Choose "🎉 Celebration Protocol" and animated confetti rains down on all participants' screens at the exact same moment. Select "🪞 Mirror Dimension Act" and watch the entire interface flip backwards for all players simultaneously.
+
 **Endless Democratic Chaos:** With over 50 unique laws featuring effects like interface flipping, color chaos, emoji rain, disco mode, earthquake shaking, matrix rain, pixelation, and gravity reversal, each session becomes a unique collaborative artwork where past democratic decisions continue to influence the present through persistent visual transformations.
 
 ### What Makes This Game Revolutionary
@@ -27,7 +37,7 @@ Emoji Parliament is a groundbreaking real-time multiplayer democracy simulator t
 - **Seamless Continuity**: Rounds flow directly into each other without loading screens or interruptions
 - **Resilient Connection**: Automatic reconnection and error recovery ensures no vote is lost
 
-**🎨 50+ Spectacular Visual Effects That Transform Reality**:
+**🎨 80+ Spectacular Visual Effects That Transform Reality**:
 - **🔄 The Great Flip Act**: Flips the entire interface using CSS transforms, creating disorienting but hilarious gameplay
 - **🌙 Mandatory Dark Mode Law**: Dynamically injects dark theme CSS, shrouding parliament in dramatic darkness
 - **🎉 Celebration Protocol**: Spawns animated confetti particles with physics simulation raining from the screen
@@ -43,9 +53,14 @@ Emoji Parliament is a groundbreaking real-time multiplayer democracy simulator t
 - **🎮 Pixel Parliament**: Applies retro pixelation effects for nostalgic 8-bit aesthetics
 - **☔ Emoji Rain Act**: Parliament emojis (🏛️, ⚖️, 🗳️, 👑) cascade down with realistic falling physics
 - **🕺 Parliamentary Disco Decree**: Transforms backgrounds with rapid color cycling and disco patterns
-- **❄️ Winter Wonderland**: Snow particles fall across the parliament chamber
-- **🍂 Autumn Leaves**: Colorful leaves drift across the screen with physics
-- **🚀 Space Parliament**: The chamber floats in space with starfield backgrounds
+- **❄️ Winter Wonderland**: Snow particles fall across the parliament chamber with realistic physics
+- **🍂 Autumn Leaves**: Colorful leaves drift across the screen with natural falling motion
+- **🔥 Volcanic Parliament**: Fiery effects with flickering colors and heat-like distortions
+- **🫧 Ocean Bubbles**: Floating bubbles rise from the bottom with gentle physics simulation
+- **✨ Magic Sparkles**: Twinkling stars appear and disappear across the interface
+- **📸 Sepia Nostalgia**: Vintage photograph filter transforms the parliament into old-timey sepia
+- **💡 Neon Glow**: Cyberpunk-style neon lighting effects with pulsing colors
+- **🌊 Wave Motion**: Wavy distortions make the interface flow like water
 
 **📱 Mobile-First Democratic Experience**: 
 - **Touch-Optimized Components**: 44px minimum touch targets with `.touch-button` utility classes
@@ -65,6 +80,15 @@ Emoji Parliament is a groundbreaking real-time multiplayer democracy simulator t
 - **[Vite 6.2.4](https://vite.dev/)**: Lightning-fast build system with hot reloading for both client and server development
 - **[Tailwind CSS 4.1.6](https://tailwindcss.com/)**: Mobile-first responsive styling with custom utilities for touch interactions
 - **[TypeScript 5.8.2](https://www.typescriptlang.org/)**: Strict type checking across client, server, and shared code modules
+
+### Advanced Effect System
+
+- **EffectEngine**: Modular visual effect system with 23 different effect types
+- **Hardware Acceleration**: GPU-accelerated CSS transforms and animations
+- **Mobile Optimization**: Adaptive effect quality based on device capabilities
+- **Accessibility Support**: Respects `prefers-reduced-motion` user preferences
+- **Dynamic Injection**: Runtime CSS generation and DOM manipulation
+- **Automatic Cleanup**: Memory-efficient effect lifecycle management
 
 ## How to Play
 
@@ -174,7 +198,7 @@ When `timeRemaining` reaches zero, the `RoundManager` executes seamless transiti
 
 ### 🎭 Complete Law & Effect Catalog
 
-The game features **50+ unique laws** with spectacular visual effects that transform the entire parliament:
+The game features **80+ unique laws** with spectacular visual effects that transform the entire parliament:
 
 #### **🔄 The Great Flip Act**
 - **Effect**: Flips the entire interface horizontally or vertically
@@ -271,6 +295,42 @@ The game features **50+ unique laws** with spectacular visual effects that trans
 - **Duration**: 60 seconds
 - **Experience**: Parliament becomes a space station with cosmic themes
 - **Theme**: Dark space background with twinkling stars
+
+#### **🔥 Volcanic Parliament Act**
+- **Effect**: Fiery flickering effects with heat-like distortions
+- **Duration**: 35 seconds
+- **Experience**: The parliament burns with passionate democratic fire
+- **Colors**: Orange, red, and yellow flame colors with intensity variations
+
+#### **🫧 Ocean Bubbles Effect**
+- **Effect**: Floating bubbles rise from the bottom of the screen
+- **Duration**: 45 seconds
+- **Experience**: Underwater parliament atmosphere with gentle bubble physics
+- **Colors**: Translucent white, light blue, and pink bubbles
+
+#### **✨ Magic Sparkles Decree**
+- **Effect**: Twinkling stars appear and disappear across the interface
+- **Duration**: 40-50 seconds
+- **Experience**: Magical enchantment transforms the democratic process
+- **Variations**: Different colors and densities of sparkles
+
+#### **📸 Sepia Nostalgia Law**
+- **Effect**: Vintage photograph filter with aged appearance
+- **Duration**: 60 seconds
+- **Experience**: Parliament looks like historical documentation
+- **Filter**: Sepia tone with optional vintage grain effects
+
+#### **💡 Neon Parliament Act**
+- **Effect**: Cyberpunk-style neon lighting with pulsing colors
+- **Duration**: 50-60 seconds
+- **Experience**: Futuristic neon glow transforms the interface
+- **Colors**: Bright neon pink, cyan, purple, and orange cycling effects
+
+#### **🌊 Wave Motion Effect**
+- **Effect**: Wavy distortions make the interface flow like water
+- **Duration**: 45-60 seconds
+- **Experience**: The parliament undulates with ocean-like motion
+- **Physics**: Configurable amplitude and frequency for wave patterns
 
 #### **💡 Neon Parliament Act**
 - **Effect**: Everything glows with neon colors and lighting effects
@@ -386,23 +446,31 @@ The game features **50+ unique laws** with spectacular visual effects that trans
 
 **Seamless Round Transitions:**
 - No loading screens or interruptions between rounds
-- Effects persist across round boundaries
-- Instant transition from results to new voting
-- Continuous gameplay experience
+- Effects persist across round boundaries with duration tracking
+- Instant transition from results to new voting (10-second results phase)
+- Continuous gameplay experience with automatic round progression
+- Smart effect preservation during round changes
 
 **Connection Recovery:**
-- Automatic reconnection if network drops
-- Vote synchronization on reconnect
-- Effect state restoration
-- Seamless gameplay continuation
-- Real-time connection status indicators
+- Automatic reconnection if network drops with exponential backoff
+- Vote synchronization on reconnect with localStorage backup
+- Effect state restoration and synchronization across clients
+- Seamless gameplay continuation with network status indicators
+- Real-time connection quality monitoring and adaptive polling
 
 **Performance Optimization:**
-- Adaptive effect quality based on device capabilities
-- Reduced animation complexity on low-end devices
-- Network usage optimization for mobile connections
-- Battery-conscious rendering on mobile devices
-- Hardware-accelerated animations
+- Adaptive effect quality based on device capabilities detection
+- Reduced animation complexity on low-end devices (< 4GB RAM)
+- Network usage optimization for mobile connections and data saver mode
+- Battery-conscious rendering with `requestAnimationFrame` optimization
+- Hardware-accelerated animations with GPU transforms and `will-change` properties
+- Automatic cleanup of DOM elements and event listeners
+
+**Anti-Repetition System:**
+- Fisher-Yates shuffle algorithm for law selection randomization
+- Recently used law tracking (40% of total laws) to prevent repetition
+- Partial reset system when available laws run low
+- Ensures variety across multiple gameplay sessions
 
 ## 🚀 Game Status: Production Ready!
 
@@ -410,7 +478,8 @@ The game features **50+ unique laws** with spectacular visual effects that trans
 
 ✅ **Complete React Architecture**: Full component hierarchy from `App.tsx` to specialized hooks and utilities  
 ✅ **Real-time Multiplayer System**: Live voting synchronization via `useRealtime` hook and Devvit's realtime capabilities  
-✅ **50+ Visual Effects**: Complete `EffectEngine` with CSS-based transformations, particle systems, and dynamic styling  
+✅ **80+ Visual Effects**: Complete `EffectEngine` with 23 effect types including CSS transformations, particle systems, and dynamic styling  
+✅ **Advanced Effect System**: Fire, snow, bubble, sparkle, sepia, neon glow, and wave effects with hardware acceleration  
 ✅ **Mobile-First Design**: Responsive components with touch-optimized interactions and adaptive performance  
 ✅ **Robust State Management**: Comprehensive hooks (`useGameState`, `useVoting`, `useEffects`) with error recovery  
 ✅ **Performance Optimization**: Adaptive animations, network batching, and device capability detection  
@@ -418,6 +487,7 @@ The game features **50+ unique laws** with spectacular visual effects that trans
 ✅ **Error Handling & Recovery**: Comprehensive error boundaries, network status monitoring, and graceful degradation  
 ✅ **Leaderboard System**: Optional participant tracking with privacy protection and real-time updates  
 ✅ **Vote Synchronization**: Robust vote clearing with localStorage backup and round-based state management  
+✅ **Accessibility Features**: Motion preference respect, screen reader support, and mobile optimization  
 
 ## Getting Started
 
@@ -465,26 +535,28 @@ The game features **50+ unique laws** with spectacular visual effects that trans
   - `GameBoard.tsx`: Responsive main layout with CSS Grid and `EffectEngine` integration
   - `LawCard.tsx`: Interactive voting cards with real-time updates and `GameUtils.isLawWinning` logic
   - `RoundTimer.tsx`: Circular SVG countdown timer with portal rendering and warning states
-- **Effect System**:
-  - `EffectEngine.tsx`: Modular visual effect application with CSS transforms and automatic cleanup
+  - `Leaderboard.tsx`: Collapsible participant tracking with privacy-protected user IDs
+- **Advanced Effect System**:
+  - `EffectEngine.tsx`: Modular visual effect application with 23 effect types and automatic cleanup
   - `EffectIndicator.tsx`: Active effect display with progress tracking and transition status
-  - `effects.css`: CSS animations and transformations for all 50+ visual effects
+  - `effects.css`: CSS animations and transformations for 80+ visual effects including particles, distortions, and filters
 - **State Management Hooks**:
   - `useGameState.ts`: Server synchronization with `CircuitBreaker` pattern and error handling
   - `useVoting.ts`: Vote submission pipeline with duplicate prevention and rate limiting
   - `useRealtime.ts`: Live event subscriptions with connection recovery and health monitoring
   - `useEffects.ts`: Effect lifecycle management with automatic cleanup via `EffectUtils`
-  - `useLeaderboard.ts`: Optional participant tracking with privacy protection
-  - `usePerformance.ts`: Adaptive optimization based on device capabilities
+  - `useLeaderboard.ts`: Optional participant tracking with privacy protection and real-time updates
+  - `usePerformance.ts`: Adaptive optimization based on device capabilities and network conditions
 - **Error Handling & Recovery**:
-  - `ErrorBoundary.tsx`: React error boundary with retry functionality
+  - `ErrorBoundary.tsx`: React error boundary with retry functionality and development error details
   - `ErrorRecovery.tsx`: User-friendly error display with recovery options
-  - `NetworkStatus.tsx`: Connection monitoring with automatic reconnection
-  - `MobileNotification.tsx`: Toast notification system with mobile optimization
-- **Performance & Mobile**:
-  - Mobile-first CSS with touch targets, safe areas, and responsive breakpoints
-  - Adaptive animations based on device capabilities and user preferences
-  - Network optimization with request batching and adaptive polling intervals
+  - `NetworkStatus.tsx`: Connection monitoring with automatic reconnection and quality indicators
+  - `MobileNotification.tsx`: Toast notification system with mobile optimization and touch-friendly controls
+- **Performance & Mobile Optimization**:
+  - Mobile-first CSS with 44px touch targets, safe areas, and responsive breakpoints
+  - Adaptive animations based on device capabilities (`navigator.deviceMemory`, connection type)
+  - Network optimization with request batching, adaptive polling intervals, and data saver detection
+  - Hardware-accelerated effects with GPU transforms and automatic quality reduction on low-end devices
 
 ### Server-Side Express API (`src/server/`)
 - **Core Modules**:
