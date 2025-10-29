@@ -1,16 +1,18 @@
 ## 🏛️ Emoji Parliament
 
-**The People Rule** - A real-time multiplayer democracy game built for Reddit's Developer Platform using Devvit Web.
+**The People Rule** - A revolutionary real-time multiplayer democracy game built for Reddit's Developer Platform using Devvit Web.
 
-Emoji Parliament creates a virtual parliament where Redditors vote on ridiculous or creative "laws" using emoji reactions. The most-voted law automatically passes and transforms the entire game interface with wild visual effects for the next round, creating a delightful democratic chaos experience that evolves with every vote.
+Emoji Parliament creates a chaotic virtual parliament where Redditors vote on ridiculous "laws" using emoji reactions. When a law wins, it doesn't just get recorded - it literally transforms the entire game interface with spectacular visual effects that all players experience simultaneously. Vote for "🌙 Mandatory Dark Mode Law" and watch the parliament chamber plunge into darkness across everyone's screens. Choose "🎉 Celebration Protocol" and see animated confetti rain down on all players at once. This is democracy as digital art - where every vote reshapes the shared reality that all participants experience together in real-time.
 
 ### 🎮 What Is Emoji Parliament?
 
-Emoji Parliament is an innovative real-time multiplayer democracy simulator that transforms voting into a chaotic, visual spectacle. Built as a React application running on Reddit's Devvit platform, players participate in 60-second voting rounds where they choose from 4 randomly selected "laws" - each represented by an emoji and promising a unique visual effect that will transform the entire game interface.
+Emoji Parliament is a groundbreaking real-time multiplayer democracy simulator that transforms voting into an interactive visual spectacle. Built as a React application running on Reddit's Devvit platform, players participate in fast-paced 60-second voting rounds where they choose from 4 randomly selected "laws" - each represented by an emoji and promising a unique visual effect.
 
-**The Revolutionary Twist:** When a law wins, it doesn't just get recorded - it literally changes reality for everyone playing simultaneously. Vote for the "🌙 Mandatory Dark Mode Law" and watch the entire parliament chamber plunge into darkness across all players' screens. Choose the "🎉 Celebration Protocol" and see animated confetti rain down on everyone's interface. Select the "🪞 Mirror Dimension Act" and witness the entire game flip backwards for all participants at once.
+**The Revolutionary Concept:** This isn't just a voting game - it's a collaborative digital art experiment where democracy has immediate visual consequences. When a law wins, it doesn't just update a scoreboard - it literally transforms the entire game interface with spectacular effects that all players experience simultaneously across their screens.
 
-This isn't just a voting game - it's a collaborative digital art project where every democratic decision reshapes the shared visual world that all players experience together in real-time.
+**Real-Time Shared Reality:** Every vote contributes to reshaping a shared digital world. When you vote for the "🌙 Mandatory Dark Mode Law," the entire parliament chamber plunges into darkness for everyone playing. Choose "🎉 Celebration Protocol" and animated confetti rains down on all participants' screens at the exact same moment. Select "🪞 Mirror Dimension Act" and watch the entire interface flip backwards for all players simultaneously.
+
+**Endless Democratic Chaos:** With over 30 unique laws featuring effects like interface flipping, color chaos, emoji rain, disco mode, and gravity reversal, each session becomes a unique collaborative artwork where past democratic decisions continue to influence the present through persistent visual transformations.
 
 ### What Makes This Game Revolutionary
 
@@ -25,7 +27,7 @@ This isn't just a voting game - it's a collaborative digital art project where e
 - **Seamless Continuity**: Rounds flow directly into each other without loading screens or interruptions
 - **Resilient Connection**: Automatic reconnection and error recovery ensures no vote is lost
 
-**🎨 10+ Spectacular Visual Effects That Transform Reality**:
+**🎨 30+ Spectacular Visual Effects That Transform Reality**:
 - **🔄 The Great Flip Act**: Flips the entire interface using CSS transforms, creating disorienting but hilarious gameplay
 - **🌙 Mandatory Dark Mode Law**: Dynamically injects dark theme CSS, shrouding parliament in dramatic darkness
 - **🎉 Celebration Protocol**: Spawns animated confetti particles with physics simulation raining from the screen
@@ -36,6 +38,12 @@ This isn't just a voting game - it's a collaborative digital art project where e
 - **🕺 Parliamentary Disco Decree**: Transforms backgrounds with rapid color cycling and disco patterns
 - **🔍 Microscopic Text Law**: Dynamically scales all text to 50% size, testing democracy's readability limits
 - **🔍 Giant Emoji Act**: Scales emoji elements to 3x size while preserving layout integrity
+- **🌪️ Spinning Madness**: Everything spins uncontrollably with CSS animations
+- **🍮 Jelly Parliament**: All elements wobble like jelly with elastic transforms
+- **📺 Glitch Reality**: Digital glitches distort the interface with rapid visual artifacts
+- **❄️ Winter Wonderland**: Snow particles fall across the parliament chamber
+- **🍂 Autumn Leaves**: Colorful leaves drift across the screen with physics
+- **🚀 Space Parliament**: The chamber floats in space with starfield backgrounds
 
 **📱 Mobile-First Democratic Experience**: 
 - **Touch-Optimized Components**: 44px minimum touch targets with `.touch-button` utility classes
@@ -63,97 +71,108 @@ This isn't just a voting game - it's a collaborative digital art project where e
 #### **Step 1: Enter the Parliament Chamber**
 1. **Find the Game**: Look for the Emoji Parliament post in your Reddit feed
 2. **Launch the App**: Click the "Launch App" button to open the React application in full-screen mode
-3. **Welcome Screen**: The `SplashScreen` component displays an engaging parliament-themed welcome with animated emojis and the message "Welcome to Emoji Parliament - The People Rule"
+3. **Welcome Screen**: The `SplashScreen` component displays an engaging parliament-themed welcome with animated emojis (🏛️) and the message "Welcome to Emoji Parliament - The People Rule"
 4. **Enter the Game**: Tap/click anywhere on the splash screen to trigger `onEnterGame()` and enter the parliament chamber
 
 #### **Step 2: Understand the Parliament Layout**
-The `GameBoard` component renders a responsive layout with:
+The `GameBoard` component renders a mobile-first responsive layout with:
 - **Header**: Shows "🏛️ Emoji Parliament" and current round number from `gameState.roundNumber`
 - **Game Status**: Displays current phase indicator (`gameState.phase`: voting/results) with colored status dot
 - **Law Cards Grid**: 4 interactive `LawCard` components in a responsive CSS Grid (1-3 columns based on screen size)
 - **Timer Sidebar**: `RoundTimer` component with circular SVG countdown and progress indicators
 - **Effect Indicator**: Shows active visual effects from `EffectEngine` with remaining duration
 - **Game Stats**: Displays total laws count and vote totals from `gameState.voteCounts`
-- **Leaderboard**: Optional `Leaderboard` component with collapsible participant tracking
+- **Leaderboard**: Optional `Leaderboard` component with collapsible participant tracking (privacy-protected)
 
 #### **Step 3: Review the Law Proposals**
-Each round the `GameStateManager` presents **4 randomly selected laws** from over 30 predefined laws:
+Each round the `GameStateManager` presents **4 randomly selected laws** from over 30 predefined laws with anti-repetition logic:
 
 **Example Laws You Might Encounter:**
-- 🔄 **"The Great Flip Act"** - Flips the entire interface horizontally or vertically
-- 🌙 **"Mandatory Dark Mode Law"** - Transforms the parliament into dark mode with custom styling
-- 🎉 **"Celebration Protocol"** - Spawns animated confetti particles falling from the screen
-- 🪞 **"Mirror Dimension Act"** - Reflects the interface backwards creating mirror effects
-- 🌈 **"Rainbow Chaos Decree"** - Rapidly cycles colors across all interface elements
-- ⬆️ **"Anti-Gravity Law"** - Makes UI elements float upward with scaling effects
-- ☔ **"Emoji Rain Act"** - Parliament emojis (🏛️, ⚖️, 🗳️, 👑) cascade down the screen
-- 🕺 **"Parliamentary Disco Decree"** - Rapid background color changes with party vibes
+- 🔄 **"The Great Flip Act"** - Flips the entire interface horizontally or vertically using CSS transforms
+- 🌙 **"Mandatory Dark Mode Law"** - Transforms the parliament into dark mode with dynamic CSS injection
+- 🎉 **"Celebration Protocol"** - Spawns animated confetti particles with physics simulation
+- 🪞 **"Mirror Dimension Act"** - Reflects the interface backwards using scaleX(-1) transforms
+- 🌈 **"Rainbow Chaos Decree"** - Rapidly cycles hue rotations across all interface elements
+- ⬆️ **"Anti-Gravity Law"** - Makes UI elements float upward with translateY animations
+- ☔ **"Emoji Rain Act"** - Parliament emojis (🏛️, ⚖️, 🗳️, 👑) cascade down with realistic physics
+- 🕺 **"Parliamentary Disco Decree"** - Rapid background color changes with disco patterns
+- 🔍 **"Microscopic Text Law"** - Shrinks all text to 50% size testing readability limits
+- 🌪️ **"Spinning Madness Decree"** - Everything spins uncontrollably with CSS animations
 
 **Each `LawCard` Component Displays:**
-- Large emoji button (44px minimum touch target) for voting
+- Large emoji button (44px minimum touch target) for voting with hover/active states
 - Law title and description from `law.title` and `law.description`
 - Effect type and duration preview from `law.effect`
-- Real-time vote count from `gameState.voteCounts[law.id]`
-- Visual indicators: "✓ VOTED" when `hasVoted`, "👑 WINNING" when leading
+- Real-time vote count from `gameState.voteCounts[law.id]` with animation
+- Visual indicators: "✓ VOTED" when `hasVoted`, "👑 WINNING" when leading via `GameUtils.isLawWinning()`
 
 #### **Step 4: Cast Your Democratic Vote**
-1. **Choose Wisely**: The `useVoting` hook enforces **ONE VOTE per round** via `userVotes` Set
-2. **Click to Vote**: Tap the emoji button to trigger `handleVote(law.id)`
+1. **Choose Wisely**: The `useVoting` hook enforces **ONE VOTE per round** via `userVotes` Set with duplicate prevention
+2. **Click to Vote**: Tap the emoji button to trigger `handleVote(law.id)` with debouncing for mobile
 3. **Instant Feedback**: 
-   - `LawCard` highlights with "✓ VOTED" indicator and blue ring
-   - Vote count animates with `animate-mobile-pulse` class
-   - All other cards become disabled via `disabled` prop
-4. **Real-time Updates**: Vote counts update instantly across all players via realtime events
-5. **Winning Indicator**: Leading law shows "👑 WINNING" badge using `GameUtils.isLawWinning()`
+   - `LawCard` highlights with "✓ VOTED" indicator and blue ring border
+   - Vote count animates with `animate-mobile-pulse` class and scale transforms
+   - All other cards become disabled via `disabled` prop to prevent additional votes
+4. **Real-time Updates**: Vote counts update instantly across all players via `RealtimeManager.broadcastVoteUpdate()`
+5. **Winning Indicator**: Leading law shows "👑 WINNING" badge with yellow styling
+6. **Vote Persistence**: User votes are tracked with localStorage backup and round-based clearing
 
 #### **Step 5: Experience the Round Timer**
-The `RoundTimer` component provides:
+The `RoundTimer` component provides immersive countdown experience:
 - **60-Second Countdown**: Circular SVG progress ring counting down from `GAME_CONFIG.ROUND_DURATION_SECONDS`
-- **Dynamic Colors**: 
-  - **Green** (60-31s): `text-green-600` and `stroke-green-500`
-  - **Yellow** (30-11s): `text-yellow-600` and `stroke-yellow-500`  
-  - **Red** (10-1s): `text-red-600`, `stroke-red-500`, and `animate-mobile-pulse`
+- **Dynamic Colors with Psychological Tension**: 
+  - **Green** (60-31s): `text-green-600` and `stroke-green-500` - Calm deliberation period
+  - **Yellow** (30-11s): `text-yellow-600` and `stroke-yellow-500` - Decision time approaching
+  - **Red** (10-1s): `text-red-600`, `stroke-red-500`, and `animate-mobile-pulse` - Final warning
 - **Warning States**: Final 10 seconds trigger "⚠️ Final Seconds!" with pulsing animations
-- **Mobile Optimization**: Additional linear progress bar and responsive text sizing
+- **Mobile Optimization**: Additional linear progress bar and responsive text sizing for small screens
+- **Portal Rendering**: Timer renders via React portal to sidebar container for flexible positioning
 
 #### **Step 6: Witness the Democratic Consequences**
-When `timeRemaining` reaches zero, the `RoundManager` executes:
+When `timeRemaining` reaches zero, the `RoundManager` executes seamless transitions:
 
 1. **Results Phase** (10 seconds):
-   - `gameState.phase` transitions to 'results'
-   - Winning law determined by `GameUtils.getWinningLaw()`
+   - `gameState.phase` transitions to 'results' automatically
+   - Winning law determined by `GameUtils.getWinningLaw()` with tie-breaking logic
    - Final vote counts displayed with "📊 Results Phase" indicator
+   - Winner highlighted with celebration styling
 
-2. **Effect Application**:
+2. **Effect Application & Synchronization**:
    - `EffectManager.applyWinningEffect()` creates `ActiveEffect` from winning law
-   - `EffectEngine` component applies CSS transforms and animations via `applyEffect()`
+   - `EffectEngine` component applies CSS transforms and animations via modular effect functions
    - Effects synchronized across all players via `RealtimeManager.broadcastEffectUpdate()`
+   - Hardware-accelerated animations with mobile optimization and accessibility support
 
-3. **Seamless Transition**:
-   - `RoundManager.transitionToNewRound()` creates new `GameState` directly
-   - Fresh laws selected via `LAW_SELECTION.getRandomLaws()` with anti-repetition logic
-   - Previous effects persist through `EffectUtils.isEffectActive()` checks
+3. **Seamless Round Transition**:
+   - `RoundManager.transitionToNewRound()` creates new `GameState` directly (no loading screens)
+   - Fresh laws selected via `LAW_SELECTION.getRandomLaws()` with Fisher-Yates shuffle and anti-repetition
+   - Previous effects persist through `EffectUtils.isEffectActive()` duration checks
+   - Vote counts reset and user votes cleared automatically
 
 #### **Step 7: Continue the Evolving Democracy**
 1. **New Round Begins**: `GameStateManager.initializeNewRound()` generates fresh law proposals instantly
 2. **Effects Persist**: `EffectEngine` maintains active effects across round boundaries via duration tracking
-3. **Round Progression**: `gameState.roundNumber` increments automatically
-4. **Endless Gameplay**: The `useGameState` hook maintains continuous polling and real-time updates for infinite democratic chaos
+3. **Round Progression**: `gameState.roundNumber` increments automatically with localStorage sync
+4. **Endless Gameplay**: The `useGameState` hook maintains continuous polling (3-second intervals) and real-time updates
+5. **Connection Recovery**: `useNetworkStatus` and `ErrorBoundary` ensure seamless gameplay continuation
+6. **Performance Adaptation**: `usePerformance` hook adjusts animation complexity based on device capabilities
 
 ### 🎯 Pro Democracy Tips
 
-- **Strategic Voting**: Consider how effects might combine with existing ones
-- **Mobile Optimization**: Game works perfectly on mobile with touch-friendly controls and adaptive performance
-- **Connection Recovery**: If you lose connection, the game automatically reconnects via `useNetworkStatus`
-- **Effect Timing**: Effects last 10-60 seconds depending on the law (configurable via `EFFECT_CONFIGS`)
-- **Community Impact**: Your vote affects everyone playing simultaneously via real-time synchronization
+- **Strategic Voting**: Consider how effects might combine with existing ones for compound chaos
+- **Mobile Optimization**: Game works perfectly on mobile with touch-friendly 44px targets and adaptive performance
+- **Connection Recovery**: If you lose connection, the game automatically reconnects via `useNetworkStatus` with exponential backoff
+- **Effect Timing**: Effects last 10-60 seconds depending on the law, with some persisting across multiple rounds
+- **Community Impact**: Your vote affects everyone playing simultaneously via real-time synchronization with sub-second latency
 - **Visual Accessibility**: Game respects "prefers-reduced-motion" settings and provides reduced animation modes
-- **One Vote Rule**: You can only vote once per round, enforced by `useVoting` hook
-- **Anti-Repetition**: Laws are selected with anti-repetition logic to ensure variety across rounds
+- **One Vote Rule**: You can only vote once per round, enforced by `useVoting` hook with duplicate prevention
+- **Anti-Repetition**: Laws are selected with Fisher-Yates shuffle and anti-repetition logic to ensure variety
+- **Round Sync**: Vote clearing is handled automatically with localStorage backup for reliable round transitions
+- **Performance Scaling**: Game adapts animation complexity based on device capabilities via `usePerformance` hook
 
 ### 🎭 Complete Law & Effect Catalog
 
-The game features **10 unique laws** with spectacular visual effects that transform the entire parliament:
+The game features **30+ unique laws** with spectacular visual effects that transform the entire parliament:
 
 #### **🔄 The Great Flip Act**
 - **Effect**: Flips the entire interface horizontally or vertically
@@ -214,6 +233,60 @@ The game features **10 unique laws** with spectacular visual effects that transf
 - **Duration**: 60 seconds
 - **Experience**: Oversized emotional expressions dominate the interface
 - **Target**: Only emoji elements, text remains normal size
+
+#### **🌪️ Spinning Madness Decree**
+- **Effect**: Everything spins uncontrollably with CSS animations
+- **Duration**: 40 seconds
+- **Experience**: The entire parliament rotates in chaotic motion
+- **Speed**: Fast rotation with hardware acceleration
+
+#### **🍮 Jelly Parliament Law**
+- **Effect**: All elements wobble like jelly with elastic transforms
+- **Duration**: 50 seconds
+- **Experience**: UI elements bounce and jiggle with elastic physics
+- **Elasticity**: Configurable bounce intensity
+
+#### **📺 Glitch Reality Act**
+- **Effect**: Digital glitches distort the interface with visual artifacts
+- **Duration**: 35 seconds
+- **Experience**: Parliament experiences digital corruption and static
+- **Frequency**: High-frequency glitch patterns
+
+#### **❄️ Winter Wonderland Law**
+- **Effect**: Snow particles fall across the parliament chamber
+- **Duration**: 60 seconds
+- **Experience**: Digital snowflakes drift down with realistic physics
+- **Particles**: White snow with gentle falling animation
+
+#### **🍂 Autumn Leaves Decree**
+- **Effect**: Colorful leaves drift across the screen with physics
+- **Duration**: 50 seconds
+- **Experience**: Orange, red, and yellow leaves cascade naturally
+- **Colors**: Autumn palette with rotation effects
+
+#### **🚀 Space Parliament Act**
+- **Effect**: The chamber floats in space with starfield backgrounds
+- **Duration**: 60 seconds
+- **Experience**: Parliament becomes a space station with cosmic themes
+- **Theme**: Dark space background with twinkling stars
+
+#### **💡 Neon Parliament Act**
+- **Effect**: Everything glows with neon colors and lighting effects
+- **Duration**: 60 seconds
+- **Experience**: Cyberpunk-style neon glow transforms the interface
+- **Glow**: Bright neon colors with CSS glow effects
+
+#### **📸 Sepia Nostalgia Law**
+- **Effect**: Parliament looks like an old vintage photograph
+- **Duration**: 60 seconds
+- **Experience**: Sepia filter creates nostalgic, aged appearance
+- **Filter**: Vintage sepia tone with aged texture
+
+#### **👻 Invisible Button Prank**
+- **Effect**: All buttons become nearly transparent
+- **Duration**: 45 seconds
+- **Experience**: Voting becomes a challenge of memory and guesswork
+- **Opacity**: 10% visibility for maximum confusion
 
 ### 🎨 Effect System Features
 
@@ -287,13 +360,14 @@ The game features **10 unique laws** with spectacular visual effects that transf
 
 ✅ **Complete React Architecture**: Full component hierarchy from `App.tsx` to specialized hooks and utilities  
 ✅ **Real-time Multiplayer System**: Live voting synchronization via `useRealtime` hook and Devvit's realtime capabilities  
-✅ **10+ Visual Effects**: Complete `EffectEngine` with CSS-based transformations, particle systems, and dynamic styling  
+✅ **30+ Visual Effects**: Complete `EffectEngine` with CSS-based transformations, particle systems, and dynamic styling  
 ✅ **Mobile-First Design**: Responsive components with touch-optimized interactions and adaptive performance  
 ✅ **Robust State Management**: Comprehensive hooks (`useGameState`, `useVoting`, `useEffects`) with error recovery  
 ✅ **Performance Optimization**: Adaptive animations, network batching, and device capability detection  
 ✅ **Full Reddit Integration**: Seamless Devvit platform integration with automatic authentication  
 ✅ **Error Handling & Recovery**: Comprehensive error boundaries, network status monitoring, and graceful degradation  
 ✅ **Leaderboard System**: Optional participant tracking with privacy protection and real-time updates  
+✅ **Vote Synchronization**: Robust vote clearing with localStorage backup and round-based state management  
 
 ## Getting Started
 

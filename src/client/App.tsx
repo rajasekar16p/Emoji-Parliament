@@ -179,6 +179,22 @@ export const App = () => {
     }
   }, [gameState?.roundId, updateRound]);
 
+  // Additional vote clearing when round number changes (backup sync)
+  useEffect(() => {
+    if (gameState?.roundNumber) {
+      // Force clear votes when round number changes as additional safety
+      const currentRoundKey = `round_${gameState.roundNumber}`;
+      const lastRoundKey = localStorage.getItem('lastRoundKey');
+      
+      if (lastRoundKey && lastRoundKey !== currentRoundKey) {
+        console.log('Round number changed, force clearing votes:', lastRoundKey, '->', currentRoundKey);
+        clearUserVotes();
+      }
+      
+      localStorage.setItem('lastRoundKey', currentRoundKey);
+    }
+  }, [gameState?.roundNumber, clearUserVotes]);
+
   const handleRoundEnd = () => {
     // Round end is handled automatically by the server
     // and communicated via realtime events
@@ -285,6 +301,20 @@ export const App = () => {
         </div>
       )}
 
+      {/* Manual Refresh Button for Sync Issues */}
+      <div className="fixed bottom-4 right-4 z-40">
+        <button
+          onClick={() => {
+            console.log('Manual refresh triggered');
+            refreshGameState();
+          }}
+          className="bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-full shadow-lg transition-colors touch-button"
+          title="Refresh game state"
+        >
+          🔄
+        </button>
+      </div>
+
       {/* Law Cards - optimized rendering */}
       {gameState.laws.length > 0 ? (
         gameState.laws.map((law: any) => (
@@ -301,7 +331,9 @@ export const App = () => {
             disabled={
               gameState.phase !== 'voting' || 
               votingState.isSubmitting ||
-              userVotes.size > 0 // User can only vote once per round
+              userVotes.size > 0 || // User can only vote once per round
+              !gameState.roundId || // Ensure we have a valid round
+              !online // Disable voting when offline
             }
             isVoting={votingState.isSubmitting}
           />

@@ -87,16 +87,29 @@ export const useGameState = (): UseGameStateReturn => {
     fetchGameState();
   }, [fetchGameState]);
 
-  // Periodic refresh every 30 seconds as fallback
+  // Adaptive polling for better synchronization
   useEffect(() => {
-    const interval = setInterval(() => {
-      if (!loading && !error) {
-        fetchGameState();
-      }
-    }, 30000);
+    let interval: NodeJS.Timeout;
+    
+    const startPolling = () => {
+      // More frequent polling during active phases
+      const pollInterval = gameState?.phase === 'voting' ? 2000 : 5000; // 2s during voting, 5s otherwise
+      
+      interval = setInterval(() => {
+        if (!loading && !error) {
+          fetchGameState();
+        }
+      }, pollInterval);
+    };
 
-    return () => clearInterval(interval);
-  }, [fetchGameState, loading, error]);
+    startPolling();
+
+    return () => {
+      if (interval) {
+        clearInterval(interval);
+      }
+    };
+  }, [fetchGameState, loading, error, gameState?.phase]);
 
   return {
     gameState,

@@ -48,14 +48,20 @@ export const GameUtils = {
   getWinningLaws: (laws: Law[], voteCounts: Record<string, number>): Law[] => {
     if (laws.length === 0) return [];
     
-    const maxVotes = Math.max(...laws.map(law => voteCounts[law.id] || 0));
+    // Get all vote counts
+    const voteCounts_array = laws.map(law => voteCounts[law.id] || 0);
+    const maxVotes = Math.max(...voteCounts_array);
     
-    // If no votes, return empty array
+    // If no votes or max votes is less than minimum, return empty array
     if (maxVotes < GAME_CONFIG.MIN_VOTES_TO_WIN) {
       return [];
     }
     
-    return laws.filter(law => (voteCounts[law.id] || 0) === maxVotes);
+    // Only return laws that have the maximum vote count AND that count is > 0
+    return laws.filter(law => {
+      const votes = voteCounts[law.id] || 0;
+      return votes === maxVotes && votes > 0;
+    });
   },
 
   // Check if a specific law is winning (handles ties correctly)

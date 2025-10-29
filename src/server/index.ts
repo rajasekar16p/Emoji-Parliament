@@ -522,6 +522,9 @@ async function handleGameStateTransitions(currentGameState: any) {
           const voteCounts = await GameStateManager.getVoteCounts(currentGameState.roundId);
           const winningLaw = GameUtils.getWinningLaw(currentGameState.laws, voteCounts);
           
+          console.log('Results phase - winning law:', winningLaw?.id, winningLaw?.title);
+          console.log('Results phase - active effect:', transitionedGameState.activeEffect);
+          
           await RealtimeManager.broadcastRoundEnd(
             currentGameState.roundId,
             winningLaw?.id || null,

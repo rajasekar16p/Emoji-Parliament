@@ -356,8 +356,11 @@ export class EffectManager {
 
   // Apply winning law effect
   static async applyWinningEffect(law: Law): Promise<ActiveEffect> {
+    console.log('Applying winning effect for law:', law.id, law.title, law.effect);
     const effect = EffectUtils.createActiveEffect(law);
     await this.setActiveEffect(effect);
+    
+    console.log('Effect applied successfully:', effect);
     
     // Broadcast effect update to all clients
     await RealtimeManager.broadcastEffectUpdate(effect);
