@@ -124,16 +124,20 @@ export const getUserFriendlyErrorMessage = (error: Error | string): string => {
     return 'Request timed out. The parliament servers might be busy.';
   }
   
-  if (errorMessage.includes('already voted')) {
-    return 'You have already cast your vote for this round.';
+  if (errorMessage.includes('already voted') || errorMessage.includes('Already voted!')) {
+    return 'Already voted! You can only vote once per round.';
   }
   
-  if (errorMessage.includes('round ended') || errorMessage.includes('voting closed')) {
+  if (errorMessage.includes('round ended') || errorMessage.includes('voting closed') || errorMessage.includes('voting time has expired')) {
     return 'Voting for this round has ended. Wait for the next round to begin.';
   }
   
-  if (errorMessage.includes('rate limit') || errorMessage.includes('too many requests')) {
+  if (errorMessage.includes('rate limit') || errorMessage.includes('too many requests') || errorMessage.includes('slow down')) {
     return 'Please slow down and try again in a moment.';
+  }
+  
+  if (errorMessage.includes('vote submission already in progress')) {
+    return 'Please wait, your vote is being processed.';
   }
   
   if (isClientError(errorMessage)) {

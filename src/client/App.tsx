@@ -15,12 +15,12 @@ import { useVoting } from './hooks/useVoting';
 import { useRealtime } from './hooks/useRealtime';
 import { useEffects } from './hooks/useEffects';
 import { useLeaderboard } from './hooks/useLeaderboard';
-import { 
-  debounce, 
-  isMobile, 
-  isLowEndDevice, 
+import {
+  debounce,
+  isMobile,
+  isLowEndDevice,
   shouldReduceNetworkUsage,
-  getAdaptiveUpdateInterval
+  getAdaptiveUpdateInterval,
 } from './utils/performance';
 import { GameUtils } from '../shared/utils/game';
 import { usePerformance, useNetworkOptimization } from './hooks/usePerformance';
@@ -29,17 +29,24 @@ import { setupGlobalErrorHandling } from './utils/errorHandling';
 export const App = () => {
   const [showSplash, setShowSplash] = useState(true);
   const [realtimeError, setRealtimeError] = useState<string | null>(null);
-  
+
   const { gameState, loading, error, refreshGameState } = useGameState();
   const { submitVote, votingState, userVotes, clearUserVotes, updateRound } = useVoting();
   const { activeEffect: currentEffect, setActiveEffect } = useEffects();
-  const { leaderboard, loading: leaderboardLoading, error: leaderboardError, refreshLeaderboard, isEnabled: leaderboardEnabled } = useLeaderboard();
+  const {
+    leaderboard,
+    loading: leaderboardLoading,
+    error: leaderboardError,
+    refreshLeaderboard,
+    isEnabled: leaderboardEnabled,
+  } = useLeaderboard();
   const { online } = useNetworkStatus();
-  
+
   // Performance optimizations
   const { getAdaptiveSettings } = usePerformance();
   const { queueRequest } = useNetworkOptimization();
-  const { notifications, removeNotification, showError, showWarning, showInfo } = useNotifications();
+  const { notifications, removeNotification, showError, showWarning, showInfo } =
+    useNotifications();
 
   // Setup global error handling
   useEffect(() => {
@@ -48,45 +55,49 @@ export const App = () => {
       showError('An unexpected error occurred', { duration: 5000 });
     });
   }, [showError]);
-  
+
   // Memoize expensive computations
   const isLowEnd = useMemo(() => isLowEndDevice(), []);
   const isMobileDevice = useMemo(() => isMobile(), []);
   const shouldReduceNetwork = useMemo(() => shouldReduceNetworkUsage(), []);
-  
-
 
   // Set up realtime subscriptions with performance optimizations
   useRealtime({
     onVoteUpdate: useCallback(() => {
       // Clear any realtime errors on successful update
       setRealtimeError(null);
-      
+
       // Queue the refresh to prevent overwhelming the network
       queueRequest(() => refreshGameState());
     }, [queueRequest, refreshGameState]),
-    
-    onRoundEnd: useCallback((event: any) => {
-      console.log('Round ended:', event);
-      // Clear user votes when round ends
-      clearUserVotes();
-      
-      // Apply winning effect if present
-      if (event.activeEffect) {
-        setActiveEffect(event.activeEffect);
-      }
-      
-      // Queue the refresh
-      queueRequest(() => refreshGameState());
-    }, [clearUserVotes, setActiveEffect, queueRequest, refreshGameState]),
-    
-    onRoundStart: useCallback((event: any) => {
-      console.log('New round started:', event);
-      // Clear user votes when new round starts
-      clearUserVotes();
-      queueRequest(() => refreshGameState());
-    }, [clearUserVotes, queueRequest, refreshGameState]),
-    
+
+    onRoundEnd: useCallback(
+      (event: any) => {
+        console.log('Round ended:', event);
+        // Clear user votes when round ends
+        clearUserVotes();
+
+        // Apply winning effect if present
+        if (event.activeEffect) {
+          setActiveEffect(event.activeEffect);
+        }
+
+        // Queue the refresh
+        queueRequest(() => refreshGameState());
+      },
+      [clearUserVotes, setActiveEffect, queueRequest, refreshGameState]
+    ),
+
+    onRoundStart: useCallback(
+      (event: any) => {
+        console.log('New round started:', event);
+        // Clear user votes when new round starts
+        clearUserVotes();
+        queueRequest(() => refreshGameState());
+      },
+      [clearUserVotes, queueRequest, refreshGameState]
+    ),
+
     onTimerUpdate: useCallback(() => {
       // Throttle timer updates for performance
       const adaptiveSettings = getAdaptiveSettings();
@@ -94,22 +105,28 @@ export const App = () => {
         queueRequest(() => refreshGameState());
       }
     }, [getAdaptiveSettings, queueRequest, refreshGameState]),
-    
-    onEffectUpdate: useCallback((event: any) => {
-      console.log('Effect update:', event);
-      // Update active effect immediately (no network request needed)
-      setActiveEffect(event.effect);
-    }, [setActiveEffect]),
-    
+
+    onEffectUpdate: useCallback(
+      (event: any) => {
+        console.log('Effect update:', event);
+        // Update active effect immediately (no network request needed)
+        setActiveEffect(event.effect);
+      },
+      [setActiveEffect]
+    ),
+
     onGameStateUpdate: useCallback(() => {
       queueRequest(() => refreshGameState());
     }, [queueRequest, refreshGameState]),
-    
-    onError: useCallback((error: string) => {
-      setRealtimeError(error);
-      showError(`Connection issue: ${error}`, { duration: 3000 });
-    }, [showError]),
-    
+
+    onError: useCallback(
+      (error: string) => {
+        setRealtimeError(error);
+        showError(`Connection issue: ${error}`, { duration: 3000 });
+      },
+      [showError]
+    ),
+
     onConnectionChange: useCallback((connected: boolean) => {
       // Realtime connection status - not showing UI for this anymore
       if (connected) {
@@ -126,13 +143,13 @@ export const App = () => {
 
   // Optimized vote handler with debouncing for mobile
   const handleVote = useCallback(
-    isMobileDevice 
+    isMobileDevice
       ? debounce(async (lawId: string) => {
           if (!gameState) return;
-          
+
           try {
             await submitVote(lawId);
-            
+
             // Refresh leaderboard with adaptive timing
             if (leaderboardEnabled && !shouldReduceNetwork) {
               setTimeout(() => {
@@ -141,15 +158,17 @@ export const App = () => {
             }
           } catch (error) {
             console.error('Vote submission failed:', error);
-            showError('Failed to submit vote. Please try again.', { duration: 3000 });
+            const errorMessage =
+              error instanceof Error ? error.message : 'Failed to submit vote. Please try again.';
+            showError(errorMessage, { duration: 3000 });
           }
         }, 300)
       : async (lawId: string) => {
           if (!gameState) return;
-          
+
           try {
             await submitVote(lawId);
-            
+
             if (leaderboardEnabled) {
               setTimeout(() => {
                 refreshLeaderboard();
@@ -157,10 +176,20 @@ export const App = () => {
             }
           } catch (error) {
             console.error('Vote submission failed:', error);
-            showError('Failed to submit vote. Please try again.');
+            const errorMessage =
+              error instanceof Error ? error.message : 'Failed to submit vote. Please try again.';
+            showError(errorMessage);
           }
         },
-    [gameState, submitVote, leaderboardEnabled, refreshLeaderboard, isMobileDevice, shouldReduceNetwork, showError]
+    [
+      gameState,
+      submitVote,
+      leaderboardEnabled,
+      refreshLeaderboard,
+      isMobileDevice,
+      shouldReduceNetwork,
+      showError,
+    ]
   );
 
   // Sync active effect with game state
@@ -185,12 +214,17 @@ export const App = () => {
       // Force clear votes when round number changes as additional safety
       const currentRoundKey = `round_${gameState.roundNumber}`;
       const lastRoundKey = localStorage.getItem('lastRoundKey');
-      
+
       if (lastRoundKey && lastRoundKey !== currentRoundKey) {
-        console.log('Round number changed, force clearing votes:', lastRoundKey, '->', currentRoundKey);
+        console.log(
+          'Round number changed, force clearing votes:',
+          lastRoundKey,
+          '->',
+          currentRoundKey
+        );
         clearUserVotes();
       }
-      
+
       localStorage.setItem('lastRoundKey', currentRoundKey);
     }
   }, [gameState?.roundNumber, clearUserVotes]);
@@ -203,8 +237,6 @@ export const App = () => {
   if (showSplash) {
     return <SplashScreen onEnterGame={handleEnterGame} />;
   }
-
-
 
   if (loading) {
     return (
@@ -232,11 +264,13 @@ export const App = () => {
   if (error) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 flex items-center justify-center">
-        <NetworkStatus onNetworkChange={(isOnline) => {
-          if (isOnline) {
-            showInfo('Connection restored', { duration: 2000 });
-          }
-        }} />
+        <NetworkStatus
+          onNetworkChange={(isOnline) => {
+            if (isOnline) {
+              showInfo('Connection restored', { duration: 2000 });
+            }
+          }}
+        />
         <ErrorRecovery
           error={error}
           onRetry={refreshGameState}
@@ -266,7 +300,7 @@ export const App = () => {
         showError('The parliament session crashed and will restart', { duration: 5000 });
       }}
     >
-      <NetworkStatus 
+      <NetworkStatus
         onNetworkChange={(isOnline) => {
           if (isOnline) {
             showInfo('Connection restored', { duration: 2000 });
@@ -277,92 +311,85 @@ export const App = () => {
           } else {
             showWarning('Connection lost', { autoClose: false });
           }
-        }} 
+        }}
       />
-      
+
       <GameBoard gameState={gameState} currentEffect={currentEffect}>
-      {/* Mobile-optimized notifications */}
-      <NotificationContainer 
-        notifications={notifications}
-        onRemove={removeNotification}
-      />
+        {/* Mobile-optimized notifications */}
+        <NotificationContainer notifications={notifications} onRemove={removeNotification} />
 
-      {/* Realtime connection status removed - app works fine with polling */}
+        {/* Realtime connection status removed - app works fine with polling */}
 
-      {/* Active Effect Indicator */}
-      {currentEffect && (
-        <div className="fixed top-4 left-4 z-40">
-          <EffectIndicator 
-            effect={currentEffect}
-            gamePhase={gameState.phase}
-            showTransitionStatus={true}
-            className="bg-white/90 backdrop-blur-sm rounded-lg shadow-lg p-3 border border-gray-200"
-          />
+        {/* Active Effect Indicator */}
+        {currentEffect && (
+          <div className="fixed top-4 left-4 z-40">
+            <EffectIndicator
+              effect={currentEffect}
+              gamePhase={gameState.phase}
+              showTransitionStatus={true}
+              className="bg-white/90 backdrop-blur-sm rounded-lg shadow-lg p-3 border border-gray-200"
+            />
+          </div>
+        )}
+
+        {/* Manual Refresh Button for Sync Issues */}
+        <div className="fixed bottom-4 right-4 z-40">
+          <button
+            onClick={() => {
+              console.log('Manual refresh triggered');
+              refreshGameState();
+            }}
+            className="bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-full shadow-lg transition-colors touch-button"
+            title="Refresh game state"
+          >
+            🔄
+          </button>
         </div>
-      )}
 
-      {/* Manual Refresh Button for Sync Issues */}
-      <div className="fixed bottom-4 right-4 z-40">
-        <button
-          onClick={() => {
-            console.log('Manual refresh triggered');
-            refreshGameState();
-          }}
-          className="bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-full shadow-lg transition-colors touch-button"
-          title="Refresh game state"
-        >
-          🔄
-        </button>
-      </div>
+        {/* Law Cards - optimized rendering */}
+        {gameState.laws.length > 0
+          ? gameState.laws.map((law: any) => (
+              <LawCard
+                key={law.id}
+                law={law}
+                voteCount={gameState.voteCounts[law.id] || 0}
+                hasVoted={userVotes.has(law.id)}
+                onVote={() => handleVote(law.id)}
+                isWinning={
+                  gameState.phase === 'results' &&
+                  GameUtils.isLawWinning(law, gameState.laws, gameState.voteCounts)
+                }
+                disabled={
+                  gameState.phase !== 'voting' ||
+                  votingState.isSubmitting ||
+                  userVotes.size > 0 || // User can only vote once per round
+                  !gameState.roundId || // Ensure we have a valid round
+                  !online // Disable voting when offline
+                }
+                isVoting={votingState.isSubmitting}
+              />
+            ))
+          : // Loading skeletons for better perceived performance
+            Array.from({ length: 6 }).map((_, i) => <LawCardSkeleton key={`skeleton-${i}`} />)}
 
-      {/* Law Cards - optimized rendering */}
-      {gameState.laws.length > 0 ? (
-        gameState.laws.map((law: any) => (
-          <LawCard
-            key={law.id}
-            law={law}
-            voteCount={gameState.voteCounts[law.id] || 0}
-            hasVoted={userVotes.has(law.id)}
-            onVote={() => handleVote(law.id)}
-            isWinning={
-              gameState.phase === 'results' &&
-              GameUtils.isLawWinning(law, gameState.laws, gameState.voteCounts)
-            }
-            disabled={
-              gameState.phase !== 'voting' || 
-              votingState.isSubmitting ||
-              userVotes.size > 0 || // User can only vote once per round
-              !gameState.roundId || // Ensure we have a valid round
-              !online // Disable voting when offline
-            }
-            isVoting={votingState.isSubmitting}
-          />
-        ))
-      ) : (
-        // Loading skeletons for better perceived performance
-        Array.from({ length: 6 }).map((_, i) => (
-          <LawCardSkeleton key={`skeleton-${i}`} />
-        ))
-      )}
-      
-      {/* Timer - positioned in sidebar via portal */}
-      <RoundTimer
-        timeRemaining={gameState.timeRemaining}
-        totalTime={60} // 60 seconds per round
-        onRoundEnd={handleRoundEnd}
-        phase={gameState.phase}
-      />
-
-      {/* Leaderboard - positioned in sidebar container */}
-      {leaderboardEnabled && (
-        <Leaderboard
-          leaderboard={leaderboard}
-          loading={leaderboardLoading}
-          error={leaderboardError}
-          onRefresh={refreshLeaderboard}
+        {/* Timer - positioned in sidebar via portal */}
+        <RoundTimer
+          timeRemaining={gameState.timeRemaining}
+          totalTime={60} // 60 seconds per round
+          onRoundEnd={handleRoundEnd}
+          phase={gameState.phase}
         />
-      )}
-    </GameBoard>
+
+        {/* Leaderboard - positioned in sidebar container */}
+        {leaderboardEnabled && (
+          <Leaderboard
+            leaderboard={leaderboard}
+            loading={leaderboardLoading}
+            error={leaderboardError}
+            onRefresh={refreshLeaderboard}
+          />
+        )}
+      </GameBoard>
     </ErrorBoundary>
   );
 };

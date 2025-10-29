@@ -9,9 +9,9 @@ export const createPost = async () => {
   return await reddit.submitCustomPost({
     splash: {
       // Splash Screen Configuration
-      appDisplayName: '🏛️ Emoji Parliament',
+      appDisplayName: 'Emoji Parliament',
       backgroundUri: 'default-splash.png',
-      buttonLabel: '🗳️ Enter Parliament',
+      buttonLabel: 'Enter Parliament',
       description: 'Vote on ridiculous laws and watch democracy in action!',
       heading: 'Welcome to Emoji Parliament — The People Rule',
       appIconUri: 'default-icon.png',

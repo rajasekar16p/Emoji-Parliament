@@ -37,20 +37,20 @@ export const useVoting = (): UseVotingReturn => {
     // Check if user has already voted
     if (userVotes.has(lawId)) {
       console.warn('User has already voted for this law:', lawId);
-      throw new Error('You have already voted for this law');
+      throw new Error('Already voted! You can only vote once per round.');
     }
 
     // Check if user has voted for any law in this round
     if (userVotes.size > 0) {
       console.warn('User has already voted in this round, votes:', Array.from(userVotes));
-      throw new Error('You can only vote once per round');
+      throw new Error('Already voted! You can only vote once per round.');
     }
 
     // Rate limiting - prevent rapid successive votes
     const now = Date.now();
     if (votingState.lastVoteTime && (now - votingState.lastVoteTime) < 500) {
       console.warn('Rate limit hit, last vote was too recent');
-      throw new Error('Please wait before voting again');
+      throw new Error('Please slow down and try again in a moment.');
     }
 
     console.log('Submitting vote for law:', lawId);
