@@ -14,7 +14,7 @@ export interface RoundTimerEvent {
   type: 'round_timer';
   roundId: string;
   timeRemaining: number;
-  phase: 'voting' | 'results' | 'transition';
+  phase: 'voting' | 'results';
 }
 
 export interface RoundEndEvent {

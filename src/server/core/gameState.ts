@@ -73,6 +73,14 @@ export class GameStateManager {
         );
       }
       
+      // Handle migration from old transition states
+      if ((gameState as any).phase === 'transition') {
+        console.log('Migrating old transition state to new round');
+        // Clear the old state and create a new round
+        await SafeRedisOperations.del(REDIS_KEYS.GAME_STATE);
+        return await this.initializeNewRound();
+      }
+      
       // Validate game state structure
       if (!GameUtils.isValidGameState(gameState)) {
         console.error('Invalid game state structure found in Redis');
@@ -426,7 +434,6 @@ export class EffectManager {
 
 export class RoundManager {
   private static readonly RESULTS_PHASE_DURATION = 10; // 10 seconds to show results
-  private static readonly TRANSITION_PHASE_DURATION = 3; // 3 seconds transition
   
   // End current round and determine winner
   static async endRound(gameState: GameState): Promise<{ winner: Law | null; effect: ActiveEffect | null }> {
@@ -497,27 +504,14 @@ export class RoundManager {
   // Transition from results to new round
   static async transitionToNewRound(gameState: GameState): Promise<GameState> {
     try {
-      // Preserve active effect during transition
-      const preservedEffect = await EffectManager.preserveEffectDuringTransition(
-        this.TRANSITION_PHASE_DURATION + this.RESULTS_PHASE_DURATION
-      );
-
-      // Set transition phase
-      const transitionState: GameState = {
-        ...gameState,
-        phase: 'transition',
-        timeRemaining: this.TRANSITION_PHASE_DURATION,
-        ...(preservedEffect && { activeEffect: preservedEffect })
-      };
-
-      await GameStateManager.updateGameState(transitionState);
-
-      // Set timer for transition phase
-      await redis.set(REDIS_KEYS.ROUND_TIMER(gameState.roundId), Date.now().toString());
-      await redis.expire(REDIS_KEYS.ROUND_TIMER(gameState.roundId), this.TRANSITION_PHASE_DURATION);
-
-      console.log(`Transitioning to new round, effect preserved: ${preservedEffect ? preservedEffect.type : 'none'}`);
-      return transitionState;
+      // Clean up the old round data first
+      await this.cleanupRoundData(gameState.roundId);
+      
+      // Create the new round immediately instead of having a separate transition phase
+      const newGameState = await this.startNewRound(gameState);
+      
+      console.log(`Transitioned directly to new round: ${newGameState.roundId}`);
+      return newGameState;
     } catch (error) {
       console.error('Error transitioning to new round:', error);
       throw error;
@@ -551,12 +545,14 @@ export class RoundManager {
         }
         break;
 
-      case 'transition':
-        // Check if transition time has expired
-        if (GameUtils.shouldEndRound(gameState.timeRemaining)) {
-          console.log(`Round ${gameState.roundId} transition phase ended, starting new round`);
+      default:
+        // Handle any invalid phases (like old 'transition' phase)
+        if ((gameState as any).phase === 'transition') {
+          console.log(`Found orphaned transition phase for round ${gameState.roundId}, starting new round`);
           return await this.startNewRound(gameState);
         }
+        // For any other invalid phase, return the current state
+        console.warn(`Unknown phase encountered: ${(gameState as any).phase}`);
         break;
     }
 
@@ -609,8 +605,7 @@ export class RoundManager {
         return { duration: GAME_CONFIG.ROUND_DURATION_SECONDS, description: 'Vote on laws' };
       case 'results':
         return { duration: this.RESULTS_PHASE_DURATION, description: 'Viewing results' };
-      case 'transition':
-        return { duration: this.TRANSITION_PHASE_DURATION, description: 'Loading next round' };
+      // Transition phase removed
       default:
         return { duration: 0, description: 'Unknown phase' };
     }

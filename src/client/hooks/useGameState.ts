@@ -53,10 +53,8 @@ export const useGameState = (): UseGameStateReturn => {
         roundNumber: gameStateResponse.currentRound,
       };
 
-      // Check if we're transitioning between rounds
-      const wasTransitioning = gameState?.phase === 'transition';
-      const isNowTransitioning = newGameState.phase === 'transition';
-      setIsTransitioning(isNowTransitioning);
+      // Transition phase removed - no longer needed
+      setIsTransitioning(false);
 
       // Log phase transitions for debugging
       if (gameState && gameState.phase !== newGameState.phase) {

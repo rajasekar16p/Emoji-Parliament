@@ -205,76 +205,8 @@ export class RealtimeEventHandlers {
 }
 
 // ===== TIMER SYNCHRONIZATION =====
-
-export class TimerSynchronizer {
-  private static timerInterval: NodeJS.Timeout | null = null;
-  private static currentRoundId: string | null = null;
-  private static currentPhase: 'voting' | 'results' | 'transition' = 'voting';
-
-  // Start timer synchronization for a round
-  static startTimerSync(
-    roundId: string, 
-    durationSeconds: number, 
-    phase: 'voting' | 'results' | 'transition' = 'voting'
-  ): void {
-    // Clear any existing timer
-    this.stopTimerSync();
-
-    this.currentRoundId = roundId;
-    this.currentPhase = phase;
-    const startTime = Date.now();
-    const endTime = startTime + (durationSeconds * 1000);
-
-    console.log(`Starting timer sync for round ${roundId}, phase ${phase}, duration ${durationSeconds}s`);
-
-    // Update timer every second
-    this.timerInterval = setInterval(async () => {
-      try {
-        const now = Date.now();
-        const timeRemaining = Math.max(0, Math.ceil((endTime - now) / 1000));
-        
-        // Broadcast timer update
-        await RealtimeManager.broadcastTimerUpdate(roundId, timeRemaining, this.currentPhase);
-        
-        if (timeRemaining <= 0) {
-          // Phase ended, stop timer sync (game loop will handle transitions)
-          console.log(`Timer sync ended for round ${roundId}, phase ${this.currentPhase}`);
-          this.stopTimerSync();
-        }
-      } catch (error) {
-        console.error('Error in timer sync:', error);
-      }
-    }, 1000);
-  }
-
-  // Stop timer synchronization
-  static stopTimerSync(): void {
-    if (this.timerInterval) {
-      clearInterval(this.timerInterval);
-      this.timerInterval = null;
-    }
-    this.currentRoundId = null;
-    this.currentPhase = 'voting';
-  }
-
-  // Get current timer status
-  static getTimerStatus(): { 
-    isRunning: boolean; 
-    roundId: string | null; 
-    phase: 'voting' | 'results' | 'transition';
-  } {
-    return {
-      isRunning: this.timerInterval !== null,
-      roundId: this.currentRoundId,
-      phase: this.currentPhase,
-    };
-  }
-
-  // Update phase without restarting timer
-  static updatePhase(phase: 'voting' | 'results' | 'transition'): void {
-    this.currentPhase = phase;
-  }
-}
+// Note: Timer synchronization is now handled through request-driven updates
+// to avoid Redis context issues with background intervals
 
 // ===== UTILITY FUNCTIONS =====
 

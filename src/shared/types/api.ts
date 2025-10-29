@@ -28,7 +28,7 @@ export interface GameState {
   voteCounts: Record<string, number>;
   timeRemaining: number;
   activeEffect?: ActiveEffect;
-  phase: 'voting' | 'results' | 'transition';
+  phase: 'voting' | 'results';
   roundNumber: number;
 }
 
@@ -46,7 +46,7 @@ export interface GameStateResponse {
   voteCounts: Record<string, number>;
   timeRemaining: number;
   activeEffect?: ActiveEffect;
-  roundPhase: 'voting' | 'results' | 'transition';
+  roundPhase: 'voting' | 'results';
 }
 
 export interface VoteRequest {

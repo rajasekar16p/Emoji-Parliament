@@ -22,16 +22,46 @@ export const GameUtils = {
     
     let maxVotes = 0;
     let winningLaw: Law | null = null;
+    let tieCount = 0;
     
+    // Find the maximum vote count
     for (const law of laws) {
       const votes = voteCounts[law.id] || 0;
       if (votes > maxVotes) {
         maxVotes = votes;
         winningLaw = law;
+        tieCount = 1;
+      } else if (votes === maxVotes && votes > 0) {
+        tieCount++;
       }
     }
     
-    return maxVotes >= GAME_CONFIG.MIN_VOTES_TO_WIN ? winningLaw : null;
+    // Return null if no votes or if there's a tie
+    if (maxVotes < GAME_CONFIG.MIN_VOTES_TO_WIN || tieCount > 1) {
+      return null;
+    }
+    
+    return winningLaw;
+  },
+
+  // Get all laws that are tied for the highest vote count
+  getWinningLaws: (laws: Law[], voteCounts: Record<string, number>): Law[] => {
+    if (laws.length === 0) return [];
+    
+    const maxVotes = Math.max(...laws.map(law => voteCounts[law.id] || 0));
+    
+    // If no votes, return empty array
+    if (maxVotes < GAME_CONFIG.MIN_VOTES_TO_WIN) {
+      return [];
+    }
+    
+    return laws.filter(law => (voteCounts[law.id] || 0) === maxVotes);
+  },
+
+  // Check if a specific law is winning (handles ties correctly)
+  isLawWinning: (law: Law, laws: Law[], voteCounts: Record<string, number>): boolean => {
+    const winningLaws = GameUtils.getWinningLaws(laws, voteCounts);
+    return winningLaws.some(winningLaw => winningLaw.id === law.id);
   },
 
   // Check if round should end
@@ -57,7 +87,7 @@ export const GameUtils = {
       Array.isArray(state.laws) &&
       typeof state.voteCounts === 'object' &&
       typeof state.timeRemaining === 'number' &&
-      ['voting', 'results', 'transition'].includes(state.phase) &&
+      ['voting', 'results'].includes(state.phase) &&
       typeof state.roundNumber === 'number'
     );
   }

@@ -13,6 +13,7 @@ interface UseVotingReturn {
   votingState: VotingState;
   userVotes: Set<string>;
   clearUserVotes: () => void;
+  updateRound: (roundId: string) => void;
 }
 
 export const useVoting = (): UseVotingReturn => {
@@ -23,25 +24,36 @@ export const useVoting = (): UseVotingReturn => {
   });
   
   const [userVotes, setUserVotes] = useState<Set<string>>(new Set());
+  const [currentRoundId, setCurrentRoundId] = useState<string | null>(null);
   const retryTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const submitVote = useCallback(async (lawId: string): Promise<void> => {
     // Prevent duplicate submissions
     if (votingState.isSubmitting) {
+      console.warn('Vote submission already in progress, ignoring duplicate request');
       throw new Error('Vote submission already in progress');
     }
 
     // Check if user has already voted
     if (userVotes.has(lawId)) {
+      console.warn('User has already voted for this law:', lawId);
       throw new Error('You have already voted for this law');
+    }
+
+    // Check if user has voted for any law in this round
+    if (userVotes.size > 0) {
+      console.warn('User has already voted in this round, votes:', Array.from(userVotes));
+      throw new Error('You can only vote once per round');
     }
 
     // Rate limiting - prevent rapid successive votes
     const now = Date.now();
-    if (votingState.lastVoteTime && (now - votingState.lastVoteTime) < 1000) {
+    if (votingState.lastVoteTime && (now - votingState.lastVoteTime) < 500) {
+      console.warn('Rate limit hit, last vote was too recent');
       throw new Error('Please wait before voting again');
     }
 
+    console.log('Submitting vote for law:', lawId);
     setVotingState(prev => ({
       ...prev,
       isSubmitting: true,
@@ -62,19 +74,31 @@ export const useVoting = (): UseVotingReturn => {
 
         if (!response.ok) {
           const errorData: ErrorResponse = await response.json();
-          throw new Error(errorData.message || `HTTP ${response.status}: Vote submission failed`);
+          const errorMsg = errorData.message || `HTTP ${response.status}: Vote submission failed`;
+          console.error('Vote API error:', errorMsg);
+          throw new Error(errorMsg);
         }
 
         return await response.json();
       }, {
-        maxAttempts: 2, // Only retry once for votes to prevent duplicate submissions
-        shouldRetry: (error) => isNetworkError(error) && !error.message.includes('already voted')
+        maxAttempts: 3, // Increased retry attempts for better reliability
+        shouldRetry: (error) => {
+          const shouldRetry = isNetworkError(error) && 
+                             !error.message.includes('already voted') &&
+                             !error.message.includes('Invalid law ID') &&
+                             !error.message.includes('not currently active');
+          console.log('Vote retry decision:', shouldRetry, 'for error:', error.message);
+          return shouldRetry;
+        }
       });
 
       if (!voteResponse.success) {
+        console.error('Vote response indicates failure:', voteResponse);
         throw new Error('Vote submission was not successful');
       }
 
+      console.log('Vote submitted successfully:', voteResponse);
+      
       // Update local state to reflect successful vote
       setUserVotes(prev => new Set([...prev, lawId]));
       
@@ -88,6 +112,8 @@ export const useVoting = (): UseVotingReturn => {
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
       const friendlyMessage = getUserFriendlyErrorMessage(error instanceof Error ? error : new Error(errorMessage));
+      
+      console.error('Vote submission failed:', errorMessage);
       
       setVotingState(prev => ({
         ...prev,
@@ -108,6 +134,22 @@ export const useVoting = (): UseVotingReturn => {
     }));
   }, []);
 
+  const updateRound = useCallback((roundId: string) => {
+    if (currentRoundId && currentRoundId !== roundId) {
+      // New round detected, clear votes
+      console.log(`Round changed from ${currentRoundId} to ${roundId}, clearing votes. Previous votes:`, Array.from(userVotes));
+      clearUserVotes();
+      
+      // Also reset voting state errors
+      setVotingState(prev => ({
+        ...prev,
+        error: null,
+        isSubmitting: false,
+      }));
+    }
+    setCurrentRoundId(roundId);
+  }, [currentRoundId, clearUserVotes, userVotes]);
+
   // Cleanup retry timeout on unmount
   useEffect(() => {
     return () => {
@@ -122,5 +164,6 @@ export const useVoting = (): UseVotingReturn => {
     votingState,
     userVotes,
     clearUserVotes,
+    updateRound,
   };
 };

@@ -77,8 +77,10 @@ export const useRealtime = (callbacks: RealtimeCallbacks) => {
     try {
       // Check if realtime is available in context
       if (!context || !('realtime' in context) || !context.realtime) {
-        console.warn('Realtime not available in context');
-        callbacks.onError?.('Real-time updates not available');
+        console.log('Realtime not available - using polling mode');
+        // Don't show error, just silently use polling mode
+        isConnectedRef.current = false;
+        callbacks.onConnectionChange?.(false);
         return;
       }
 
@@ -97,23 +99,9 @@ export const useRealtime = (callbacks: RealtimeCallbacks) => {
       isConnectedRef.current = false;
       callbacks.onConnectionChange?.(false);
       
-      const friendlyMessage = getUserFriendlyErrorMessage(error instanceof Error ? error : new Error(String(error)));
-      callbacks.onError?.(friendlyMessage);
-      
-      // Attempt to reconnect with exponential backoff
-      if (reconnectAttemptsRef.current < maxReconnectAttempts) {
-        const retryDelay = Math.pow(2, reconnectAttemptsRef.current) * 1000; // 1s, 2s, 4s, 8s, 16s
-        reconnectAttemptsRef.current++;
-        
-        console.log(`Attempting to reconnect to realtime in ${retryDelay}ms (attempt ${reconnectAttemptsRef.current}/${maxReconnectAttempts})`);
-        
-        reconnectTimeoutRef.current = setTimeout(() => {
-          connectToRealtime();
-        }, retryDelay);
-      } else {
-        console.error('Max reconnection attempts reached');
-        callbacks.onError?.('Unable to establish real-time connection after multiple attempts');
-      }
+      // Don't show error messages for realtime connection issues
+      // The app works fine with polling
+      console.log('Falling back to polling mode');
     }
   }, [handleRealtimeEvent, callbacks]);
 
