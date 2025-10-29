@@ -140,6 +140,26 @@ export const EFFECT_CONFIGS = {
     type: 'bubble' as const,
     duration: 45,
     parameters: { density: 15, colors: ['rgba(255,255,255,0.3)', 'rgba(173,216,230,0.3)'] }
+  },
+  'grow': {
+    type: 'grow' as const,
+    duration: 40,
+    parameters: { scale: 1.3, speed: 'slow', organic: true }
+  },
+  'lightning': {
+    type: 'lightning' as const,
+    duration: 25,
+    parameters: { intensity: 1.5, color: '#ffffff', flashes: 5 }
+  },
+  'swirl': {
+    type: 'swirl' as const,
+    duration: 50,
+    parameters: { direction: 'clockwise', intensity: 0.8, speed: 'normal' }
+  },
+  'typewriter': {
+    type: 'typewriter' as const,
+    duration: 45,
+    parameters: { speed: 'normal', sound: false }
   }
 } as const;
 
@@ -604,7 +624,7 @@ export const PREDEFINED_LAWS: Law[] = [
     }
   },
   
-  // Food & Fun Laws (Unique Confetti)
+  // Food & Fun Laws (Unique Effects)
   {
     id: 'pizza-party',
     emoji: '🍕',
@@ -623,10 +643,9 @@ export const PREDEFINED_LAWS: Law[] = [
     title: 'Fruit Salad Law',
     description: 'Healthy fruits shall promote parliamentary wellness!',
     effect: {
-      type: 'confetti',
+      type: 'grow',
       duration: 35,
-      intensity: 0.9,
-      parameters: { type: 'emoji', emojis: ['🍎', '🍌', '🍇', '🍓', '🥝', '🍊'], speed: 'slow' }
+      parameters: { scale: 1.4, speed: 'slow', organic: true }
     }
   },
   {
@@ -635,10 +654,9 @@ export const PREDEFINED_LAWS: Law[] = [
     title: 'Dessert Storm Decree',
     description: 'Sweet treats shall satisfy our legislative hunger!',
     effect: {
-      type: 'confetti',
+      type: 'pulse',
       duration: 28,
-      intensity: 1.1,
-      parameters: { type: 'emoji', emojis: ['🍰', '🧁', '🍪', '🍩', '🍫'], speed: 'normal' }
+      parameters: { scale: 1.3, speed: 'normal', color: '#ffb6c1' }
     }
   },
   
@@ -697,17 +715,16 @@ export const PREDEFINED_LAWS: Law[] = [
     }
   },
   
-  // Transportation Laws (Unique Confetti)
+  // Transportation Laws (Unique Effects)
   {
     id: 'vehicle-parade',
     emoji: '🚗',
     title: 'Vehicle Parade Law',
     description: 'Transportation shall celebrate our mobile democracy!',
     effect: {
-      type: 'confetti',
+      type: 'slide',
       duration: 35,
-      intensity: 1.0,
-      parameters: { type: 'emoji', emojis: ['🚗', '🚕', '🚙', '🚌', '🚎', '🏎️'], speed: 'fast' }
+      parameters: { direction: 'right', distance: 200, speed: 'fast' }
     }
   },
   {
@@ -716,10 +733,9 @@ export const PREDEFINED_LAWS: Law[] = [
     title: 'Aviation Act',
     description: 'Flying vehicles shall soar through our parliament!',
     effect: {
-      type: 'confetti',
+      type: 'slide',
       duration: 40,
-      intensity: 0.7,
-      parameters: { type: 'emoji', emojis: ['✈️', '🛩️', '🚁', '🎈', '🪂'], speed: 'normal' }
+      parameters: { direction: 'up', distance: 150, speed: 'normal' }
     }
   },
   
@@ -741,24 +757,22 @@ export const PREDEFINED_LAWS: Law[] = [
     title: 'Gaming Parliament Act',
     description: 'Video game elements shall level up our legislation!',
     effect: {
-      type: 'confetti',
+      type: 'pixelate',
       duration: 35,
-      intensity: 1.1,
-      parameters: { type: 'emoji', emojis: ['🎮', '🕹️', '👾', '🎯', '🎲'], speed: 'normal' }
+      parameters: { pixelSize: 12, intensity: 1.5 }
     }
   },
   
-  // Music & Arts Laws (Unique Confetti)
+  // Music & Arts Laws (Unique Effects)
   {
     id: 'musical-parliament',
     emoji: '🎵',
     title: 'Musical Parliament Law',
     description: 'Musical notes shall harmonize our legislative process!',
     effect: {
-      type: 'confetti',
+      type: 'wave',
       duration: 45,
-      intensity: 0.9,
-      parameters: { type: 'emoji', emojis: ['🎵', '🎶', '🎼', '🎤', '🎸', '🥁'], speed: 'slow' }
+      parameters: { amplitude: 8, frequency: 3, speed: 'slow' }
     }
   },
   {
@@ -1117,11 +1131,7 @@ export const PREDEFINED_LAWS: Law[] = [
     emoji: '⚡',
     title: 'Thunderbolt Power Law',
     description: 'Electric energy shall surge through our parliament!',
-    effect: {
-      type: 'shake',
-      duration: 20,
-      parameters: { intensity: 25, direction: 'both', speed: 'fast' }
-    }
+    effect: EFFECT_CONFIGS['lightning']
   },
   {
     id: 'crystal-cave',
@@ -1139,11 +1149,7 @@ export const PREDEFINED_LAWS: Law[] = [
     emoji: '🌪️',
     title: 'Tornado Alley Decree',
     description: 'A powerful tornado shall spin through our session!',
-    effect: {
-      type: 'rotate',
-      duration: 35,
-      parameters: { angle: 1440, direction: 'clockwise', speed: 'fast' }
-    }
+    effect: EFFECT_CONFIGS['swirl']
   },
   {
     id: 'northern-lights',
@@ -1195,12 +1201,7 @@ export const PREDEFINED_LAWS: Law[] = [
     emoji: '🌿',
     title: 'Jungle Expedition Law',
     description: 'Tropical foliage shall grow through our parliament!',
-    effect: {
-      type: 'confetti',
-      duration: 45,
-      intensity: 0.9,
-      parameters: { type: 'emoji', emojis: ['🌿', '🍃', '🌱', '🌳', '🦜'], speed: 'normal' }
-    }
+    effect: EFFECT_CONFIGS['grow']
   },
   {
     id: 'rocket-science',
@@ -1241,10 +1242,9 @@ export const PREDEFINED_LAWS: Law[] = [
     title: 'Disco Fever Night',
     description: 'Groovy disco lights shall illuminate our dance floor!',
     effect: {
-      type: 'color-chaos',
+      type: 'pulse',
       duration: 40,
-      intensity: 1.2,
-      parameters: { pattern: 'disco', changeInterval: 400 }
+      parameters: { scale: 1.2, speed: 'fast', color: '#ff00ff' }
     }
   },
   {

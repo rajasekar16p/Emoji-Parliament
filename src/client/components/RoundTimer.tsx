@@ -103,11 +103,11 @@ export const RoundTimer: React.FC<RoundTimerProps> = ({
 
   const timerContent = (
     <div className={`
-      bg-white rounded-lg border border-gray-200 mobile-card transition-all duration-300
+      bg-white rounded-lg border border-gray-200 mobile-card transition-all duration-300 w-full
       ${colors.glow}
     `}>
       <h3 className="text-xs sm:text-sm font-semibold text-gray-800 mb-3 sm:mb-4 text-center flex items-center justify-center">
-        <span className="mr-1 sm:mr-2">⏰</span>
+        <span className="mr-1 sm:mr-2 flex-shrink-0">⏰</span>
         <span className="sm:hidden">Timer</span>
         <span className="hidden sm:inline">Round Timer</span>
       </h3>
@@ -188,7 +188,7 @@ export const RoundTimer: React.FC<RoundTimerProps> = ({
         </div>
 
         {/* Progress bar (mobile-first alternative view) */}
-        <div className="w-full mt-3 sm:mt-4 lg:hidden">
+        <div className="w-full mt-3 sm:mt-4 sm:hidden">
           <div className="bg-gray-200 rounded-full h-2">
             <div 
               className={`h-2 rounded-full transition-all duration-1000 ease-linear ${

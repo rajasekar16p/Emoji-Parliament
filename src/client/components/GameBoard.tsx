@@ -16,29 +16,29 @@ export const GameBoard: React.FC<GameBoardProps> = ({
   return (
     <EffectEngine effect={currentEffect || null}>
       <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 safe-area-top safe-area-bottom">
-        {/* Header - mobile-optimized */}
-        <header className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-10">
-          <div className="max-w-4xl mx-auto padding-mobile">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-2 sm:space-x-3">
+        {/* Header - mobile-optimized with proper z-index */}
+        <header className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
+          <div className="max-w-7xl mx-auto padding-mobile">
+            <div className="flex items-center justify-between min-h-[60px]">
+              <div className="flex items-center space-x-2 sm:space-x-3 flex-shrink-0">
                 <span className="text-xl sm:text-2xl">🏛️</span>
                 <h1 className="text-lg sm:text-xl font-bold text-gray-800">
                   <span className="sm:hidden">Parliament</span>
                   <span className="hidden sm:inline">Emoji Parliament</span>
                 </h1>
               </div>
-              <div className="text-xs sm:text-sm text-gray-600 font-medium">
+              <div className="text-xs sm:text-sm text-gray-600 font-medium flex-shrink-0 ml-4">
                 Round {gameState.roundNumber}
               </div>
             </div>
           </div>
         </header>
 
-        {/* Main game area - mobile-first layout */}
-        <main className="max-w-4xl mx-auto padding-mobile pb-8 sm:pb-12">
+        {/* Main game area - mobile-first layout with proper spacing */}
+        <main className="max-w-7xl mx-auto padding-mobile pb-8 sm:pb-12 pt-4">
           <div className="spacing-mobile">
             {/* Game status indicator - mobile-optimized */}
-            <div className="text-center">
+            <div className="text-center mb-4">
               <div className="inline-flex items-center px-3 sm:px-4 py-2 rounded-full bg-white shadow-sm border">
                 <div className={`w-2 h-2 rounded-full mr-2 ${
                   gameState.phase === 'voting' ? 'bg-green-500 animate-mobile-pulse' :
@@ -60,10 +60,10 @@ export const GameBoard: React.FC<GameBoardProps> = ({
               </div>
             </div>
 
-            {/* Mobile-first responsive layout */}
-            <div className="space-y-4 lg:space-y-0 lg:grid lg:grid-cols-4 lg:gap-6">
-              {/* Laws section - mobile-first, full width on small screens */}
-              <div className="lg:col-span-3">
+            {/* Responsive layout - mobile stacked, desktop side-by-side */}
+            <div className="flex flex-col lg:flex-row lg:gap-6 space-y-6 lg:space-y-0">
+              {/* Laws section - main content area */}
+              <div className="flex-1 lg:flex-[3]">
                 <div className="bg-white rounded-lg shadow-sm border border-gray-200 mobile-card">
                   <h2 className="text-base sm:text-lg font-semibold text-gray-800 mb-3 sm:mb-4 flex items-center">
                     <span className="mr-2">⚖️</span>
@@ -71,18 +71,21 @@ export const GameBoard: React.FC<GameBoardProps> = ({
                     <span className="hidden sm:inline">Proposed Laws</span>
                   </h2>
                   
-                  {/* Mobile-optimized grid for law cards */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
+                  {/* Responsive grid for law cards */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
                     {children}
                   </div>
                 </div>
               </div>
 
-              {/* Sidebar - mobile-first, stacked on small screens */}
-              <div className="lg:col-span-1">
-                <div className="spacing-mobile lg:space-y-4">
-                  {/* Timer container - mobile-optimized */}
-                  <div id="timer-container" />
+              {/* Sidebar - proper width and spacing */}
+              <div className="w-full lg:w-80 lg:flex-shrink-0">
+                <div className="space-y-4 lg:sticky lg:top-20">
+                  {/* Timer container - with proper spacing */}
+                  <div id="timer-container" className="w-full" />
+                  
+                  {/* Leaderboard container - with proper spacing and max height */}
+                  <div id="leaderboard-container" className="w-full" />
                   
                   {/* Active effect indicator - mobile-optimized */}
                   {currentEffect && (

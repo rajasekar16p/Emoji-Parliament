@@ -127,6 +127,14 @@ const applyEffect = (effect: ActiveEffect, container: HTMLElement): (() => void)
       return applySnowEffect(container, effect.parameters);
     case 'bubble':
       return applyBubbleEffect(container, effect.parameters);
+    case 'grow':
+      return applyGrowEffect(container, effect.parameters);
+    case 'lightning':
+      return applyLightningEffect(container, effect.parameters);
+    case 'swirl':
+      return applySwirlEffect(container, effect.parameters);
+    case 'typewriter':
+      return applyTypewriterEffect(container, effect.parameters);
     default:
       console.warn(`Unknown effect type: ${effect.type}`);
       return () => {}; // No-op cleanup
@@ -1190,6 +1198,170 @@ const applyBubbleEffect = (container: HTMLElement, parameters: Record<string, an
       bubbleContainer.parentNode.removeChild(bubbleContainer);
     }
     const styleElement = document.getElementById('bubble-effect-styles');
+    if (styleElement) {
+      styleElement.remove();
+    }
+  };
+};
+
+// Grow Effect - Organic growing animation
+const applyGrowEffect = (container: HTMLElement, parameters: Record<string, any>): (() => void) => {
+  const scale = parameters.scale || 1.3;
+  const speed = parameters.speed || 'slow';
+  const organic = parameters.organic || true;
+  
+  const duration = speed === 'fast' ? '1s' : speed === 'slow' ? '3s' : '2s';
+  
+  const growStyles = document.createElement('style');
+  growStyles.id = 'grow-effect-styles';
+  
+  if (organic) {
+    growStyles.textContent = `
+      @keyframes organic-grow {
+        0% { transform: scale(1) rotate(0deg); }
+        25% { transform: scale(${scale * 0.7}) rotate(2deg); }
+        50% { transform: scale(${scale * 0.9}) rotate(-1deg); }
+        75% { transform: scale(${scale * 1.1}) rotate(1deg); }
+        100% { transform: scale(${scale}) rotate(0deg); }
+      }
+    `;
+    container.style.animation = `organic-grow ${duration} ease-in-out infinite alternate`;
+  } else {
+    container.style.transform = `scale(${scale})`;
+    container.style.transition = `transform ${duration} ease-in-out`;
+  }
+  
+  document.head.appendChild(growStyles);
+  
+  return () => {
+    container.style.animation = '';
+    container.style.transform = '';
+    container.style.transition = '';
+    const styleElement = document.getElementById('grow-effect-styles');
+    if (styleElement) {
+      styleElement.remove();
+    }
+  };
+};
+
+// Lightning Effect - Flash effect with bright flashes
+const applyLightningEffect = (container: HTMLElement, parameters: Record<string, any>): (() => void) => {
+  const intensity = parameters.intensity || 1.5;
+  const color = parameters.color || '#ffffff';
+  const flashes = parameters.flashes || 5;
+  
+  const lightningStyles = document.createElement('style');
+  lightningStyles.id = 'lightning-effect-styles';
+  lightningStyles.textContent = `
+    @keyframes lightning-flash {
+      0%, 90%, 100% { 
+        background-color: transparent; 
+        filter: brightness(1); 
+      }
+      5%, 15% { 
+        background-color: ${color}; 
+        filter: brightness(${intensity * 2}) contrast(1.5); 
+      }
+    }
+  `;
+  document.head.appendChild(lightningStyles);
+  
+  container.style.animation = `lightning-flash 0.5s ease-in-out ${flashes}`;
+  
+  return () => {
+    container.style.animation = '';
+    container.style.backgroundColor = '';
+    container.style.filter = '';
+    const styleElement = document.getElementById('lightning-effect-styles');
+    if (styleElement) {
+      styleElement.remove();
+    }
+  };
+};
+
+// Swirl Effect - Swirling distortion
+const applySwirlEffect = (container: HTMLElement, parameters: Record<string, any>): (() => void) => {
+  const direction = parameters.direction || 'clockwise';
+  const intensity = parameters.intensity || 0.8;
+  const speed = parameters.speed || 'normal';
+  
+  const duration = speed === 'fast' ? '2s' : speed === 'slow' ? '6s' : '4s';
+  const rotation = direction === 'clockwise' ? '360deg' : '-360deg';
+  
+  const swirlStyles = document.createElement('style');
+  swirlStyles.id = 'swirl-effect-styles';
+  swirlStyles.textContent = `
+    @keyframes swirl-effect {
+      0% { 
+        transform: rotate(0deg) scale(1); 
+        filter: blur(0px); 
+      }
+      25% { 
+        transform: rotate(${parseInt(rotation) / 4}deg) scale(${1 + intensity * 0.1}); 
+        filter: blur(1px); 
+      }
+      50% { 
+        transform: rotate(${parseInt(rotation) / 2}deg) scale(${1 + intensity * 0.2}); 
+        filter: blur(2px); 
+      }
+      75% { 
+        transform: rotate(${parseInt(rotation) * 0.75}deg) scale(${1 + intensity * 0.1}); 
+        filter: blur(1px); 
+      }
+      100% { 
+        transform: rotate(${rotation}) scale(1); 
+        filter: blur(0px); 
+      }
+    }
+  `;
+  document.head.appendChild(swirlStyles);
+  
+  container.style.animation = `swirl-effect ${duration} ease-in-out infinite`;
+  
+  return () => {
+    container.style.animation = '';
+    const styleElement = document.getElementById('swirl-effect-styles');
+    if (styleElement) {
+      styleElement.remove();
+    }
+  };
+};
+
+// Typewriter Effect - Text appears to be typed
+const applyTypewriterEffect = (container: HTMLElement, parameters: Record<string, any>): (() => void) => {
+  const speed = parameters.speed || 'normal';
+  
+  const typewriterStyles = document.createElement('style');
+  typewriterStyles.id = 'typewriter-effect-styles';
+  
+  const duration = speed === 'fast' ? '2s' : speed === 'slow' ? '6s' : '4s';
+  
+  typewriterStyles.textContent = `
+    .typewriter-container * {
+      font-family: 'Courier New', monospace !important;
+      overflow: hidden;
+      border-right: 2px solid #333;
+      white-space: nowrap;
+      animation: typewriter-typing ${duration} steps(40, end), typewriter-blink 0.75s step-end infinite;
+    }
+    
+    @keyframes typewriter-typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+    
+    @keyframes typewriter-blink {
+      from, to { border-color: transparent; }
+      50% { border-color: #333; }
+    }
+  `;
+  document.head.appendChild(typewriterStyles);
+  
+  container.classList.add('typewriter-container');
+  
+  return () => {
+    container.classList.remove('typewriter-container');
+    const styleElement = document.getElementById('typewriter-effect-styles');
     if (styleElement) {
       styleElement.remove();
     }

@@ -200,3 +200,257 @@
 .animate-mobile-bounce {
   animation: mobile-bounce 2s infinite;
 }
+/* Fullscreen mode optimizations */
+@media screen and (min-width: 1024px) {
+  /* Ensure proper fullscreen layout without overflow issues */
+  .min-h-screen {
+    min-height: 100vh;
+    max-height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  
+  /* Fix main content area with proper spacing */
+  main {
+    min-height: calc(100vh - 140px); /* Account for header and footer */
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  
+  /* Sidebar positioning and sizing */
+  .lg\:w-80 {
+    width: 20rem;
+    flex-shrink: 0;
+  }
+  
+  .lg\:sticky {
+    position: sticky;
+  }
+  
+  .lg\:top-20 {
+    top: 5rem;
+  }
+  
+  /* Container spacing and sizing */
+  #leaderboard-container {
+    max-height: 50vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 #f1f5f9;
+  }
+  
+  #leaderboard-container::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  #leaderboard-container::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 3px;
+  }
+  
+  #leaderboard-container::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+  }
+  
+  #leaderboard-container::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+  
+  #timer-container {
+    margin-bottom: 1rem;
+  }
+}
+
+/* Ultra-wide screen optimizations */
+@media screen and (min-width: 1440px) {
+  /* Use 4 columns for law cards on very wide screens */
+  .xl\:grid-cols-3 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  
+  /* Increase max width for better use of space */
+  .max-w-7xl {
+    max-width: 90rem;
+  }
+  
+  /* Larger sidebar on ultra-wide screens */
+  .lg\:w-80 {
+    width: 22rem;
+  }
+}
+
+/* Tablet-specific optimizations */
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+  /* Tablet portrait and landscape optimizations */
+  .max-w-7xl {
+    max-width: 100%;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  /* Ensure proper spacing on tablets */
+  .spacing-mobile {
+    gap: 1.5rem;
+  }
+  
+  /* Optimize law card grid for tablets */
+  .sm\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile-specific improvements */
+@media screen and (max-width: 767px) {
+  /* Ensure no horizontal overflow on mobile */
+  body {
+    overflow-x: hidden;
+    width: 100%;
+  }
+  
+  /* Mobile-first container sizing */
+  .max-w-7xl {
+    max-width: 100%;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+  
+  /* Mobile header adjustments */
+  header {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  /* Mobile main content */
+  main {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    min-height: calc(100vh - 120px);
+  }
+  
+  /* Mobile sidebar stacking */
+  .space-y-6 > * + * {
+    margin-top: 1.5rem;
+  }
+  
+  /* Mobile law card optimization */
+  .grid-cols-1 {
+    grid-template-columns: 1fr;
+  }
+  
+  /* Mobile card padding */
+  .mobile-card {
+    padding: 1rem;
+  }
+}
+
+/* Fix viewport height issues on mobile browsers */
+@supports (-webkit-touch-callout: none) {
+  .min-h-screen {
+    min-height: -webkit-fill-available;
+  }
+}
+
+/* Prevent layout shift during loading */
+.law-card-container {
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Improve scrolling performance */
+* {
+  scroll-behavior: smooth;
+}
+
+/* Fix z-index stacking for overlapping elements */
+.z-10 { z-index: 10; }
+.z-20 { z-index: 20; }
+.z-30 { z-index: 30; }
+.z-40 { z-index: 40; }
+.z-50 { z-index: 50; }
+
+/* Prevent layout shift and ensure proper container behavior */
+.container-responsive {
+  width: 100%;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container-responsive {
+    max-width: 640px;
+  }
+}
+
+@media (min-width: 768px) {
+  .container-responsive {
+    max-width: 768px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-responsive {
+    max-width: 1024px;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container-responsive {
+    max-width: 1280px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .container-responsive {
+    max-width: 1536px;
+  }
+}
+
+/* Ensure proper flex behavior */
+.flex-responsive {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 1024px) {
+  .flex-responsive {
+    flex-direction: row;
+  }
+}
+
+/* Sidebar responsive width */
+.sidebar-responsive {
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .sidebar-responsive {
+    width: 20rem;
+    flex-shrink: 0;
+  }
+}
+
+/* Prevent content overflow */
+.content-safe {
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/* Ensure proper aspect ratios are maintained */
+.aspect-responsive {
+  aspect-ratio: 1 / 1;
+}
+
+@media (max-width: 767px) {
+  .aspect-responsive {
+    aspect-ratio: auto;
+  }
+}

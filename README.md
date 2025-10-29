@@ -10,7 +10,7 @@ Emoji Parliament is a groundbreaking real-time multiplayer democracy simulator t
 
 **Real-Time Shared Reality:** Every vote contributes to reshaping a shared digital world. When you vote for the "🌙 Mandatory Dark Mode Law," the entire parliament chamber plunges into darkness for everyone playing. Choose "🎉 Celebration Protocol" and animated confetti rains down on all participants' screens at the exact same moment. Select "🪞 Mirror Dimension Act" and watch the entire interface flip backwards for all players simultaneously.
 
-**Endless Democratic Chaos:** With over 100 unique laws featuring effects like interface flipping, color chaos, emoji rain, disco mode, earthquake shaking, matrix rain, pixelation, fire effects, snow particles, bubble animations, neon glows, vintage filters, and reality distortions, each session becomes a unique collaborative artwork where past democratic decisions continue to influence the present through persistent visual transformations.
+**Endless Democratic Chaos:** With over 100 unique laws featuring 25+ different effect types including interface transformations, particle systems, color manipulations, motion effects, digital distortions, and atmospheric phenomena, each session becomes a unique collaborative artwork where past democratic decisions continue to influence the present through persistent visual transformations.
 
 ## What Makes This Game Revolutionary
 
@@ -27,7 +27,7 @@ Unlike traditional voting games that just tally numbers, Emoji Parliament makes 
 - **Resilient Connection**: Automatic reconnection and error recovery ensures no vote is lost
 
 ### 🎨 100+ Spectacular Visual Effects That Transform Reality
-The game features a comprehensive EffectEngine with 23 different effect types and over 100 unique law combinations:
+The game features a comprehensive EffectEngine with 25 different effect types and over 100 unique law combinations:
 
 **Interface Transformation Effects:**
 - **🔄 The Great Flip Act**: Flips the entire interface using CSS transforms
@@ -64,6 +64,13 @@ The game features a comprehensive EffectEngine with 23 different effect types an
 - **🎞️ Film Noir Drama**: Black and white cinematography with vintage film effects
 - **🌃 Neon Cyberpunk Future**: Multi-colored neon glow effects with cyberpunk aesthetics
 
+**Advanced Effects:**
+- **⚡ Lightning**: Bright flashing effects with customizable intensity and color
+- **🌀 Swirl**: Rotating distortion effects with organic movement patterns  
+- **📝 Typewriter**: Text appears with classic typewriter animation and cursor
+- **🌱 Grow**: Organic scaling animations with natural movement variations
+- **🎨 Vintage**: Old film aesthetic with grain, vignette, and sepia tones
+
 ### 📱 Mobile-First Democratic Experience
 - **Touch-Optimized Components**: 44px minimum touch targets with responsive design
 - **Adaptive Layouts**: CSS Grid and Flexbox flowing from single-column mobile to multi-column desktop
@@ -71,17 +78,26 @@ The game features a comprehensive EffectEngine with 23 different effect types an
 - **Universal Accessibility**: Safe area CSS support, `prefers-reduced-motion` respect, and screen reader compatibility
 - **Network Optimization**: Adaptive polling intervals and request batching for mobile connections
 
+### 🥚 Hidden Easter Eggs & Special Features
+- **Secret Input Triggers**: Konami Code sequences, rapid clicking patterns, and secret word detection
+- **Time-Based Content**: Special laws and effects that appear during specific times of day or dates
+- **Behavioral Achievements**: Unlock special content through voting patterns and participation milestones
+- **Seasonal Transformations**: Dynamic UI changes and themed content based on real-world seasons
+- **Meme References**: Rare laws with internet culture references and special visual effects
+- **Developer Tributes**: Hidden content celebrating the tools and platform that made the game possible
+
 ### 🔄 Living, Breathing Democracy
 The EffectEngine preserves effects across round transitions, creating an ever-evolving visual landscape where past democratic decisions continue to influence the present through persistent CSS transformations and animations. Effects can stack and interact, creating emergent visual combinations that make each session a unique collaborative digital artwork.
 
 ### 🎯 Advanced Effect System Features
-- **23 Core Effect Types**: From simple transforms to complex particle systems
-- **Dynamic Parameters**: Each effect supports customizable intensity, speed, colors, and behavior
-- **Hardware Acceleration**: GPU-optimized CSS transforms and animations for smooth performance
+- **25 Core Effect Types**: From simple transforms to complex particle systems with physics simulation
+- **Dynamic Parameters**: Each effect supports customizable intensity, speed, colors, directions, and behavior patterns
+- **Hardware Acceleration**: GPU-optimized CSS transforms and animations for smooth 60fps performance
 - **Mobile Optimization**: Adaptive effect quality based on device capabilities and network conditions
 - **Accessibility Support**: Respects `prefers-reduced-motion` user preferences with graceful fallbacks
 - **Memory Management**: Automatic cleanup and resource management prevents memory leaks
 - **Cross-Round Persistence**: Effects maintain across round boundaries with duration tracking
+- **Anti-Repetition System**: Fisher-Yates shuffle algorithm ensures variety in law selection across rounds
 
 ## How to Play
 
@@ -104,43 +120,49 @@ The game board renders a mobile-first responsive layout with:
 - **Leaderboard**: Optional collapsible participant tracking (privacy-protected)
 
 #### **Step 3: Review the Law Proposals**
-Each round presents **4 randomly selected laws** from over 100 predefined laws with anti-repetition logic:
+Each round presents **4 randomly selected laws** from over 100 predefined laws with Fisher-Yates shuffle anti-repetition logic:
 
 **Example Laws You Might Encounter:**
 
 **Visual Transformation Laws:**
-- 🔄 **"The Great Flip Act"** - Flips the entire interface horizontally or vertically
+- 🔄 **"The Great Flip Act"** - Flips the entire interface horizontally or vertically with smooth CSS transforms
 - 🌙 **"Mandatory Dark Mode Law"** - Transforms the parliament into dark mode with full theme switching
 - 🪞 **"Mirror Dimension Act"** - Reflects the interface backwards creating a mirror reality
-- 🔍 **"Magnification Act"** - Zooms the interface in or out with smooth scaling
-- 🌪️ **"Spinning Parliament Act"** - Rotates the entire interface continuously
+- 🔍 **"Magnification Act"** - Zooms the interface in or out with smooth scaling transitions
+- 🌪️ **"Spinning Parliament Act"** - Rotates the entire interface continuously with configurable speed
 
 **Particle & Animation Laws:**
-- 🎉 **"Celebration Protocol"** - Spawns animated confetti particles with physics simulation
-- ☔ **"Emoji Rain Act"** - Parliament emojis cascade down with realistic physics
-- ❄️ **"Winter Wonderland Law"** - Snowflakes fall across the parliament chamber
-- 🫧 **"Soap Bubble Party"** - Playful bubbles float through debates
-- ✨ **"Magic Sparkles Decree"** - Twinkling stars enchant the democracy
+- 🎉 **"Celebration Protocol"** - Spawns animated confetti particles with realistic physics simulation
+- ☔ **"Emoji Rain Act"** - Parliament emojis (🏛️, ⚖️, 🗳️, 👑) cascade down with physics
+- ❄️ **"Winter Wonderland Law"** - Snowflakes fall across the parliament chamber with varying sizes
+- 🫧 **"Soap Bubble Party"** - Floating bubbles rise with gentle physics and transparency effects
+- ✨ **"Magic Sparkles Decree"** - Twinkling stars appear and disappear with customizable colors
 
 **Color & Visual Effects Laws:**
 - 🌈 **"Rainbow Chaos Decree"** - Rapidly cycles hue rotations across all interface elements
 - 🕺 **"Parliamentary Disco Decree"** - Rapid background color changes with disco patterns
-- 💡 **"Neon Parliament Act"** - Everything glows with cyberpunk neon colors
-- 📸 **"Sepia Nostalgia Law"** - Vintage photograph filter with film grain
-- 🔥 **"Volcanic Parliament Act"** - Fiery effects with flickering heat distortions
+- 💡 **"Neon Parliament Act"** - Everything glows with cyberpunk neon colors and pulsing effects
+- 📸 **"Sepia Nostalgia Law"** - Vintage photograph filter with film grain and vignette
+- 🔥 **"Volcanic Parliament Act"** - Fiery effects with flickering colors and heat distortions
 
 **Motion & Physics Laws:**
-- 🌍 **"Earthquake Protocol"** - Shakes the entire parliament with seismic activity
-- 💓 **"Heartbeat Parliament"** - Pulses the interface with heartbeat-like scaling
-- 🌊 **"Wave Motion Law"** - Wavy distortions make the interface flow like water
-- ⬅️ **"Leftward Drift Act"** - All content slides in configurable directions
-- 🌫️ **"Fog of Confusion"** - Applies blur effects with motion distortions
+- 🌍 **"Earthquake Protocol"** - Shakes the entire parliament with configurable seismic intensity
+- 💓 **"Heartbeat Parliament"** - Pulses the interface with heartbeat-like scaling and color changes
+- 🌊 **"Wave Motion Law"** - Wavy distortions make the interface flow like water with amplitude control
+- ⬅️ **"Leftward Drift Act"** - All content slides in configurable directions with variable speeds
+- 🌫️ **"Fog of Confusion"** - Applies blur effects with gaussian or motion blur variations
 
 **Digital & Retro Laws:**
-- 💊 **"Matrix Reality Law"** - Creates digital rain effects with falling characters
-- 🎮 **"Pixel Parliament Act"** - Applies retro pixelation for 8-bit aesthetics
-- 🎞️ **"Film Noir Drama"** - Black and white cinematography with vintage effects
-- 🌃 **"Neon Cyberpunk Future"** - Multi-colored cyberpunk glow effects
+- 💊 **"Matrix Reality Law"** - Creates digital rain effects with customizable falling characters
+- 🎮 **"Pixel Parliament Act"** - Applies retro pixelation with adjustable pixel size and intensity
+- 🎞️ **"Film Noir Drama"** - Black and white cinematography with vintage film effects
+- 🌃 **"Neon Cyberpunk Future"** - Multi-colored cyberpunk glow effects with dynamic animations
+
+**Advanced Effect Laws:**
+- ⚡ **"Thunderbolt Power Law"** - Bright lightning flashes with customizable intensity and color
+- 🌀 **"Tornado Alley Decree"** - Swirling distortion effects with organic rotation patterns
+- 📝 **"Typewriter Effect"** - Text appears with classic typewriter animation and blinking cursor
+- 🌱 **"Jungle Expedition Law"** - Organic growing animations with natural scaling variations
 
 **Each Law Card Displays:**
 - Large emoji button (44px minimum touch target) for voting with hover/active states
@@ -200,16 +222,19 @@ When time reaches zero, the system executes seamless transitions:
 
 ### 🎯 Pro Democracy Tips
 
-- **Strategic Voting**: Consider how effects might combine with existing ones for compound chaos
-- **Mobile Optimization**: Game works perfectly on mobile with touch-friendly targets and adaptive performance
-- **Connection Recovery**: If you lose connection, the game automatically reconnects with exponential backoff
-- **Effect Timing**: Effects last 10-60 seconds depending on the law, with some persisting across multiple rounds
+- **Strategic Voting**: Consider how effects might combine with existing ones for compound visual chaos
+- **Mobile Optimization**: Game works perfectly on mobile with 44px touch targets and adaptive performance
+- **Connection Recovery**: Automatic reconnection with circuit breakers ensures seamless gameplay continuation
+- **Effect Timing**: Effects last 10-60 seconds depending on the law, with cross-round persistence tracking
 - **Community Impact**: Your vote affects everyone playing simultaneously via real-time synchronization
-- **Visual Accessibility**: Game respects "prefers-reduced-motion" settings and provides reduced animation modes
-- **One Vote Rule**: You can only vote once per round, enforced with duplicate prevention
-- **Anti-Repetition**: Laws are selected with shuffle logic to ensure variety
-- **Round Sync**: Vote clearing is handled automatically with localStorage backup for reliable transitions
-- **Performance Scaling**: Game adapts animation complexity based on device capabilities
+- **Visual Accessibility**: Game respects "prefers-reduced-motion" settings with graceful fallbacks
+- **One Vote Rule**: You can only vote once per round, enforced with Redis-backed duplicate prevention
+- **Anti-Repetition**: Fisher-Yates shuffle with 40% law tracking ensures variety across sessions
+- **Round Sync**: Vote clearing handled automatically with localStorage backup for reliable transitions
+- **Performance Scaling**: Game adapts animation complexity based on device capabilities and network conditions
+- **Easter Egg Hunting**: Try the Konami Code (↑↑↓↓←→←→BA) or rapid-click the parliament emoji for surprises
+- **Time-Based Content**: Play at different times of day to discover special time-themed laws and effects
+- **Achievement System**: Participate regularly to unlock hidden achievements and special content
 
 ## Technology Stack
 
@@ -220,6 +245,14 @@ When time reaches zero, the system executes seamless transitions:
 - **[Vite 6.2.4](https://vite.dev/)**: Lightning-fast build system with hot reloading for both client and server development
 - **[Tailwind CSS 4.1.6](https://tailwindcss.com/)**: Mobile-first responsive styling with custom utilities for touch interactions
 - **[TypeScript 5.8.2](https://www.typescriptlang.org/)**: Strict type checking across client, server, and shared code modules
+
+### Architecture Highlights
+- **Modular Effect System**: 25 distinct visual effect implementations with hardware acceleration
+- **Real-time Synchronization**: WebSocket-like real-time updates via Devvit's realtime API
+- **Anti-Repetition Algorithm**: Fisher-Yates shuffle with 40% law tracking for optimal variety
+- **Mobile-First Design**: Responsive components with touch-optimized interactions and performance scaling
+- **Error Recovery**: Comprehensive error handling with circuit breakers and automatic reconnection
+- **Easter Egg Framework**: Extensible system for hidden features, achievements, and special content
 
 ## Advanced Effect System Architecture
 
@@ -284,9 +317,10 @@ src/
 - **Comprehensive Error Recovery**: Automatic reconnection, circuit breakers, and graceful degradation
 - **Performance Optimization**: Adaptive rendering, network optimization, and device capability detection
 - **Full Accessibility**: Screen reader support, reduced motion preferences, and WCAG compliance
-- **Anti-Repetition Logic**: Fisher-Yates shuffle algorithm ensures variety in law selection across rounds
+- **Anti-Repetition Logic**: Fisher-Yates shuffle algorithm with 40% law tracking ensures variety across rounds
 - **Cross-Round Persistence**: Effects maintain across round boundaries creating evolving visual landscapes
 - **Leaderboard System**: Privacy-protected participant tracking with real-time vote statistics
+- **Easter Egg System**: Hidden features, special interactions, and surprise elements for enhanced engagement
 
 ---
 

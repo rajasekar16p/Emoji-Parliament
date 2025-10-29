@@ -23,18 +23,18 @@ import {
   getAdaptiveUpdateInterval
 } from './utils/performance';
 import { GameUtils } from '../shared/utils/game';
-import { usePerformance, useNetworkOptimization, useAdaptiveAnimations } from './hooks/usePerformance';
-import { setupGlobalErrorHandling, createErrorReport } from './utils/errorHandling';
+import { usePerformance, useNetworkOptimization } from './hooks/usePerformance';
+import { setupGlobalErrorHandling } from './utils/errorHandling';
 
 export const App = () => {
   const [showSplash, setShowSplash] = useState(true);
-  // Realtime connection state removed - using polling mode
+  const [realtimeError, setRealtimeError] = useState<string | null>(null);
   
   const { gameState, loading, error, refreshGameState } = useGameState();
   const { submitVote, votingState, userVotes, clearUserVotes, updateRound } = useVoting();
   const { activeEffect: currentEffect, setActiveEffect } = useEffects();
   const { leaderboard, loading: leaderboardLoading, error: leaderboardError, refreshLeaderboard, isEnabled: leaderboardEnabled } = useLeaderboard();
-  const { online, connectionQuality, waitForConnection } = useNetworkStatus();
+  const { online } = useNetworkStatus();
   
   // Performance optimizations
   const { getAdaptiveSettings } = usePerformance();
@@ -57,7 +57,7 @@ export const App = () => {
 
 
   // Set up realtime subscriptions with performance optimizations
-  const { reconnect } = useRealtime({
+  useRealtime({
     onVoteUpdate: useCallback(() => {
       // Clear any realtime errors on successful update
       setRealtimeError(null);
@@ -353,17 +353,14 @@ export const App = () => {
         phase={gameState.phase}
       />
 
-      {/* Leaderboard - positioned in sidebar below timer */}
+      {/* Leaderboard - positioned in sidebar container */}
       {leaderboardEnabled && (
-        <div className="fixed top-4 right-4 z-30 w-80 max-w-[calc(100vw-2rem)]">
-          <Leaderboard
-            leaderboard={leaderboard}
-            loading={leaderboardLoading}
-            error={leaderboardError}
-            onRefresh={refreshLeaderboard}
-            className="mt-4"
-          />
-        </div>
+        <Leaderboard
+          leaderboard={leaderboard}
+          loading={leaderboardLoading}
+          error={leaderboardError}
+          onRefresh={refreshLeaderboard}
+        />
       )}
     </GameBoard>
     </ErrorBoundary>
